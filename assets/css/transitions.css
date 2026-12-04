@@ -1,0 +1,97 @@
+@keyframes launch-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes boot-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(400%); }
+}
+
+@keyframes window-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes window-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes dialog-scale-in {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dialog-scale-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(8px) scale(.985); }
+}
+
+@keyframes backdrop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tab-content-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body.home-mode .launch-overline {
+  position: absolute;
+  z-index: 5;
+  top: 20px;
+  right: clamp(24px,5vw,70px);
+  left: clamp(24px,5vw,70px);
+}
+body.home-mode .launch-overline::after {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 25%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  content: "";
+  animation: boot-sweep 1.1s .1s ease-out both;
+}
+
+body.home-mode .launch-copy { animation: launch-reveal .55s .05s ease-out both; }
+body.home-mode .launch-art { animation: launch-reveal .6s .12s ease-out both; }
+body.home-mode .launch-info { animation: launch-reveal .45s .2s ease-out both; }
+body.home-mode .launch-info:nth-child(2) { animation-delay: .27s; }
+body.home-mode .launch-info:nth-child(3) { animation-delay: .34s; }
+body.home-mode .launch-footer { animation: window-fade-in .4s .35s ease-out both; }
+
+.window-entering { animation: window-fade-in .22s ease-out both; }
+.window-leaving {
+  pointer-events: none;
+  animation: window-fade-out .18s ease-in both;
+}
+.transition-window.window-entering > article { animation: dialog-scale-in .24s cubic-bezier(.2,.75,.25,1) both; }
+.transition-window.window-leaving > article { animation: dialog-scale-out .17s ease-in both; }
+.transition-window.window-entering > .quest-backdrop,
+.transition-window.window-entering > .market-backdrop,
+.transition-window.window-entering > .cache-quest-backdrop { animation: backdrop-fade-in .2s ease-out both; }
+.transition-window.window-leaving > .quest-backdrop,
+.transition-window.window-leaving > .market-backdrop,
+.transition-window.window-leaving > .cache-quest-backdrop { animation: window-fade-out .17s ease-in both; }
+.tablet-page.tab-entering { animation: tab-content-in .2s ease-out both; }
+.toast:not([hidden]) { animation: launch-reveal .2s ease-out both; }
+.quest-success { animation: dialog-scale-in .24s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.home-mode .launch-overline::after,
+  body.home-mode .launch-copy,
+  body.home-mode .launch-art,
+  body.home-mode .launch-info,
+  body.home-mode .launch-footer,
+  .window-entering,
+  .transition-window.window-entering > article,
+  .transition-window.window-entering > .quest-backdrop,
+  .transition-window.window-entering > .market-backdrop,
+  .transition-window.window-entering > .cache-quest-backdrop,
+  .tablet-page.tab-entering,
+  .toast:not([hidden]),
+  .quest-success { animation: none; }
+}

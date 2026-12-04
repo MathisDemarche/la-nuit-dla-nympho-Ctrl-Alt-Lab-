@@ -1,0 +1,232 @@
+const drawRover = function drawRover(ctx, x, y, angle, occupied) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+    const speed = occupied ? Math.hypot(player.vx, player.vy) : 0;
+    const wobble = Math.sin(gameSeconds * 15) * Math.min(1, speed / 100) * 1.5;
+    ctx.translate(0, wobble);
+    ctx.fillStyle = '#251f1ab0'; ctx.beginPath(); ctx.ellipse(0, 15, 31, 15, 0, 0, Math.PI * 2); ctx.fill();
+    // Headlamp beam
+    const beam = ctx.createLinearGradient(22, 0, 120, 0);
+    beam.addColorStop(0, `rgba(255,224,160,${getSolarLevel() < 0.14 ? 0.3 : 0.08})`);
+    beam.addColorStop(1, 'rgba(255,224,160,0)');
+    ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(22, -9); ctx.lineTo(118, -31); ctx.lineTo(118, 31); ctx.lineTo(22, 9); ctx.fill();
+    ctx.fillStyle = '#182326'; ctx.strokeStyle = '#e7b66e'; ctx.lineWidth = 2;
+    ctx.fillRect(-28, -17, 56, 35); ctx.strokeRect(-28, -17, 56, 35);
+    ctx.fillStyle = '#304e52'; ctx.fillRect(-9, -15, 22, 31);
+    ctx.fillStyle = '#20282a';
+    [-20, 20].forEach((wheelX) => [-14, 14].forEach((wheelY) => {
+      ctx.beginPath(); ctx.roundRect(wheelX - 6, wheelY - 5, 15, 10, 4); ctx.fill();
+      ctx.strokeStyle = '#d6a865'; ctx.lineWidth = 1; ctx.stroke();
+    }));
+    if (occupied) {
+      // Helmet and shoulders of the explorer riding in the open cockpit.
+      ctx.fillStyle = '#d9c69e'; ctx.beginPath(); ctx.ellipse(-1, 0, 9, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#edaa59'; ctx.beginPath(); ctx.arc(3, -1, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#33464a'; ctx.beginPath(); ctx.arc(2, -2, 12, Math.PI, Math.PI * 2); ctx.fill();
+    }
+    ctx.strokeStyle = '#efc37f'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(19, -11); ctx.lineTo(25, -23); ctx.stroke();
+    ctx.fillStyle = '#ff6b52'; ctx.beginPath(); ctx.arc(26, -25, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f0ad57'; ctx.fillRect(23, -5, 5, 10);
+    ctx.restore();
+};
+
+const drawExplorer = function drawExplorer(ctx, x, y, angle, moving, time) {
+    const step = moving ? Math.sin(walkCycle) * 4 : Math.sin(time / 420) * 0.7;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+    ctx.fillStyle = '#33271d77'; ctx.beginPath(); ctx.ellipse(-1, 13, 14, 7, 0, 0, Math.PI * 2); ctx.fill();
+    // Two articulated legs make the walk cycle readable at game scale.
+    ctx.strokeStyle = '#24383b'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-5, 4); ctx.lineTo(-7 + step, 11); ctx.lineTo(-10 + step * 1.2, 15); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(4, 4); ctx.lineTo(6 - step, 11); ctx.lineTo(9 - step * 1.2, 15); ctx.stroke();
+    ctx.strokeStyle = '#f0ad57'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-10 + step * 1.2, 15); ctx.lineTo(-6 + step * 1.2, 15); ctx.moveTo(9 - step * 1.2, 15); ctx.lineTo(13 - step * 1.2, 15); ctx.stroke();
+    // Backpack, suit and moving arm use thick outlines for the illustrated game style.
+    ctx.fillStyle = '#be7544'; ctx.strokeStyle = '#253a3d'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(-12, -5, 8, 13, 3); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e9c58f'; ctx.beginPath(); ctx.roundRect(-5, -8, 13, 15, 5); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#263b3d'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(4, -5); ctx.lineTo(7 + step * 0.5, 1); ctx.lineTo(5 + step * 0.5, 5); ctx.stroke();
+    ctx.fillStyle = '#d4c7a8'; ctx.strokeStyle = '#253a3d'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(3, -13, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#2c5357'; ctx.beginPath(); ctx.ellipse(7, -13, 4.5, 3.5, 0, -Math.PI / 2, Math.PI / 2); ctx.fill();
+    ctx.strokeStyle = '#efc37f'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(3, -13, 7, Math.PI, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+};
+
+const drawTrail = function drawTrail(ctx) {
+    if (trail.length < 3) return;
+    ctx.save(); ctx.strokeStyle = '#60462f5c'; ctx.lineWidth = 2; ctx.setLineDash([4, 7]); ctx.lineCap = 'round';
+    ctx.beginPath();
+    trail.forEach((point, index) => {
+      const x = point.x - camera.x, y = point.y - camera.y;
+      index ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    });
+    ctx.stroke(); ctx.restore();
+};
+
+const drawTopDownDuneContours = function drawTopDownDuneContours(ctx, width, height) {
+    ctx.save();
+    const drift = (camera.x * 0.08) % width;
+    const contours = [
+      { y: 0.2, fill: '#d9a36745', stroke: '#f2c58655' },
+      { y: 0.39, fill: '#81563d35', stroke: '#f2c5863d' },
+      { y: 0.6, fill: '#d9a3673b', stroke: '#f2c58648' },
+      { y: 0.79, fill: '#81563d30', stroke: '#f2c58635' },
+    ];
+    contours.forEach(({ y, fill, stroke }, index) => {
+      const base = height * y - ((camera.y * (0.035 + index * 0.008)) % 110);
+      ctx.beginPath();
+      ctx.moveTo(-width * 0.15 - drift, base);
+      ctx.bezierCurveTo(width * 0.13 - drift, base - 70, width * 0.27 - drift, base + 64, width * 0.48 - drift, base + 8);
+      ctx.bezierCurveTo(width * 0.7 - drift, base - 54, width * 0.86 - drift, base + 65, width * 1.15 - drift, base - 9);
+      ctx.lineTo(width * 1.15 - drift, base + 95);
+      ctx.bezierCurveTo(width * 0.85 - drift, base + 170, width * 0.54 - drift, base + 70, width * 0.29 - drift, base + 148);
+      ctx.bezierCurveTo(width * 0.1 - drift, base + 203, -width * 0.06 - drift, base + 120, -width * 0.15 - drift, base + 170);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+    ctx.restore();
+};
+
+const drawWorldRecovery = function drawWorldRecovery(now) {
+    const { width, height } = resizeCanvas(worldCanvas, worldContext);
+    const ctx = worldContext;
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = '#b9824e';
+    ctx.fillRect(0, 0, width, height);
+    drawTopDownDuneContours(ctx, width, height);
+
+    // Basic top-down actors keep the scene playable if a decorative canvas call fails.
+    const drawRoverShape = (x, y, angle, occupied) => {
+      ctx.save(); ctx.translate(x - camera.x, y - camera.y); ctx.rotate(angle);
+      ctx.fillStyle = '#1b292b'; ctx.strokeStyle = '#efc37f'; ctx.lineWidth = 2;
+      ctx.fillRect(-24, -16, 48, 32); ctx.strokeRect(-24, -16, 48, 32);
+      ctx.fillStyle = '#20282a';
+      ctx.fillRect(-28, -18, 12, 8); ctx.fillRect(16, -18, 12, 8);
+      ctx.fillRect(-28, 10, 12, 8); ctx.fillRect(16, 10, 12, 8);
+      ctx.fillStyle = '#80c4b5'; ctx.fillRect(-8, -12, 16, 24);
+      if (occupied) {
+        ctx.fillStyle = '#e9c58f'; ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    };
+    drawRoverShape(onFoot ? rover.x : player.x, onFoot ? rover.y : player.y, onFoot ? rover.angle : player.angle, !onFoot);
+    if (onFoot) {
+      const x = player.x - camera.x, y = player.y - camera.y;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(player.angle);
+      ctx.strokeStyle = '#273b3d'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-4, 3); ctx.lineTo(-8, 13); ctx.moveTo(4, 3); ctx.lineTo(8, 13); ctx.stroke();
+      ctx.fillStyle = '#bd7544'; ctx.fillRect(-10, -5, 6, 12);
+      ctx.fillStyle = '#ead1a0'; ctx.fillRect(-4, -7, 12, 14);
+      ctx.fillStyle = '#d9c9a7'; ctx.beginPath(); ctx.arc(3, -13, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2c5357'; ctx.fillRect(5, -16, 7, 6);
+      ctx.restore();
+    }
+    ctx.fillStyle = '#fff0d1'; ctx.font = '700 11px monospace'; ctx.textAlign = 'center';
+    ctx.fillText('EXPLORATEUR', player.x - camera.x, player.y - camera.y - 27);
+    if (!worldRenderWarningShown) {
+      worldRenderWarningShown = true;
+      console.warn('Mission Namib: rendu décoratif simplifié activé après une erreur du canvas.');
+    }
+};
+
+const renderWorldSafely = function renderWorldSafely(now, dt) {
+    try { drawWorld(now, dt); }
+    catch { drawWorldRecovery(now); }
+};
+
+const drawWorld = function drawWorld(now, dt) {
+    const { width, height } = resizeCanvas(worldCanvas, worldContext);
+    const ctx = worldContext;
+    camera.x = lerp(camera.x, clamp(player.x - width * 0.5, 0, WORLD.width - width), 1 - Math.exp(-4 * dt));
+    camera.y = lerp(camera.y, clamp(player.y - height * 0.52, 0, WORLD.height - height), 1 - Math.exp(-4 * dt));
+    ctx.clearRect(0, 0, width, height);
+
+    const sky = ctx.createLinearGradient(0, 0, 0, height);
+    sky.addColorStop(0, '#9b866a'); sky.addColorStop(0.55, '#c58a56'); sky.addColorStop(1, '#a35f42');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, width, height);
+    drawTopDownDuneContours(ctx, width, height);
+
+    // Deterministic dunes and rock formations create a continuous world without random jumps.
+    for (let i = 0; i < 13; i++) {
+      const wx = ((i * 521 + 290) % WORLD.width) - camera.x * 0.18;
+      const wy = ((i * 337 + 130) % WORLD.height) - camera.y * 0.16;
+      drawDune(ctx, wx, wy, 110 + (i % 4) * 30, 34 + (i % 3) * 15, i % 2 ? '#d39a61' : '#bd8050', '#8e543c');
+    }
+    for (let i = 0; i < 125; i++) {
+      const wx = (i * 317 + (i * i * 11) % 977) % WORLD.width;
+      const wy = (i * 487 + (i * i * 7) % 631) % WORLD.height;
+      const x = wx - camera.x, y = wy - camera.y;
+      if (x < -40 || x > width + 40 || y < -40 || y > height + 40) continue;
+      const r = 2 + (i % 5) * 1.15;
+      ctx.fillStyle = i % 3 ? '#6d4937a0' : '#e1ad6b99';
+      ctx.beginPath(); ctx.ellipse(x, y, r * 1.4, r, (i % 7) * 0.3, 0, Math.PI * 2); ctx.fill();
+    }
+    for (let i = 0; i < 52; i++) {
+      const wx = (i * 733 + i * i * 19 + 97) % WORLD.width;
+      const wy = (i * 557 + i * i * 13 + 211) % WORLD.height;
+      const x = wx - camera.x, y = wy - camera.y;
+      if (x < -55 || x > width + 55 || y < -55 || y > height + 55) continue;
+      if ([BASE, BEACON, RELAY, SAMPLE, CACHE, RETURN_GATE, FIELD_TECH, ...TEMPLES, ...OASIS, ...SUPPLY_DROPS, ...IOT_STATIONS].some((point) => Math.hypot(wx - point.x, wy - point.y) < 145)) continue;
+      drawBoulder(ctx, x, y, 7 + (i % 5) * 2.4, i);
+    }
+    for (let i = 0; i < 84; i++) {
+      const wx = (i * 919 + i * i * 37 + 401) % WORLD.width;
+      const wy = (i * 631 + i * i * 17 + 103) % WORLD.height;
+      const x = wx - camera.x, y = wy - camera.y;
+      if (x < -50 || x > width + 50 || y < -50 || y > height + 50) continue;
+      if ([BASE, BEACON, RELAY, SAMPLE, CACHE, RETURN_GATE, FIELD_TECH, ...TEMPLES, ...OASIS, ...SUPPLY_DROPS, ...IOT_STATIONS].some((point) => Math.hypot(wx - point.x, wy - point.y) < 165)) continue;
+      drawDeadShrub(ctx, x, y, 0.64 + (i % 4) * 0.12, i);
+    }
+    for (let i = 0; i < 950; i++) {
+      const wx = (i * 197 + i * i * 31 + 73) % WORLD.width;
+      const wy = (i * 311 + i * i * 17 + 401) % WORLD.height;
+      const x = wx - camera.x, y = wy - camera.y;
+      if (x < -5 || x > width + 5 || y < -5 || y > height + 5) continue;
+      drawSandGrain(ctx, x, y, i);
+    }
+
+    // Keep the full campaign route visible as a soft guide through the dunes.
+    ctx.save(); ctx.strokeStyle = '#f4d29647'; ctx.lineWidth = 3; ctx.setLineDash([3, 12]);
+    ctx.beginPath();
+    missionTargets.forEach((point, index) => index ? ctx.lineTo(point.x - camera.x, point.y - camera.y) : ctx.moveTo(point.x - camera.x, point.y - camera.y));
+    ctx.stroke(); ctx.restore();
+    drawTrail(ctx);
+    drawCamp(ctx, BASE.x - camera.x, BASE.y - camera.y, 1.05);
+    drawBeacon(ctx, BEACON.x - camera.x, BEACON.y - camera.y, now, gameSeconds < demoUntil);
+    drawRelay(ctx, RELAY.x - camera.x, RELAY.y - camera.y, now);
+    drawSampleStation(ctx, SAMPLE.x - camera.x, SAMPLE.y - camera.y);
+    drawWaterCache(ctx, CACHE.x - camera.x, CACHE.y - camera.y);
+    drawHelipad(ctx, RETURN_GATE.x - camera.x, RETURN_GATE.y - camera.y, now);
+    OASIS.forEach((oasis, index) => drawOasis(ctx, oasis.x - camera.x, oasis.y - camera.y, index, now));
+    drawFieldTech(ctx, FIELD_TECH.x - camera.x, FIELD_TECH.y - camera.y, now);
+    TEMPLES.forEach((temple) => drawTemple(ctx, temple.x - camera.x, temple.y - camera.y, temple));
+    SUPPLY_DROPS.forEach((drop, index) => { if (!supplyDropsCollected[index]) drawSupplyDrop(ctx, drop.x - camera.x, drop.y - camera.y, drop); });
+    IOT_STATIONS.forEach((station, index) => drawIotStation(ctx, station.x - camera.x, station.y - camera.y, station, iotStationsScanned[index], now));
+
+    const target = currentTarget();
+    if (target) {
+      drawWorldMarker(ctx, target, `${String(missionStep + 1).padStart(2, '0')} · ${target.name.toUpperCase()}`, true, now);
+      ctx.save(); ctx.strokeStyle = '#fff0c04d'; ctx.lineWidth = 1; ctx.setLineDash([3, 7]);
+      ctx.beginPath(); ctx.moveTo(player.x - camera.x, player.y - camera.y); ctx.lineTo(target.x - camera.x, target.y - camera.y); ctx.stroke(); ctx.restore();
+    }
+    if (onFoot) {
+      drawRover(ctx, rover.x - camera.x, rover.y - camera.y, rover.angle, false);
+      drawExplorer(ctx, player.x - camera.x, player.y - camera.y, player.angle, Math.hypot(player.vx, player.vy) > 8, now);
+    } else {
+      drawRover(ctx, player.x - camera.x, player.y - camera.y, player.angle, true);
+    }
+
+    const darkness = 0.47 * (1 - getSolarLevel());
+    if (darkness > 0.025) {
+      ctx.fillStyle = `rgba(12,21,30,${darkness})`;
+      ctx.fillRect(0, 0, width, height);
+      const glow = ctx.createRadialGradient(width * 0.52, height * 0.55, 10, width * 0.52, height * 0.55, 190);
+      glow.addColorStop(0, 'rgba(255,207,129,0.12)'); glow.addColorStop(1, 'rgba(255,207,129,0)');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, width, height);
+    }
+};
+

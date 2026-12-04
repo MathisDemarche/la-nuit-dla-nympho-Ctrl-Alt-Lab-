@@ -1,0 +1,185 @@
+@media (max-width: 760px) {
+  .topbar { height: 58px; padding: 0 13px; }
+  .game-root { height: calc(100dvh - 58px); min-height: 500px; }
+  .mission-hud { min-height: 104px; gap: 12px; padding: 10px 14px; }
+  .vitals { width: 42%; grid-template-columns: 1fr; gap: 7px; }
+  .vital-label { font-size: 6px; }
+  .vital-track { height: 3px; margin-top: 3px; }
+  .mission-brief p { max-width: 300px; font-size: 8px; }
+  .world-stage { min-height: 350px; }
+  .tablet-dock { right: 10px; bottom: 10px; width: 230px; }
+  .tablet-screen { max-height: 72dvh; }
+  #mini-map { height: 210px; }
+  .driving-controls { left: 9px; bottom: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 128px; padding: 6px; }
+  .driving-label { grid-column: 1 / -1; }
+  .driving-label strong { font-size: 9px; }
+  .driving-label small { display: none; }
+  .dpad { grid-column: 1 / -1; justify-self: center; grid-template-columns: repeat(3,27px); grid-template-rows: repeat(2,25px); gap: 2px; }
+  .boost-button { grid-column: 2; height: 29px; min-width: 0; justify-self: stretch; font-size: 8px; }
+  .interact-touch { grid-column: 1 / -1; min-height: 26px; }
+  .world-bottom-hint { bottom: 9px; left: 50%; gap: 5px; font-size: 5px; }
+  .tablet-dock:not(.open) { width: 184px; }
+  .tablet-dock:not(.open) .tablet-heading { padding: 7px; }
+  .tablet-dock:not(.open) .tablet-brand b { font-size: 11px; }
+  .tablet-dock:not(.open) .tablet-brand small { font-size: 5px; }
+  .tablet-dock:not(.open) .tablet-preview { padding: 6px 7px; }
+  .tablet-dock:not(.open) .preview-status { font-size: 6px; }
+  .tablet-dock:not(.open) .preview-status small { font-size: 5px; }
+  .tablet-dock:not(.open) .preview-readings span { padding: 0 4px; }
+  .tablet-dock:not(.open) .preview-readings b { font-size: 13px; }
+  .tablet-dock:not(.open) .preview-readings small { font-size: 5px; }
+  .tablet-dock:not(.open) .demo-button { font-size: 6px; }
+  .tablet-dock:not(.open) .tablet-objective { margin: 0 7px 6px; }
+  .tablet-dock:not(.open) .tablet-objective b { font-size: 6px; }
+  .tablet-dock.open { right: 8px; bottom: 8px; width: min(440px, calc(100vw - 16px)); }
+  .vehicle-toggle { grid-column: 1; min-width: 0; height: 29px; padding: 0 2px; font-size: 7px; }
+}
+@media (max-width: 440px) {
+  .brand { gap: 8px; }
+  .brand-emblem { width: 27px; height: 27px; font-size: 14px; }
+  .brand-copy strong { font-size: 12px; }
+  .brand-copy small { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 6px; }
+  .topbar-right { gap: 7px; }
+  .signal-chip { font-size: 6px; }
+  .score-chip { padding: 4px; }
+  .score-chip b { font-size: 10px; }
+  .game-clock { font-size: 15px; }
+  .sound-toggle { padding: 5px; font-size: 6px; }
+  .mission-hud { align-items: flex-start; }
+  .mission-brief h1 { font-size: 22px; }
+  .mission-overline { font-size: 6px; }
+  .vitals { padding-top: 6px; }
+  .vital-label span { max-width: 68px; overflow: hidden; white-space: nowrap; }
+  .world-topline { top: 10px; left: 10px; right: 10px; }
+  .world-location,.world-coords { font-size: 6px; }
+  .quest-marker { top: 38px; right: 10px; padding: 5px 7px; }
+  .quest-marker-icon { font-size: 17px; }
+  .quest-marker b { font-size: 5px; }
+  .quest-marker strong { font-size: 10px; }
+  .interaction-prompt { top: 43%; font-size: 7px; }
+  .tablet-dock.open .tablet-screen { max-height: 68dvh; }
+  .tablet-page { padding: 9px; }
+  .sensor-card { padding: 7px; }
+  .sensor-card>strong { font-size: 23px; }
+  .sensor-threshold { font-size: 5px; }
+}
+@media (max-width: 380px) {
+  .signal-chip { display: none; }
+  .brand-copy small { max-width: 145px; }
+  .topbar-right { gap: 6px; }
+  .score-chip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Readable field labels and clearer protocol feedback */
+.world-bottom-hint { font-size: 8px; }
+.world-location,.world-coords { font-size: 9px; }
+.mission-overline { font-size: 9px; }
+.assistant-name span,.assistant-name i { font-size: 7px; }
+.assistant-copy p { font-size: 10px; }
+.assistant-copy button { font-size: 7px; }
+.tablet-brand small,.preview-status { font-size: 8px; }
+.preview-status small,.tablet-footer,.map-legend,.map-coordinates,.forecast-strip>span,.forecast-strip>small { font-size: 7px; }
+.tablet-tabs button { font-size: 9px; }
+.quest-card-head,.quest-card-head .quest-sound-toggle { font-size: 8px; }
+.quest-assistant p b,.quest-kicker,.scan-readout,.scan-legend,.kit-item small { font-size: 8px; }
+.quest-assistant p span,.quest-description { color: #ded8c8; font-size: 12px; }
+.protocol-order { display: grid; gap: 5px; margin-bottom: 9px; padding: 9px 11px; border-left: 2px solid var(--amber); background: #f0ad570c; color: #f0e2c5; }
+.protocol-order b { color: var(--amber); font: 700 8px var(--mono); letter-spacing: .08em; }
+.protocol-order span,.kit-next { margin: 0; color: #e0dacb; font: 9px var(--mono); }
+.kit-item:disabled { border-color: var(--teal); background: #80c4b51b; color: #f5efdf; cursor: default; }
+.kit-next { min-height: 15px; margin-top: 9px; color: var(--teal); }
+
+@media (max-width: 760px) {
+  .assistant-copy p { font-size: 9px; }
+  .preview-status,.tablet-brand small,.tablet-tabs button { font-size: 7px; }
+  .map-legend,.map-coordinates,.forecast-strip>span,.forecast-strip>small,.tablet-footer { font-size: 6px; }
+  .quest-description,.quest-assistant p span { font-size: 11px; }
+}
+@media (max-width: 440px) {
+  .world-bottom-hint { font-size: 6px; }
+  .world-location,.world-coords,.mission-overline { font-size: 7px; }
+  .assistant-copy p { font-size: 8px; }
+  .tablet-brand small,.preview-status,.tablet-tabs button { font-size: 6px; }
+  .protocol-order span,.kit-next { font-size: 7px; }
+  .quest-card-head { font-size: 7px; }
+}
+
+/* Stable tablet expansion: the shell stays anchored and only its active page scrolls. */
+.tablet-dock.open {
+  right: clamp(8px,1.5vw,18px);
+  bottom: 10px;
+  width: min(440px,calc(100vw - 20px));
+  max-height: calc(100dvh - 78px);
+}
+.tablet-dock.open .tablet-shell { display: flex; flex-direction: column; max-height: inherit; }
+.tablet-dock.open .tablet-heading,.tablet-dock.open .tablet-preview,.tablet-dock.open .demo-button { flex: 0 0 auto; }
+.tablet-dock.open .tablet-screen {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  height: min(54dvh,470px);
+  max-height: min(54dvh,470px);
+  overflow: hidden;
+}
+.tablet-dock.open .tablet-tabs,.tablet-dock.open .tablet-footer { flex: 0 0 auto; }
+.tablet-dock.open .tablet-page { flex: 1 1 auto; min-height: 0; max-height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.tablet-dock.open .tablet-page-title small,.tablet-dock.open .online-tag { font-size: 8px; }
+.tablet-dock.open .tablet-page-title h2 { font-size: 24px; }
+.tablet-dock.open .sensor-card>span,.tablet-dock.open .sensor-threshold { font-size: 8px; line-height: 1.4; white-space: normal; }
+.tablet-dock.open .sensor-card>strong { font-size: 31px; }
+.tablet-dock.open .alert-card b,.tablet-dock.open .chart-heading span { font-size: 8px; }
+.tablet-dock.open .alert-card p { color: #e0dacb; font-size: 10px; }
+.tablet-dock.open .map-legend { flex-wrap: wrap; gap: 7px 12px; font-size: 8px; }
+.tablet-dock.open .map-coordinates,.tablet-dock.open .forecast-strip>span,.tablet-dock.open .forecast-strip>small { font-size: 8px; }
+.tablet-dock.open .mission-list small,.tablet-dock.open .log-box li { font-size: 8px; line-height: 1.45; }
+.tablet-dock.open .tablet-footer { font-size: 7px; }
+.tablet-toggle { min-height: 34px; padding: 7px 10px; font-size: 8px; }
+.tablet-objective { min-height: 42px; }
+.tablet-objective small { font-size: 7px; }
+.tablet-objective b { font-size: 10px; }
+.tablet-objective>strong { font-size: 8px; }
+.tablet-objective { display: grid; grid-template-columns: 17px minmax(0,1fr) auto; grid-template-areas: "map map map" "icon text action"; align-items: center; }
+#tablet-preview-map { grid-area: map; width: 100%; height: 48px; display: block; border: 1px solid #e8c99455; background: #9b7049; }
+.tablet-objective>i { grid-area: icon; }
+.tablet-objective>span { grid-area: text; }
+.tablet-objective>strong { grid-area: action; }
+.tablet-dock:not(.open) .preview-status { font-size: 8px; }
+.tablet-dock:not(.open) .preview-status small,.tablet-dock:not(.open) .preview-readings small { font-size: 7px; }
+.tablet-dock:not(.open) .tablet-objective small { font-size: 7px; }
+.tablet-dock:not(.open) .tablet-objective b { font-size: 10px; }
+.tablet-dock:not(.open) .tablet-objective>strong { font-size: 8px; }
+.tablet-dock.open .tablet-page-title small,.tablet-dock.open .online-tag { font-size: 9px; }
+.tablet-dock.open .sensor-card>span,.tablet-dock.open .sensor-threshold { font-size: 9px; line-height: 1.45; }
+.tablet-dock.open .alert-card b,.tablet-dock.open .chart-heading span { font-size: 9px; }
+.tablet-dock.open .alert-card p { color: #e7e1d3; font-size: 11px; line-height: 1.5; }
+.tablet-dock.open .map-legend { font-size: 9px; line-height: 1.5; }
+.tablet-dock.open .map-coordinates,.tablet-dock.open .forecast-strip>span,.tablet-dock.open .forecast-strip>small { font-size: 9px; line-height: 1.5; }
+.tablet-dock.open .mission-list small,.tablet-dock.open .log-box li { font-size: 9px; line-height: 1.5; }
+.tablet-dock.open .tablet-footer { font-size: 8px; }
+.tablet-dock.open .tablet-brand small { font-size: 9px; }
+.tablet-dock.open .tablet-toggle { font-size: 9px; }
+.tablet-dock.open .tablet-tabs button { min-height: 42px; font-size: 9px; }
+.tablet-dock:not(.open) .tablet-brand small { font-size: 7px; }
+
+@media (max-width: 760px) {
+  .tablet-dock.open { right: 8px; bottom: 8px; width: min(420px,calc(100vw - 16px)); max-height: calc(100dvh - 72px); }
+  .tablet-dock.open .tablet-screen { height: min(52dvh,420px); max-height: min(52dvh,420px); }
+  .tablet-dock.open .tablet-page-title h2 { font-size: 21px; }
+  .tablet-dock.open .map-legend { font-size: 8px; }
+  .tablet-dock.open .sensor-card>span,.tablet-dock.open .sensor-threshold { font-size: 8px; }
+}
+@media (max-width: 440px) {
+  .tablet-dock.open { right: 6px; bottom: 7px; width: min(400px,calc(100vw - 12px)); max-height: calc(100dvh - 66px); }
+  .tablet-dock.open .tablet-screen { height: min(50dvh,380px); max-height: min(50dvh,380px); }
+  .tablet-dock.open .tablet-page { padding: 10px; }
+  .tablet-dock.open .tablet-page-title small,.tablet-dock.open .online-tag,.tablet-dock.open .map-coordinates { font-size: 8px; }
+  .tablet-dock.open .sensor-grid { gap: 6px; }
+  .tablet-dock.open .tablet-brand small { font-size: 8px; }
+  .tablet-dock.open .tablet-tabs button { font-size: 8px; }
+}
+
+.tablet-slot-page { padding: 10px; }
+.slot-integrated-brief { width: min(720px,100%); display: grid; gap: 5px; margin: 0 auto 10px; padding: 10px 12px; border: 1px solid #80c4b538; border-left: 3px solid var(--amber); background: linear-gradient(100deg,#182729,#162123); color: #d7d2c4; font-size: 11px; line-height: 1.5; }
+.slot-integrated-brief b { color: var(--amber); font: 700 10px var(--mono); letter-spacing: .08em; }

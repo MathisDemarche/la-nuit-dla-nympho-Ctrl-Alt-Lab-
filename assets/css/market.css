@@ -1,0 +1,54 @@
+.slot-module { --cockpit-bg: #111a1c; --cockpit-accent: #f0ad57; --cockpit-danger: #ff6b52; --cockpit-text: #f3e5c9; }
+.slot-integrated-brief { color:#fff1d2; font-size:13px; }
+.slot-integrated-brief b { font-size:12px; }
+.slot-howto { display:grid; gap:5px; padding:10px 12px; border:1px solid #f0ad5790; background:#172326; color:#f3e5c9; font-size:13px; line-height:1.5; }
+.slot-howto>b { color:#ffc16d; font:800 12px var(--mono); }
+.slot-howto-risk { color:#fff1d2; }
+.slot-howto-risk strong { color:#ffc16d; }
+.market-modal[hidden] { display:none; }
+.market-modal { position:fixed; z-index:40; inset:0; display:grid; place-items:center; padding:16px; }
+.market-backdrop { position:absolute; inset:0; background:#071013d9; backdrop-filter:blur(7px); }
+.market-panel { position:relative; width:min(940px,100%); max-height:calc(100dvh - 32px); overflow:auto; padding:clamp(14px,2.4vw,25px); border:1px solid #e8b56e99; background:linear-gradient(145deg,#172527,#10191b 70%); box-shadow:0 24px 80px #000b; }
+.market-header { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; padding-bottom:14px; border-bottom:1px solid #e8d3ad33; }
+.market-header small,.oasis-task>div>small { color:#ffc16d; font:700 11px var(--mono); letter-spacing:.1em; }
+.market-header h2 { margin:5px 0; color:#fff1d2; font:800 clamp(26px,4vw,38px)/1 var(--display); text-transform:uppercase; }
+.market-header p,.oasis-task p { margin:5px 0 0; color:#e4dfd1; font-size:14px; line-height:1.55; }
+.market-header button { width:42px;height:42px;border:1px solid #e8d3ad55;background:#10191b;color:#fff1d2;font-size:28px;cursor:pointer; }
+.oasis-task { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.8fr); gap:18px; margin:15px 0; padding:14px; border:1px solid #80c4b566; background:#80c4b510; }
+.oasis-task h3 { margin:5px 0; color:#fff1d2;font:700 20px var(--display);text-transform:uppercase; }
+.oasis-task-actions { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; align-content:center; }
+.oasis-task-actions button { min-height:42px;border:1px solid #e8b56e66;background:#263537;color:#fff1d2;font:700 11px var(--mono);cursor:pointer; }
+.oasis-task-actions button:hover,.oasis-task-actions button:focus-visible { background:#805936;color:white; }
+.oasis-task-actions span { grid-column:1/-1;color:#d4d7cb;font:12px/1.5 var(--mono); }
+.market-slot-heading { display:grid;gap:4px;margin:12px 0;color:#fff1d2;font:700 13px var(--mono); }
+.market-slot-heading span { color:#c8cabb;font-size:12px;font-weight:400; }
+.market-slot-mount .slot-module { max-width:none; }
+.market-npc-card { display:grid; grid-template-columns:42px minmax(0,1fr) auto; gap:11px; align-items:center; margin:13px 0; padding:12px; border:1px solid #80c4b566; background:linear-gradient(110deg,#80c4b51b,#111b1d); }
+.market-npc-avatar { width:38px;height:38px;display:grid;place-items:center;border:2px solid #dbb878;border-radius:50%;background:radial-gradient(circle at 50% 34%,#dfc99e 0 22%,#42534c 23% 33%,#c87f52 34% 72%,#273235 73%);color:transparent; }
+.market-npc-card>div:nth-child(2) { display:grid; gap:4px; }
+.market-npc-card small { color:#9fe0c8;font:700 10px var(--mono);letter-spacing:.08em; }
+.market-npc-card b { color:#fff1d2;font:700 16px var(--display); }
+.market-npc-card p { margin:0;color:#e4dfd1;font-size:13px;line-height:1.45; }
+.market-npc-card button { min-height:40px;padding:7px 10px;border:1px solid #80c4b580;background:#172527;color:#b9ead5;font:700 10px var(--mono);cursor:pointer; }
+.market-npc-card button:hover,.market-npc-card button:focus-visible { background:#29433f;color:#fff; }
+.map-howto { margin:0 0 9px; padding:9px 10px; border-left:3px solid var(--teal); background:#80c4b510; color:#eee8d8; font-size:12px; line-height:1.55; }
+.map-howto b { color:#9fe0c8; }
+.map-legend .legend-oasis { background:#72d6ae; box-shadow:0 0 7px #72d6ae; }
+.sidequest-list li.quest-coming { border-left-color:#c9a477; }
+.market-npc-card button:focus-visible { outline:3px solid #ffc16d; outline-offset:2px; }
+/* Mission copy and interactive labels are kept readable on the playfield/tablet. */
+.mission-brief p,.quest-description,.quest-assistant p span,.quest-feedback,.quest-card-foot>span { color:#f0ecdf; font-size:13px; line-height:1.6; }
+.quest-card-head,.quest-assistant p b,.quest-kicker,.scan-readout,.scan-legend,.kit-item small { font-size:10px; }
+.quest-action { min-height:44px; font-size:12px; }
+.interaction-prompt { font-size:12px; padding:12px 16px; }
+.interaction-prompt kbd { min-width:32px; font-size:15px; }
+.quest-marker b { font-size:9px; }
+.quest-marker strong { font-size:15px; }
+@media(max-width:620px){.market-modal{padding:7px}.market-panel{max-height:calc(100dvh - 14px);padding:12px}.oasis-task{grid-template-columns:1fr}.oasis-task p,.market-header p{font-size:12px}.market-npc-card{grid-template-columns:34px minmax(0,1fr);gap:8px}.market-npc-avatar{width:32px;height:32px}.market-npc-card button{grid-column:2;justify-self:start}}
+.slot-verdict,.slot-ai-bar { color:#fff1d2 !important; font-size:14px !important; line-height:1.5; }
+.slot-odds-label,.slot-ai-tag { color:#ffc16d !important; }
+@media (max-width: 440px) {
+  .tablet-slot-page { padding: 7px; }
+  .slot-integrated-brief { padding: 8px; font-size: 10px; }
+}
+

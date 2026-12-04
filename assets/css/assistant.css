@@ -1,0 +1,17 @@
+/* Live tele-assistance */
+.field-assistant { position: absolute; z-index: 3; left: 18px; bottom: 111px; display: flex; align-items: flex-start; gap: 11px; width: min(310px,calc(100% - 36px)); padding: 11px 12px; border: 1px solid #80c4b548; border-left: 3px solid var(--teal); background: linear-gradient(120deg,#142124ed,#172326e8); box-shadow: 0 8px 26px #0005; backdrop-filter: blur(7px); }
+.assistant-portrait { position: relative; width: 43px; height: 49px; flex: 0 0 43px; overflow: hidden; border: 1px solid #d5b17688; border-radius: 3px; background: linear-gradient(180deg,#765848,#263a3c); }
+.assistant-portrait::before { position: absolute; top: 5px; left: 12px; width: 19px; height: 22px; border: 2px solid #28383a; border-radius: 50% 50% 43% 43%; background: #dbc8a7; content: ""; }
+.assistant-portrait::after { position: absolute; top: 7px; left: 14px; width: 16px; height: 8px; border-radius: 12px 12px 4px 4px; background: #422f2c; content: ""; }
+.assistant-portrait i { position: absolute; z-index: 1; top: 14px; left: 22px; width: 9px; height: 7px; border-radius: 0 8px 8px 0; background: #5da3a0; }
+.assistant-portrait b { position: absolute; bottom: -7px; left: 5px; width: 33px; height: 24px; border: 2px solid #28383a; border-radius: 14px 14px 0 0; background: #c77b4c; }
+.assistant-copy { min-width: 0; }
+.assistant-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 8px; }
+.assistant-name b { color: var(--amber); font: 800 13px var(--display); letter-spacing: .12em; }
+.assistant-name span { color: #bec2b4; font: 6px var(--mono); }
+.assistant-name i { color: var(--teal); font: normal 5.5px var(--mono); }
+.assistant-copy p { margin: 4px 0; color: #dfd6c1; font-size: 8px; line-height: 1.5; }
+.assistant-copy button { padding: 2px 0; border: 0; background: transparent; color: var(--teal); font: 6px var(--mono); cursor: pointer; }
+.assistant-copy button:hover { color: #c7f1e4; }
+.assistant-portrait.small { width: 34px; height: 38px; flex-basis: 34px; transform: scale(.88); transform-origin: top left; margin-right: -4px; }
+

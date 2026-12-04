@@ -1,0 +1,12 @@
+.cache-quest-modal[hidden] { display:none; }
+.cache-quest-modal { position:fixed; z-index:41; inset:0; display:grid; place-items:center; padding:16px; }
+.cache-quest-backdrop { position:absolute; inset:0; background:#071013df; backdrop-filter:blur(7px); }
+.cache-quest-card { position:relative; width:min(540px,100%); padding:22px; border:1px solid #e8b56e99; background:linear-gradient(145deg,#172527,#10191b); box-shadow:0 24px 80px #000b; color:#fff1d2; }
+.cache-quest-card>button:first-child { float:right; width:38px;height:38px;background:#10191b;border:1px solid #e8d3ad55;color:#fff1d2;font-size:23px; }
+.cache-quest-card>small { color:#ffc16d;font:700 11px var(--mono);letter-spacing:.08em; }
+.cache-quest-card h2 { margin:10px 0;color:#fff1d2;font:800 27px/1.1 var(--display);text-transform:uppercase; }
+.cache-quest-card p { color:#e6e3d8;font-size:13px;line-height:1.6; }
+.cache-sequence { display:grid;grid-template-columns:repeat(3,1fr);gap:8px; }
+.cache-sequence button { min-height:48px;border:1px solid #e8b56e66;background:#263537;color:#fff1d2;font:700 12px var(--mono);cursor:pointer; }
+.cache-sequence button:disabled { opacity:.5; }
+.vital-help { font-size:11px; }

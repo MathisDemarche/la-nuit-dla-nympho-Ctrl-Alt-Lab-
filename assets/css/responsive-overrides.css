@@ -1,0 +1,112 @@
+@media (max-width: 900px) {
+  .launch-grid { grid-template-columns: minmax(280px, 0.9fr) minmax(0px, 1.1fr); gap: 24px; }
+  .launch-art { min-height: 250px; }
+  .tablet-dock { width: min(350px, -20px + 100vw); }
+  .field-assistant { bottom: 110px; width: min(290px, 100% - 36px); }
+}
+@media (max-width: 760px) {
+  .launch-screen { padding: 17px; }
+  .launch-grid { grid-template-columns: 1fr; gap: 20px; padding: 26px 0px 19px; }
+  .launch-copy { max-width: none; }
+  .launch-copy h1 { font-size: clamp(53px, 14vw, 76px); }
+  .launch-lede { max-width: 550px; margin: 13px 0px 17px; }
+  .launch-facts { margin-top: 20px; }
+  .launch-art { min-height: 225px; max-height: 43vh; }
+  .launch-lower { grid-template-columns: 1fr; }
+  .launch-info { min-height: 0px; padding: 12px 14px; }
+  .launch-mini-sensors { max-width: 290px; }
+  .launch-footer { flex-direction: column; font-size: 5px; }
+  .tablet-dock { right: 9px; bottom: 8px; width: min(350px, -18px + 100vw); }
+  .tablet-shell { border-width: 3px; border-radius: 16px; }
+  .tablet-screen { max-height: min(53dvh, 470px); }
+  #mini-map { height: clamp(175px, 23dvh, 215px); }
+  .field-assistant { bottom: 155px; left: 9px; width: min(245px, 100% - 18px); padding: 8px; }
+  .quest-marker { left: 10px; }
+  .assistant-portrait { width: 36px; height: 42px; flex-basis: 36px; }
+  .assistant-name span { font-size: 5px; }
+  .assistant-copy p { font-size: 7px; }
+  .driving-controls { z-index: 4; left: 9px; bottom: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 128px; padding: 6px; }
+  .quest-card-foot { align-items: flex-start; flex-direction: column; }
+  .quest-card-foot > span { line-height: 1.5; }
+}
+@media (max-width: 440px) {
+  .launch-screen { padding: 12px; }
+  .launch-overline { gap: 6px; font-size: 6px; }
+  .launch-kicker { font-size: 6px; }
+  .launch-button, .launch-demo { min-height: 42px; padding: 0px 10px; font-size: 8px; }
+  .launch-art { min-height: 185px; }
+  .launch-facts { gap: 8px; }
+  .launch-facts b { font-size: 12px; }
+  .launch-facts small { font-size: 5px; }
+  .launch-footer span:last-child { display: none; }
+  .home-return { padding: 5px; font-size: 6px; }
+  .home-return span { display: none; }
+  .tablet-dock { right: 6px; bottom: 7px; width: min(330px, -12px + 100vw); }
+  .tablet-heading { padding: 8px 9px 7px; }
+  .tablet-brand b { font-size: 13px; }
+  .tablet-brand small { font-size: 5px; }
+  .tablet-preview { padding: 6px 8px; }
+  .preview-readings b { font-size: 14px; }
+  .demo-button { min-height: 27px; font-size: 7px; }
+  .tablet-screen { max-height: min(50dvh, 390px); }
+  .tablet-tabs button { padding: 8px 1px; font-size: 6px; }
+  .tablet-page { padding: 8px; }
+  #mini-map { height: clamp(145px, 19dvh, 185px); }
+  .map-legend { gap: 3px; font-size: 4.5px; }
+  .map-legend span { gap: 2px; }
+  .forecast-strip { margin-top: 6px; padding: 6px; }
+  .field-assistant { bottom: 147px; width: min(210px, 100% - 12px); }
+  .assistant-portrait { display: none; }
+  .quest-modal { padding: 7px; }
+  .quest-card { max-height: calc(-14px + 100dvh); }
+  .quest-card-head { padding: 8px 10px; font-size: 6px; }
+  .quest-card-body { padding: 15px; }
+  .kit-grid { gap: 5px; }
+  .kit-item { min-height: 87px; padding: 8px; }
+  .kit-item b { font-size: 7px; }
+  .solar-board { gap: 4px; padding: 10px 4px; }
+  .solar-tile { width: 55px; height: 57px; }
+  .solar-flow { font-size: 10px; }
+  .water-grid { gap: 6px; }
+  .water-card { padding: 9px; }
+  .report-options { grid-template-columns: 1fr; gap: 6px; }
+  .report-option { min-height: 67px; padding: 9px; }
+}
+.tablet-tabs button { font-size: 10px; }
+.tablet-page-title small, .map-legend, .map-coordinates, .forecast-strip > small { font-size: 10px; }
+.map-howto { color: rgb(255, 241, 210); font-size: 13px; }
+.quest-card-head, .quest-assistant p b, .quest-kicker, .scan-readout, .scan-legend, .kit-item small { font-size: 10px; }
+.quest-description, .quest-assistant p span, .quest-feedback, .quest-card-foot > span { color: rgb(240, 236, 223); font-size: 11px; line-height: 1.4; }
+.quest-action { min-height: 44px; font-size: 12px; }
+.assistant-copy p { color: rgb(240, 236, 223); font-size: 12px; line-height: 1.5; }
+.assistant-name span, .assistant-name i { font-size: 9px; }
+.world-bottom-hint { font-size: 10px; }
+.sidequest-list { margin: 12px 0px; padding: 12px; border: 1px solid rgba(128, 196, 181, 0.4); background: rgba(128, 196, 181, 0.043); }
+.sidequest-list h3 { margin: 0px 0px 5px; color: rgb(176, 234, 209); font: 700 14px var(--display); text-transform: uppercase; }
+.sidequest-list p, .sidequest-list li span { color: rgb(231, 228, 216); font-size: 11px; line-height: 1.5; }
+.sidequest-list ol { display: grid; gap: 7px; margin: 9px 0px 0px; padding: 0px; list-style: none; }
+.sidequest-list li { display: grid; gap: 3px; padding: 8px; border-left: 2px solid rgba(128, 196, 181, 0.333); background: rgb(16, 25, 27); }
+.sidequest-list li b { color: rgb(243, 229, 201); font-size: 11px; }
+.sidequest-list li.complete { border-color: rgb(128, 196, 181); opacity: 0.72; }
+.sidequest-list li.complete b::after { content: " · TERMINÉE"; color: rgb(159, 224, 200); }
+.oasis-task-actions button:disabled { border-color: rgb(128, 196, 181); color: rgb(165, 214, 195); background: rgb(27, 43, 44); cursor: default; }
+.oasis-task-actions button:focus-visible, .market-header button:focus-visible { outline: rgb(255, 193, 109) solid 3px; outline-offset: 2px; }
+.map-legend { flex-wrap: wrap; justify-content: flex-start; gap: 7px 12px; line-height: 1.5; }
+@media (max-width: 440px) {
+  .tablet-tabs button, .map-legend, .map-coordinates, .tablet-page-title small { font-size: 9px; }
+  .assistant-copy p { font-size: 11px; }
+  .world-bottom-hint { font-size: 8px; }
+}
+.vital-help { grid-column: 1 / -1; margin: 0px; color: rgb(231, 226, 212); font: 10px/1.45 var(--mono); }
+.inventory-howto { margin: 0px 0px 10px; padding: 9px; border-left: 3px solid var(--teal); background: rgba(128, 196, 181, 0.043); color: rgb(240, 236, 223); font-size: 12px; line-height: 1.55; }
+.inventory-grid { display: grid; gap: 8px; }
+.inventory-item { display: grid; grid-template-columns: minmax(0px, 1fr) auto; gap: 5px 9px; align-items: center; padding: 11px; border: 1px solid rgba(232, 211, 173, 0.2); background: rgb(23, 35, 38); }
+.inventory-item b { color: rgb(255, 241, 210); font: 700 14px var(--display); text-transform: uppercase; }
+.inventory-item span { grid-column: 1; color: rgb(213, 212, 200); font-size: 11px; line-height: 1.4; }
+.inventory-item strong { grid-area: 1 / 2 / 3; color: rgb(255, 193, 109); font: 800 22px var(--display); }
+.inventory-item button { grid-column: 1 / -1; min-height: 38px; border: 1px solid rgba(128, 196, 181, 0.467); background: rgb(32, 49, 51); color: rgb(176, 234, 209); font: 700 11px var(--mono); cursor: pointer; }
+.inventory-item button:disabled { border-color: rgb(88, 97, 91); background: rgb(34, 42, 42); color: rgb(137, 146, 139); cursor: default; }
+.inventory-feedback { margin-top: 10px; color: rgb(176, 234, 209); font-size: 12px; line-height: 1.5; }
+.slot-gamble-terms { grid-column: 1 / -1; margin: 0px; padding: 10px; border: 1px solid rgb(255, 107, 82); background: rgb(98, 46, 41); color: rgb(255, 241, 210); font: 700 12px/1.55 var(--mono); }
+.slot-mode-help { margin: -5px 0px 0px; color: rgb(238, 232, 218); font-size: 12px; line-height: 1.55; }
+.slot-mode-help b { color: rgb(255, 193, 109); }

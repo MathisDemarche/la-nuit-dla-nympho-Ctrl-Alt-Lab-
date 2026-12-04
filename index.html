@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1c">
+  <meta name="description" content="Partez dans le Namib avec QrX16, la balise CH2019 et Nia, l’assistante du QG. Un jumeau numérique jouable pour la Nuit de l’Info.">
+  <title>Mission Namib — Nuit de l’Info 2026</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/game.css">
+  <link rel="stylesheet" href="assets/css/tablet.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/market.css">
+  <link rel="stylesheet" href="assets/css/launch.css">
+  <link rel="stylesheet" href="assets/css/tablet-enhancements.css">
+  <link rel="stylesheet" href="assets/css/assistant.css">
+  <link rel="stylesheet" href="assets/css/protocols.css">
+  <link rel="stylesheet" href="assets/css/responsive-overrides.css">
+  <link rel="stylesheet" href="assets/css/side-quests.css">
+  <link rel="stylesheet" href="assets/css/transitions.css">
+  <link rel="stylesheet" href="SLOT/slot-module.css">
+  <script src="assets/js/core/state.js" defer></script>
+  <script src="assets/js/ui/transitions.js" defer></script>
+  <script src="assets/js/telemetry/model.js" defer></script>
+  <script src="assets/js/core/feedback.js" defer></script>
+  <script src="assets/js/telemetry/display.js" defer></script>
+  <script src="assets/js/missions/progress.js" defer></script>
+  <script src="assets/js/missions/side-quests.js" defer></script>
+  <script src="assets/js/missions/protocols.js" defer></script>
+  <script src="assets/js/missions/inventory.js" defer></script>
+  <script src="assets/js/player/movement.js" defer></script>
+  <script src="assets/js/world/landmarks.js" defer></script>
+  <script src="assets/js/world/renderer.js" defer></script>
+  <script src="assets/js/world/map.js" defer></script>
+  <script src="assets/js/world/game-loop.js" defer></script>
+  <script src="assets/js/player/controls.js" defer></script>
+  <script src="assets/js/ui/tablet.js" defer></script>
+  <script src="assets/js/ui/mission-controls.js" defer></script>
+  <script src="assets/js/core/persistence.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body class="home-mode">
+  <header class="topbar">
+    <a class="brand" href="#home-screen" aria-label="Mission Namib, accueil">
+      <span class="brand-emblem" aria-hidden="true">N<span>×</span></span>
+      <span class="brand-copy"><strong>NUIT DE L’INFO <i>2026</i></strong><small>Mission Namib · Assistance en conditions extrêmes</small></span>
+    </a>
+    <div class="topbar-right">
+      <button class="home-return" id="home-return" type="button" hidden>⌂ <span>ACCUEIL</span></button>
+      <span class="signal-chip"><i class="signal-light"></i> LIAISON CH2019</span>
+      <span class="score-chip"><b id="score">0000</b><small>PTS</small></span>
+      <span class="game-clock"><span id="clock">--:--</span><small id="daypart">CAT</small></span>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Couper les sons" title="Activer ou couper les sons">SON <span id="sound-state">ON</span></button>
+    </div>
+  </header>
+
+  <main class="game-root" id="mission">
+    <section class="launch-screen" id="home-screen" aria-labelledby="launch-title">
+      <div class="launch-shell">
+        <div class="launch-overline"><span class="launch-live"></span> NUIT DE L’INFO 2026 <i>·</i> DÉFI CTRL+ALT+LAB</div>
+        <div class="launch-grid">
+          <div class="launch-copy">
+            <p class="launch-kicker">MISSION SCIENTIFIQUE · NAMIBIE · ÉTÉ AUSTRAL</p>
+            <h1 id="launch-title">Seul dans<br>le <em>Namib</em></h1>
+            <p class="launch-lede">121 jours en autonomie. Demain, un raid de quatre jours avec un sac de 70 kg, dans l’un des déserts les plus chauds de la planète.</p>
+            <div class="launch-actions">
+              <button class="launch-button" id="start-game" type="button"><span>▶</span> ENTRER DANS L’EXPÉDITION</button>
+              <button class="launch-demo" id="simulate-home" type="button">⚠ SIMULER UN DÉPASSEMENT</button>
+            </div>
+            <p class="launch-save-note" id="launch-save-note" role="status" aria-live="polite" hidden></p>
+            <div class="launch-facts"><span><b>QrX16</b><small>MULE ROBOTISÉE</small></span><i></i><span><b>CH2019</b><small>VIGIE DU CAMP</small></span><i></i><span><b>121 J</b><small>EN AUTONOMIE</small></span></div>
+          </div>
+          <div class="launch-art" aria-label="Illustration du rover et de l’explorateur dans les dunes du Namib" role="img">
+            <div class="launch-art-label"><span>23°32′ S · 15°45′ E</span><b>SECTEUR NAMIB / 01</b></div>
+            <svg class="launch-illustration" viewBox="0 0 720 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="launchSky" x2="0" y2="1"><stop stop-color="#37494b"/><stop offset=".58" stop-color="#bb7551"/><stop offset="1" stop-color="#e1a15e"/></linearGradient>
+                <linearGradient id="launchDune" x2="0" y2="1"><stop stop-color="#e6b56f"/><stop offset="1" stop-color="#a95e40"/></linearGradient>
+                <linearGradient id="launchBody" x2="1" y2="1"><stop stop-color="#71817a"/><stop offset="1" stop-color="#263b3e"/></linearGradient>
+              </defs>
+              <rect width="720" height="440" fill="url(#launchSky)"/>
+              <circle cx="510" cy="122" r="60" fill="#ffd69a" opacity=".8"/>
+              <path d="M0 245 Q130 165 260 231 T520 215 T720 197 V440 H0Z" fill="#695041" opacity=".74"/>
+              <path d="M0 282 Q145 211 303 280 T602 265 T820 283 V440 H0Z" fill="#c58451"/>
+              <path d="M-30 344 Q120 279 287 329 T580 323 T790 305 V460 H-30Z" fill="url(#launchDune)"/>
+              <path d="M-20 369 Q151 330 300 368 T601 360 T790 344" fill="none" stroke="#f2c57f" stroke-width="3" opacity=".65"/>
+              <g fill="#f2c57f" opacity=".7"><circle cx="109" cy="97" r="2"/><circle cx="187" cy="136" r="1.7"/><circle cx="601" cy="72" r="2"/><circle cx="654" cy="155" r="1.4"/></g>
+              <g transform="translate(176 300)" stroke="#40392f" stroke-width="5" stroke-linejoin="round">
+                <ellipse cx="91" cy="79" rx="103" ry="17" fill="#432f25" opacity=".52" stroke="none"/>
+                <path d="M-8 39 15 10 151 10 176 39 168 75 4 75Z" fill="url(#launchBody)"/>
+                <path d="M32 13h78v28H32z" fill="#293b3d"/><path d="M44 17h53v20H44z" fill="#8eb3ad" stroke="#dfb56f" stroke-width="3"/>
+                <path d="M0 42h164M31 11l-16 29m119-29 17 29" fill="none" stroke="#dfb56f" stroke-width="3"/>
+                <g fill="#20282a" stroke="#d5b176" stroke-width="3"><rect x="-4" y="60" width="37" height="23" rx="10"/><rect x="133" y="60" width="37" height="23" rx="10"/></g>
+                <circle cx="85" cy="29" r="13" fill="#d5c7a6" stroke="#293b3d" stroke-width="3"/><path d="M80 28a8 8 0 0 1 11-7v14a8 8 0 0 1-11-7" fill="#64a8a6" stroke="none"/>
+                <path d="M173 38l20-16" fill="none" stroke="#e8c17c" stroke-width="3"/><circle cx="196" cy="19" r="5" fill="#ff7457" stroke="none"/>
+              </g>
+              <g transform="translate(450 305)" stroke="#273b3d" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="13" cy="61" rx="27" ry="10" fill="#493225" opacity=".5" stroke="none"/>
+                <path d="M-1 35l-7 18m23-18 9 18" fill="none" stroke-width="8"/><path d="M-9 54h9m17 0h8" fill="none" stroke="#eab66c" stroke-width="3"/>
+                <path d="M1 22l-5 16 24 2 3-17" fill="#e2c48e" stroke-width="3"/><rect x="-12" y="23" width="9" height="16" rx="3" fill="#a25e40" stroke-width="3"/>
+                <path d="M4 21l-4 9m18-9 8 12" fill="none" stroke-width="5"/><circle cx="9" cy="9" r="11" fill="#dbcba9" stroke-width="3"/><path d="M5 8a7 7 0 0 1 11-5v11a7 7 0 0 1-11-6" fill="#4c8986" stroke="none"/>
+              </g>
+              <g stroke="#493729" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"><path d="M85 355v-34m0 14-15-18m15 26 17-17m-17 5 1-20"/><path d="M645 344v-45m0 24-19-24m19 34 21-19m-21 1 4-24"/></g>
+              <g fill="#684932"><path d="m63 370 22-18 22 17-5 6H68Zm560-5 21-19 27 16-8 7h-35Z"/><circle cx="282" cy="392" r="5"/><circle cx="300" cy="384" r="3"/><circle cx="545" cy="371" r="5"/></g>
+            </svg>
+            <div class="launch-caption"><b>QRX16 + EXPLORATEUR</b><span>Ensemble, ils vont plus loin.</span></div>
+          </div>
+        </div>
+        <div class="launch-lower">
+          <article class="launch-info"><span class="launch-index">01 / OBJET CONNECTÉ · EN DIRECT</span><h2>CH2019 · Vigie du camp</h2><p>Une balise autonome surveille la température, l’hygrométrie, les rafales et le périmètre autour de la base.</p><div class="launch-mini-sensors"><span><b id="home-temp">--.-°</b><small>TEMP</small></span><span><b id="home-hum">--%</b><small>HYGRO</small></span><span><b id="home-wind">--</b><small>VENT</small></span></div></article>
+          <article class="launch-info launch-thresholds"><span class="launch-index">02 / SEUILS DE SÉCURITÉ</span><div><b>42°</b><small>VIGILANCE</small><b>46°</b><small>ALERTE</small><b>16 / 12%</b><small>AIR SEC / CRITIQUE</small><b>45 / 55</b><small>VENT · km/h</small></div><p>Les mesures évoluent en direct et le cockpit propose une consigne adaptée.</p></article>
+          <article class="launch-info launch-guide"><span class="launch-index">03 / TÉLÉ-ASSISTANCE</span><h2>Nia garde le lien</h2><p>Au QG, elle suit l’état de l’explorateur, aide aux protocoles et reste disponible par radio.</p></article>
+        </div>
+        <div class="launch-footer"><span>UN JUMEAU NUMÉRIQUE · DONNÉES SIMULÉES EN TEMPS RÉEL</span><span>UNE PAGE · UN RAID · ZÉRO EXPLORATEUR LAISSÉ SEUL</span></div>
+      </div>
+    </section>
+
+    <div class="game-view" id="game-view" hidden>
+    <section class="mission-hud" aria-label="État du raid">
+      <div class="mission-brief">
+        <div class="mission-overline"><span class="mission-number">RAID 01</span><span class="separator">/</span><span id="mission-status">EN ATTENTE</span></div>
+        <h1 id="objective-title">Préparer le départ</h1>
+        <p id="objective-copy">Vérifiez QrX16 avant de quitter le camp.</p>
+        <div class="objective-progress"><span id="objective-progress"></span></div>
+      </div>
+      <div class="vitals" aria-label="État de l’explorateur et du rover">
+        <div class="vital" id="vital-health"><div class="vital-label"><span>FORME · SANTÉ</span><b id="health-value">100%</b></div><div class="vital-track" role="progressbar" aria-label="Santé de l’explorateur" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="health-bar"></i></div></div>
+        <div class="vital" id="vital-water"><div class="vital-label"><span>EAU · RÉSERVE</span><b id="water-value">100%</b></div><div class="vital-track" role="progressbar" aria-label="Réserve d’eau" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="water-bar"></i></div></div>
+        <div class="vital" id="vital-battery"><div class="vital-label"><span>BATTERIE · QRX16</span><b id="battery-value">100%</b></div><div class="vital-track" role="progressbar" aria-label="Batterie de QrX16" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="battery-bar"></i></div></div>
+        <p class="vital-help">FORME = santé · EAU baisse en mouvement · BATTERIE baisse en conduisant. Jauge orange : faible (&lt;32%); rouge : critique (&lt;16%).</p>
+      </div>
+    </section>
+
+    <section class="world-stage" id="world-stage" tabindex="-1" aria-label="Zone de jeu. Déplacez l’explorateur à pied ou conduisez QrX16 dans le désert.">
+      <canvas id="world" aria-label="Vue du désert du Namib en jeu"></canvas>
+      <div class="world-vignette" aria-hidden="true"></div>
+      <div class="world-topline"><span class="world-location"><i></i><span id="location-name">CAMP HORIZON</span></span><span class="world-coords" id="coordinates">23°32′ S · 15°45′ E</span></div>
+      <div class="quest-marker" id="quest-marker"><span class="quest-marker-icon">⌖</span><span><b>OBJECTIF ACTIF</b><strong id="target-distance">À PROXIMITÉ</strong></span></div>
+      <div class="interaction-prompt" id="interaction-prompt" hidden><kbd id="interaction-key">E</kbd><span id="interaction-label">Interagir</span></div>
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      <aside class="field-assistant" id="field-assistant" aria-label="Aide radio de Nia au QG">
+        <div class="assistant-portrait" aria-hidden="true"><i></i><b></b></div>
+        <div class="assistant-copy"><div class="assistant-name"><b>NIA</b><span>QG · APPUI MISSION</span><i>EN LIGNE</i></div><p id="assistant-message">Radio vérifiée. Contrôle les réserves, puis prends QrX16. Je te guide à chaque étape.</p><button id="assistant-hint" type="button">⌁ RÉPÉTER LE CONSEIL</button></div>
+      </aside>
+      <div class="driving-controls" aria-label="Commandes de déplacement à pied et de conduite du rover">
+        <div class="driving-label"><strong id="movement-mode">EXPLORATEUR À PIED</strong><small id="movement-hint">WASD · avancer / inspecter</small></div>
+        <div class="dpad"><span></span><button type="button" data-drive="north" aria-label="Conduire vers le nord">▲</button><span></span><button type="button" data-drive="west" aria-label="Conduire vers l’ouest">◀</button><button type="button" data-drive="south" aria-label="Conduire vers le sud">▼</button><button type="button" data-drive="east" aria-label="Conduire vers l’est">▶</button></div>
+        <button class="interact-touch" id="interact-touch" type="button">INTERAGIR <kbd>E</kbd></button>
+        <button class="vehicle-toggle" id="vehicle-toggle" type="button">MONTER<br><small>F · QrX16</small></button>
+        <button class="boost-button" id="boost" type="button" aria-pressed="false">SPRINT<br><small>SHIFT</small></button>
+      </div>
+      <div class="world-bottom-hint"><span>WASD / FLÈCHES</span><i></i><span>F · MONTER / SORTIR</span><i></i><span>E · INSPECTER</span><i></i><span id="speed-readout">0 KM/H</span></div>
+    </section>
+
+    <aside class="tablet-dock" id="tablet-dock" aria-label="Tablette de terrain CH2019, aperçu de mission">
+      <div class="tablet-shell">
+        <div class="tablet-heading">
+          <div class="tablet-brand"><span class="tablet-screw">+</span><span><b>TABLETTE <i>CH2019</i></b><small>GPS · VITALITÉ · NAVIGATION / MK II</small></span></div>
+          <button id="tablet-toggle" class="tablet-toggle" type="button" aria-expanded="false" aria-controls="tablet-screen">CARTE <span>↗</span></button>
+        </div>
+        <div class="tablet-preview">
+          <div class="preview-status"><i id="tablet-light"></i><span id="tablet-status">SYSTÈME NOMINAL</span><small id="tablet-time">SYNC · --:--</small></div>
+          <button class="tablet-objective" id="tablet-nav" type="button" title="Ouvrir la carte explorée"><canvas id="tablet-preview-map" aria-hidden="true"></canvas><i>⌖</i><span><small>CARTE EXPLORÉE · PROCHAIN REPÈRE</small><b id="tablet-objective">DIAGNOSTIC CAMP · -- M</b></span><strong>CARTE ↗</strong></button>
+          <div class="preview-readings"><span><b id="mini-temp">--.-°</b><small>TEMP</small></span><span><b id="mini-hum">--%</b><small>HYGRO</small></span><span><b id="mini-wind">--</b><small>VENT</small></span></div>
+        </div>
+        <button class="demo-button" id="simulate" type="button"><span aria-hidden="true">⚠</span> SIMULER UN DÉPASSEMENT</button>
+        <section class="tablet-screen" id="tablet-screen" hidden>
+          <nav class="tablet-tabs" role="tablist" aria-label="Écrans de la tablette">
+            <button id="tab-map" type="button" role="tab" data-tab="map" aria-controls="page-map" aria-selected="true">CARTE</button>
+            <button id="tab-telemetry" type="button" role="tab" data-tab="telemetry" aria-controls="page-telemetry" aria-selected="false">CAPTEURS</button>
+            <button id="tab-journal" type="button" role="tab" data-tab="journal" aria-controls="page-journal" aria-selected="false">JOURNAL</button>
+            <button id="tab-inventory" type="button" role="tab" data-tab="inventory" aria-controls="page-inventory" aria-selected="false">SAC</button>
+          </nav>
+          <div class="tablet-page" id="page-telemetry" role="tabpanel" aria-labelledby="tab-telemetry" data-page="telemetry" hidden>
+            <div class="tablet-page-title"><div><small>CH2019 · CAMP HORIZON</small><h2>État du terrain</h2></div><span class="online-tag">● EN DIRECT</span></div>
+            <div class="sensor-grid">
+              <article class="sensor-card" id="sensor-temp"><span>TEMPÉRATURE AIR</span><strong><b id="temp">--.-</b> <small>°C</small></strong><div class="sensor-threshold">VIGILANCE 42° · ALERTE 46°</div><div class="sensor-meter"><i id="bar-temp"></i></div></article>
+              <article class="sensor-card" id="sensor-soil"><span>SURFACE DU SABLE</span><strong><b id="ground-temp">--.-</b> <small>°C</small></strong><div class="sensor-threshold">VIGILANCE 52° · ALERTE 56°</div><div class="sensor-meter"><i id="bar-soil"></i></div></article>
+              <article class="sensor-card" id="sensor-hum"><span>HYGROMÉTRIE</span><strong><b id="hum">--</b> <small>%</small></strong><div class="sensor-threshold">VIGILANCE ≤16% · ALERTE ≤12%</div><div class="sensor-meter"><i id="bar-hum"></i></div></article>
+              <article class="sensor-card" id="sensor-wind"><span>VENT / RAFALES</span><strong><b id="wind">--.-</b> <small>km/h</small></strong><div class="sensor-threshold">VIGILANCE 45 · ALERTE 55</div><div class="sensor-meter"><i id="bar-wind"></i></div></article>
+              <article class="sensor-card" id="sensor-solar"><span>PRODUCTION SOLAIRE</span><strong><b id="solar-output">--</b> <small>%</small></strong><div class="sensor-threshold">FAIBLE ≤20% · NULLE ≤8%</div><div class="sensor-meter"><i id="bar-solar"></i></div></article>
+              <article class="sensor-card" id="sensor-perimeter"><span>PÉRIMÈTRE</span><strong class="perimeter-value" id="perimeter">CLAIR</strong><div class="sensor-threshold">CH2019 · RÉSEAU 7 NŒUDS</div><div class="sensor-meter"><i id="bar-perimeter"></i></div></article>
+            </div>
+            <div class="alert-card" id="alert-card"><span class="alert-icon">!</span><div><b id="alert-title">SURVEILLANCE ACTIVE</b><p id="alert-message">Le camp et ses abords sont sous surveillance. Les mesures se mettent à jour en continu.</p></div></div>
+            <div class="chart-card"><div class="chart-heading"><span>TEMPÉRATURE · 90 DERNIÈRES SECONDES</span><small>SEUIL 42°C</small></div><canvas id="telemetry-chart" aria-label="Courbe de température récente"></canvas></div>
+          </div>
+          <div class="tablet-page" id="page-map" role="tabpanel" aria-labelledby="tab-map" data-page="map">
+            <div class="tablet-page-title"><div><small>POSITION · ITINÉRAIRE · POINTS D’INTÉRÊT</small><h2>Carte de secteur</h2></div><span class="online-tag">GPS · FIX</span></div>
+            <p class="map-howto">Repère pulsant = mission principale. <b>O1/O2</b> = oasis et marchés; <b>C1–C3</b> = ravitaillement; <b>I1–I3</b> = balises CH2019; <b>S</b> = Sana. <b>T1/T2</b> sont les temples du second chapitre. Descends du rover et appuie sur E.</p>
+            <canvas id="mini-map" aria-label="Carte explorée avec position de l’explorateur, position de QrX16, itinéraire et prochain repère"></canvas>
+            <div class="map-legend"><span><i class="legend-player"></i> Explorateur</span><span><i class="legend-rover"></i> QrX16</span><span><i class="legend-trail"></i> Tracé exploré</span><span><i class="legend-target"></i> Prochain point</span><span><i class="legend-oasis"></i> Oasis / marché</span><span><i class="legend-camp"></i> Camp</span><span><i class="legend-heli"></i> Hélisurface</span><span><i class="legend-site"></i> Sites IOT / temples</span></div>
+            <div class="map-coordinates"><span>POSITION ACTUELLE</span><b id="map-coordinates">23°32′ S · 15°45′ E</b></div>
+            <div class="forecast-strip"><span><i>⌁</i><b>PRÉVISION · +15 MIN</b></span><strong id="forecast-temperature">--.-°C</strong><small id="forecast-summary">Calcul des conditions du secteur…</small></div>
+          </div>
+          <div class="tablet-page" id="page-journal" role="tabpanel" aria-labelledby="tab-journal" data-page="journal" hidden>
+            <div class="tablet-page-title"><div><small>MISSION SEUL DANS LE NAMIB · DEUX CHAPITRES</small><h2>Journal de raid</h2></div><span class="online-tag" id="mission-progress">0 / 12</span></div>
+            <ol class="mission-list" id="mission-list">
+              <li data-step="0"><span class="mission-check">01</span><div><b>Vérifier le paquetage</b><small>Radio, téléphone, eau et kit médical.</small></div></li>
+              <li data-step="1"><span class="mission-check">02</span><div><b>Entretenir le solaire</b><small>Réparer le circuit de charge du camp.</small></div></li>
+              <li data-step="2"><span class="mission-check">03</span><div><b>Inspecter CH2019</b><small>Confirmer le retour des capteurs de périmètre.</small></div></li>
+              <li data-step="3"><span class="mission-check">04</span><div><b>Relais de crête</b><small>Rétablir les télécommunications avec le QG.</small></div></li>
+              <li data-step="4"><span class="mission-check">05</span><div><b>Échantillon et réserve</b><small>Prélever le sol puis répartir les six litres.</small></div></li>
+              <li data-step="5"><span class="mission-check">06</span><div><b>Retour et transmission</b><small>Choisir la sortie et transmettre le rapport au QG.</small></div></li>
+              <li data-step="6"><span class="mission-check">07</span><div><b>Un SOS dans le silence</b><small>Décoder le message oublié par CH2019.</small></div></li>
+              <li data-step="7"><span class="mission-check">08</span><div><b>Les miroirs des Éclats</b><small>Ouvrir l’archive du temple T1.</small></div></li>
+              <li data-step="8"><span class="mission-check">09</span><div><b>La position d’Amara</b><small>Trianguler les signaux des balises.</small></div></li>
+              <li data-step="9"><span class="mission-check">10</span><div><b>La fenêtre d’accalmie</b><small>Calibrer les girouettes avec Sana.</small></div></li>
+              <li data-step="10"><span class="mission-check">11</span><div><b>Rallumer le relais</b><small>Reconnecter les canaux de secours.</small></div></li>
+              <li data-step="11"><span class="mission-check">12</span><div><b>Ramener Amara</b><small>Organiser l’extraction et transmettre le rapport final.</small></div></li>
+            </ol>
+            <section class="sidequest-list" aria-label="Arborescence des missions">
+              <h3>Arbre des missions</h3><p>Le tronc jaune suit le raid principal. Chaque carte verte est une branche facultative, avec son lieu et sa récompense.</p>
+              <div class="quest-tree-root"><b>RACINE · CAMP HORIZON</b><span>Signal CH2019 → deux chapitres · douze protocoles</span></div>
+              <div class="quest-branches">
+                <article class="quest-branch" data-oasis="0"><b>O1 · Relancer la pompe ensablée</b><span>Marché des Aiguilles · +20% eau · +40 pts</span></article>
+                <article class="quest-branch" data-oasis="1"><b>O2 · Rendre le puits potable</b><span>Marché du Vent · +20% eau · +40 pts</span></article>
+                <article class="quest-branch" data-cache-quest><b>Cache · Trier la balise de détresse</b><span>Près du dépôt · eau → énergie → soins · +1 cellule</span></article>
+                <article class="quest-branch" data-wind-quest><b>S · Aider Sana à calibrer la girouette</b><span>Atelier météo · +1 trousse · +45 pts</span></article>
+                <article class="quest-branch" data-supply-quest><b>Convoi · Retrouver trois caisses</b><span>C1–C3 · objets à porter · <strong id="supply-quest-progress">0/3 caisses</strong> · +75 pts</span></article>
+                <article class="quest-branch" data-iot-quest><b>CH2019 · Reconstruire le réseau</b><span>I1–I3 · relever les capteurs · <strong id="iot-quest-progress">0/3 balises</strong> · +1 cellule · +90 pts</span></article>
+                <article class="quest-branch"><b>CHAPITRE II · SOS fantôme</b><span>T1 · balises CH2019 · Sana · relais · sauvetage d’Amara</span></article>
+              </div>
+            </section>
+            <div class="log-box"><b>TRANSMISSIONS RÉCENTES</b><ul id="event-log"><li><time>00:00</time> Liaison CH2019 établie.</li><li><time>00:01</time> QrX16 prêt au départ.</li></ul></div>
+          </div>
+          <div class="tablet-page" id="page-inventory" role="tabpanel" aria-labelledby="tab-inventory" data-page="inventory" hidden>
+            <div class="tablet-page-title"><div><small>ÉQUIPEMENT PORTÉ · UTILISABLE</small><h2>Sac de terrain</h2></div><span class="online-tag">KIT</span></div>
+            <p class="inventory-howto">Les caisses ajoutent du poids. Au-delà des 12 kg conseillés, tu marches moins vite et tu consommes plus d’eau. Utilise des provisions pour alléger le sac.</p>
+            <div class="inventory-weight" id="inventory-weight" role="meter" aria-label="Poids transporté" aria-valuemin="0" aria-valuemax="12" aria-valuenow="5.6"><div><b>CHARGE DU SAC</b><strong id="inventory-weight-text">5.6 / 12 kg</strong></div><span><i id="inventory-weight-bar"></i></span><small id="inventory-weight-note">CHARGE CONFORTABLE · 12 kg conseillés</small></div>
+            <div class="inventory-grid">
+              <article class="inventory-item"><b>Trousse médicale</b><span>+25% FORME · utile sous pression</span><strong id="item-medical-count">2</strong><button type="button" data-use-item="medical">UTILISER</button></article>
+              <article class="inventory-item"><b>Gourde de secours</b><span>+20% EAU · ralentit l’épuisement</span><strong id="item-water-count">2</strong><button type="button" data-use-item="water">BOIRE</button></article>
+              <article class="inventory-item"><b>Cellule QrX16</b><span>+25% BATTERIE · recharge rover</span><strong id="item-battery-count">1</strong><button type="button" data-use-item="battery">RECHARGER</button></article>
+            </div>
+            <div id="inventory-feedback" class="inventory-feedback" role="status" aria-live="polite">Tes objets sont sauvegardés avec le raid.</div>
+          </div>
+          <div id="slot-staging" hidden>
+            <section class="slot-module" id="slot-root" aria-labelledby="slot-title" aria-describedby="slot-subtitle">
+    <div class="slot-desert-bg" aria-hidden="true">
+      <div class="slot-sun-glow"></div>
+      <div class="slot-sand-drift"></div>
+      <svg class="slot-dunes" viewBox="0 0 800 160" preserveAspectRatio="none">
+        <path class="slot-dune-back" d="M0,118 C140,68 250,132 410,92 C560,54 670,116 800,82 L800,160 L0,160 Z"></path>
+        <path class="slot-dune-front" d="M0,134 C190,104 310,148 510,112 C640,88 730,126 800,114 L800,160 L0,160 Z"></path>
+      </svg>
+    </div>
+
+    <div class="slot-inner">
+      <header class="slot-head">
+        <div class="slot-brand-wrap">
+          <div class="slot-brand">
+            <h2 id="slot-title" class="slot-title" title="Simulateur Logistique d'Optimisation Tactique">S.L.O.T.</h2>
+            <span class="slot-sector">NAMIB · 24°S</span>
+            <span class="slot-fatigue-tag" id="slot-fatigue-badge" hidden>FATIGUE</span>
+          </div>
+          <p class="slot-subtitle" id="slot-subtitle">Simulateur Logistique d'Optimisation Tactique · Aide à la décision IA</p>
+        </div>
+
+        <div class="slot-telemetry" id="slot-telemetry" aria-label="Télémétrie Namib">
+          <span class="slot-pill" id="slot-pill-heat" title="Température sol / air">
+            <svg class="slot-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <strong id="slot-val-heat">58°/42°</strong>
+          </span>
+
+          <span class="slot-pill" id="slot-pill-bat" title="Batterie robot QrX16">
+            <svg class="slot-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="7" width="16" height="10" rx="2"></rect>
+              <line x1="22" y1="11" x2="22" y2="13"></line>
+            </svg>
+            <strong id="slot-val-battery">80%</strong>
+          </span>
+
+          <span class="slot-pill" id="slot-pill-water" title="Réserve d'eau et hygrométrie">
+            <svg class="slot-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+            <strong id="slot-val-water">70%</strong>
+          </span>
+
+          <span class="slot-pill" id="slot-pill-snake" title="Périmètre CH2019">
+            <svg class="slot-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+              <line x1="12" y1="12" x2="18" y2="6"></line>
+            </svg>
+            <strong id="slot-val-snake">RAS</strong>
+          </span>
+
+          <button type="button" class="slot-icon-btn" id="slot-mute" aria-pressed="false" aria-label="Couper ou activer le son" title="Audio">
+            <svg class="slot-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="slot-stake-bar">
+        <div class="slot-chips" aria-label="Jetons d'autonomie">
+          <div class="slot-chip" id="slot-chip-en" title="Jetons d'énergie (coût par simulation)">
+            <span class="slot-chip-disc">
+              <svg class="slot-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </span>
+            <strong id="slot-en">8</strong>
+            <span class="slot-chip-float" id="slot-float-en" aria-hidden="true"></span>
+          </div>
+
+          <div class="slot-chip" id="slot-chip-wa" title="Jetons d'hydratation (engagés en All-In)">
+            <span class="slot-chip-disc slot-chip-water">
+              <svg class="slot-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </span>
+            <strong id="slot-wa">8</strong>
+            <span class="slot-chip-float" id="slot-float-wa" aria-hidden="true"></span>
+          </div>
+
+          <div class="slot-streak" id="slot-streak" title="Série de protocoles validés (bonus dès x3)">
+            <span>SÉRIE</span>
+            <strong id="slot-streak-val">x1</strong>
+          </div>
+        </div>
+
+        <fieldset class="slot-vol">
+          <legend class="slot-sr-only">Niveau de risque</legend>
+          <label class="slot-vol-opt">
+            <input type="radio" name="slot-vol" value="prudent" checked>
+            <span>PRUDENT</span>
+          </label>
+          <label class="slot-vol-opt slot-vol-allin">
+            <input type="radio" name="slot-vol" value="allin">
+            <span>ALL-IN</span>
+          </label>
+        </fieldset>
+      </div>
+      <p class="slot-mode-help"><b>PRUDENT</b> : 1 jeton Énergie par tirage. <b>ALL-IN</b> : 1 Énergie + 1 Eau misés, récompense potentielle plus élevée mais chance de double réduite. Les jetons n’ont aucune valeur réelle.</p>
+
+      <div class="slot-deck" id="slot-deck">
+        <div class="slot-particles" id="slot-particles" aria-hidden="true"></div>
+
+        <div class="slot-odds-strip">
+          <div class="slot-odds-meta">
+            <span class="slot-odds-label">SURVIE</span>
+            <strong class="slot-score" id="slot-score">--%</strong>
+            <span class="slot-multiplier" id="slot-multiplier">x1.0</span>
+          </div>
+          <div class="slot-meter" aria-hidden="true">
+            <div class="slot-meter-fill" id="slot-bar"></div>
+          </div>
+        </div>
+
+        <div class="slot-machine">
+          <div class="slot-payline" id="slot-payline" aria-hidden="true"></div>
+
+          <div class="slot-reels">
+            <div class="slot-col">
+              <span class="slot-col-tag">QrX16</span>
+              <div class="slot-reel" id="slot-reel-0" role="img" aria-label="Rouleau QrX16">
+                <div class="slot-strip" id="slot-strip-0"></div>
+              </div>
+              <button type="button" class="slot-btn slot-hold" data-i="0" aria-pressed="false">
+                HOLD <kbd>1</kbd>
+              </button>
+            </div>
+
+            <div class="slot-col">
+              <span class="slot-col-tag">SURVIE</span>
+              <div class="slot-reel" id="slot-reel-1" role="img" aria-label="Rouleau survie">
+                <div class="slot-strip" id="slot-strip-1"></div>
+              </div>
+              <button type="button" class="slot-btn slot-hold" data-i="1" aria-pressed="false">
+                HOLD <kbd>2</kbd>
+              </button>
+            </div>
+
+            <div class="slot-col">
+              <span class="slot-col-tag">CH2019</span>
+              <div class="slot-reel" id="slot-reel-2" role="img" aria-label="Rouleau CH2019">
+                <div class="slot-strip" id="slot-strip-2"></div>
+              </div>
+              <button type="button" class="slot-btn slot-hold" data-i="2" aria-pressed="false">
+                HOLD <kbd>3</kbd>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="slot-verdict" id="slot-result" aria-live="polite">
+          <span class="slot-verdict-badge">PRÊT</span>
+          <span class="slot-verdict-text">Croupier IA calibré sur le Namib. Lancez une simulation.</span>
+        </div>
+
+        <div class="slot-ai-bar" id="slot-ai-bar" aria-live="polite">
+          <span class="slot-ai-tag" id="slot-ai-tag">IA · LOGIT</span>
+          <span class="slot-ai-hint" id="slot-ai-hint">Estimation logistique · apprentissage local sur tes choix de mission.</span>
+        </div>
+      </div>
+
+      <div class="slot-gamble-panel" id="slot-gamble-panel" hidden>
+        <div class="slot-gamble-track" aria-hidden="true">
+          <div class="slot-gamble-zone slot-gamble-win">x2 SOLAIRE</div>
+          <div class="slot-gamble-zone slot-gamble-lose">SURCHAUFFE</div>
+          <div class="slot-gamble-cursor" id="slot-gamble-cursor"></div>
+        </div>
+        <span class="slot-gamble-status" id="slot-gamble-status" aria-live="polite">Surcharge en cours...</span>
+      </div>
+
+      <div class="slot-cta-row">
+        <button type="button" class="slot-btn slot-spin" id="slot-spin">
+          <span class="slot-spin-sheen" aria-hidden="true"></span>
+          <span class="slot-spin-label">SIMULER</span>
+          <kbd>ESPACE</kbd>
+        </button>
+
+        <button type="button" class="slot-btn slot-recharge" id="slot-recharge" hidden>
+          SOLAIRE +3 · −5% BATTERIE
+        </button>
+      </div>
+
+      <div class="slot-decision-row" id="slot-decision-row" hidden>
+        <p class="slot-gamble-terms" id="slot-gamble-terms" hidden></p>
+        <button type="button" class="slot-btn slot-validate" id="slot-validate">
+          ENCAISSER PROTOCOLE
+        </button>
+        <button type="button" class="slot-btn slot-gamble-btn" id="slot-gamble-btn">
+          QUITTE OU DOUBLE
+        </button>
+      </div>
+
+      <footer class="slot-foot">
+        <span class="slot-ai-meta" id="slot-ai-meta">IA locale adaptative · 0 tirage</span>
+
+        <details class="slot-sim">
+          <summary>Bonus CGI &amp; IA</summary>
+          <div class="slot-sim-pills">
+            <button type="button" class="slot-sim-btn" id="slot-bonus-test">Test QG</button>
+            <button type="button" class="slot-sim-btn" id="slot-404-test">Test 404</button>
+            <button type="button" class="slot-sim-btn" id="slot-ai-reset">Reset IA</button>
+          </div>
+        </details>
+      </footer>
+    </div>
+  </section>
+          </div>
+          <div class="tablet-footer"><span>DONNÉES SIMULÉES · SAUVEGARDE AUTO</span><span id="last-update">SYNC --:--:--</span></div>
+        </section>
+      </div>
+    </aside>
+    <section class="quest-modal transition-window" id="quest-modal" role="dialog" aria-modal="true" aria-labelledby="quest-title" hidden>
+      <div class="quest-backdrop" data-quest-close></div>
+      <article class="quest-card" id="quest-card">
+        <div class="quest-card-head"><span><i></i> PROTOCOLE DE TERRAIN <b id="quest-stage">ÉTAPE 01 / 06</b></span><div class="quest-head-actions"><button class="quest-sound-toggle" id="quest-sound-toggle" type="button" aria-pressed="true" aria-label="Couper les sons">SON <b>ON</b></button><button id="quest-close" type="button" aria-label="Fermer le protocole">×</button></div></div>
+        <div class="quest-card-body"><div class="quest-assistant"><div class="assistant-portrait small" aria-hidden="true"><i></i><b></b></div><p><b>NIA · CONSEIL RADIO</b><span id="quest-hint"></span></p></div><p class="quest-kicker" id="quest-kicker">CHECK-LIST DE DÉPART</p><h2 id="quest-title">Vérification du paquetage</h2><p class="quest-description" id="quest-description"></p><div id="quest-game-content"></div><p class="quest-feedback" id="quest-feedback" role="status" aria-live="polite"></p></div>
+        <div class="quest-card-foot"><span>ASSISTANCE ACTIVE · PROGRESSION AUTO-SAUVEGARDÉE</span><button class="quest-action" id="quest-action" type="button">VALIDER LE PROTOCOLE</button></div>
+      </article>
+    </section>
+    </div>
+  </main>
+  <section class="market-modal transition-window" id="market-modal" role="dialog" aria-modal="true" aria-labelledby="market-title" hidden>
+    <div class="market-backdrop" data-market-close></div>
+    <article class="market-panel">
+      <header class="market-header"><div><small>ÉCHANGE SOLIDAIRE · RAVITAILLEMENT LOCAL</small><h2 id="market-title">Marché de l’oasis</h2><p id="market-description">Les équipes du désert troquent des jetons fictifs contre des protocoles utiles au raid.</p></div><button id="market-close" type="button" aria-label="Fermer le marché">×</button></header>
+      <section class="market-npc-card" aria-live="polite"><div class="market-npc-avatar" aria-hidden="true">●</div><div><small>HABITANTE · CONSEIL LOCAL</small><b id="market-npc-name">Yara · mécanicienne</b><p id="market-npc-dialogue">Le sable revient dans la pompe chaque après-midi. Purge avant de toucher à la vanne.</p></div><button id="market-npc-talk" type="button">PARLER À YARA</button></section>
+      <section class="oasis-task" aria-labelledby="oasis-task-title"><div><small>QUÊTE SECONDAIRE · AIDE AUX HABITANTS</small><h3 id="oasis-task-title">Réparer l’installation</h3><p id="oasis-task-copy">Aide les équipes de l’oasis à remettre leur système en état. Récompense : +20% d’eau et +40 points, une fois par oasis.</p></div><div class="oasis-task-actions"><button type="button" data-pump-step="">1 · ÉTAPE</button><button type="button" data-pump-step="">2 · ÉTAPE</button><button type="button" data-pump-step="">3 · ÉTAPE</button><span id="pump-feedback" role="status" aria-live="polite">Suis les consignes radio dans l’ordre.</span></div></section>
+      <div class="market-slot-heading"><b>TABLE DE STRATÉGIE S.L.O.T.</b><span>Jetons fictifs · résultat converti en ressources du raid</span></div>
+      <div class="market-slot-mount" id="market-slot-mount"></div>
+    </article>
+  </section>
+  <section class="cache-quest-modal transition-window" id="cache-quest-modal" role="dialog" aria-modal="true" aria-labelledby="cache-quest-title" hidden>
+    <div class="cache-quest-backdrop" data-cache-close></div><article class="cache-quest-card"><button id="cache-quest-close" type="button" aria-label="Fermer">×</button><small>QUÊTE SECONDAIRE · CACHE DE SECOURS</small><h2 id="cache-quest-title">Trier la balise de détresse</h2><p>Une caisse de secours est verrouillée. Nia lit l’étiquette : eau d’abord, énergie ensuite, soins en dernier. Récompense : 1 cellule QrX16 et 60 points.</p><div class="cache-sequence"><button type="button" data-cache-step="water">EAU</button><button type="button" data-cache-step="battery">ÉNERGIE</button><button type="button" data-cache-step="medical">SOINS</button></div><p id="cache-quest-feedback" role="status" aria-live="polite">Appuie dans l’ordre indiqué sur l’étiquette radio.</p></article>
+  </section>
+  <section class="cache-quest-modal transition-window" id="wind-quest-modal" role="dialog" aria-modal="true" aria-labelledby="wind-quest-title" hidden>
+    <div class="cache-quest-backdrop" data-wind-close></div><article class="cache-quest-card"><button id="wind-quest-close" type="button" aria-label="Fermer">×</button><small>QUÊTE SECONDAIRE · STATION DE SANA</small><h2 id="wind-quest-title">La girouette aveugle</h2><p>Sana, technicienne météo, a besoin d’un relevé fiable avant la prochaine rafale. Suis sa consigne et calibre la station en trois gestes. Récompense : 1 trousse médicale et 45 points.</p><div class="cache-sequence"><button type="button" data-wind-step="listen">ÉCOUTER</button><button type="button" data-wind-step="align">ORIENTER</button><button type="button" data-wind-step="lock">VERROUILLER</button></div><p id="wind-quest-feedback" role="status" aria-live="polite">Écouter → orienter → verrouiller.</p></article>
+  </section>
+  <script src="SLOT/slot-module.js"></script>
+</body>
+</html>

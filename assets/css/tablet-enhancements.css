@@ -1,0 +1,36 @@
+/* Rugged tablet: always a recognizable piece of field equipment */
+.tablet-dock { right: clamp(12px,2vw,28px); bottom: 16px; width: min(390px,calc(100vw - 24px)); }
+.tablet-shell { border: 4px solid #3d4a47; border-radius: 19px; background: #111a1c; box-shadow: 0 16px 48px #05090ad9, inset 0 0 0 2px #c9ad7640, inset 0 0 0 5px #11191c; }
+.tablet-heading { padding: 13px 14px 10px; border-radius: 13px 13px 0 0; }
+.tablet-brand b { display: block; color: #f5e5c4; font: 800 16px var(--display); letter-spacing: .08em; }
+.tablet-brand b i { margin-left: 4px; color: var(--amber); font-style: normal; }
+.tablet-brand small { font-size: 6.5px; }
+.tablet-screw { width: 25px; height: 25px; box-shadow: inset 0 0 0 3px #ffffff08; }
+.tablet-toggle { font-size: 7px; }
+.tablet-preview { padding: 9px 13px 8px; background: linear-gradient(100deg,#10191b,#182326); }
+.tablet-objective { width: calc(100% - 20px); min-height: 33px; margin-bottom: 7px; padding: 5px 8px; }
+.tablet-objective>i { font-size: 18px; }
+.tablet-objective small { font-size: 6px; }
+.tablet-objective b { font-size: 9px; }
+.preview-status { font-size: 7px; }
+.preview-readings b { font-size: 17px; }
+.demo-button { min-height: 32px; font-size: 9px; }
+.tablet-screen { max-height: min(61dvh,570px); }
+.tablet-tabs button { padding: 11px 3px 10px; font-size: 8px; }
+.tablet-page { padding: 13px; }
+.tablet-page-title h2 { font-size: 23px; }
+#mini-map { height: clamp(205px,27vh,275px); border: 1px solid #eed39b38; }
+.map-legend { padding: 8px 1px 5px; font-size: 6px; }
+.map-coordinates { padding: 8px 1px 3px; font-size: 7px; }
+.forecast-strip { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 10px; margin-top: 9px; padding: 9px 10px; border: 1px solid #80c4b538; background: linear-gradient(100deg,#80c4b50b,#f0ad570b); }
+.forecast-strip>span { display: flex; align-items: center; gap: 6px; color: #b7c8bd; font: 6.5px var(--mono); letter-spacing: .06em; }
+.forecast-strip>span i { color: var(--teal); font: 17px var(--display); font-style: normal; }
+.forecast-strip>strong { grid-column: 2; grid-row: 1 / span 2; color: var(--amber); font: 700 20px var(--display); }
+.forecast-strip>small { color: #a8ad9f; font: 6.5px var(--mono); }
+.tablet-footer { padding: 8px 12px; font-size: 6px; }
+.quest-marker { left: 20px; right: auto; }
+.tablet-dock:not(.open) { width: min(260px,calc(100vw - 24px)); }
+.tablet-dock:not(.open) .tablet-heading { padding: 10px; }
+.tablet-dock:not(.open) .tablet-brand b { font-size: 13px; }
+.tablet-dock:not(.open) .tablet-objective { width: calc(100% - 14px); margin-right: 7px; margin-left: 7px; }
+
