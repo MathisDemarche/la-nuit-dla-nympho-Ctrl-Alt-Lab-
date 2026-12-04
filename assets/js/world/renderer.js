@@ -23,32 +23,109 @@ const drawRover = function drawRover(ctx, x, y, angle, occupied) {
       ctx.fillStyle = '#edaa59'; ctx.beginPath(); ctx.arc(3, -1, 4.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#33464a'; ctx.beginPath(); ctx.arc(2, -2, 12, Math.PI, Math.PI * 2); ctx.fill();
     }
-    ctx.strokeStyle = '#efc37f'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(19, -11); ctx.lineTo(25, -23); ctx.stroke();
-    ctx.fillStyle = '#ff6b52'; ctx.beginPath(); ctx.arc(26, -25, 3, 0, Math.PI * 2); ctx.fill();
+    drawSignalRig(ctx, { x: 20, y: -11, height: 17, time: gameSeconds * 1000, active: false, type: 'whip', scale: .72, color: '#80c4b5' });
     ctx.fillStyle = '#f0ad57'; ctx.fillRect(23, -5, 5, 10);
     ctx.restore();
 };
 
-const drawExplorer = function drawExplorer(ctx, x, y, angle, moving, time) {
-    const step = moving ? Math.sin(walkCycle) * 4 : Math.sin(time / 420) * 0.7;
-    ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
-    ctx.fillStyle = '#33271d77'; ctx.beginPath(); ctx.ellipse(-1, 13, 14, 7, 0, 0, Math.PI * 2); ctx.fill();
-    // Two articulated legs make the walk cycle readable at game scale.
-    ctx.strokeStyle = '#24383b'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(-5, 4); ctx.lineTo(-7 + step, 11); ctx.lineTo(-10 + step * 1.2, 15); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(4, 4); ctx.lineTo(6 - step, 11); ctx.lineTo(9 - step * 1.2, 15); ctx.stroke();
-    ctx.strokeStyle = '#f0ad57'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(-10 + step * 1.2, 15); ctx.lineTo(-6 + step * 1.2, 15); ctx.moveTo(9 - step * 1.2, 15); ctx.lineTo(13 - step * 1.2, 15); ctx.stroke();
-    // Backpack, suit and moving arm use thick outlines for the illustrated game style.
-    ctx.fillStyle = '#be7544'; ctx.strokeStyle = '#253a3d'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(-12, -5, 8, 13, 3); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#e9c58f'; ctx.beginPath(); ctx.roundRect(-5, -8, 13, 15, 5); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#263b3d'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(4, -5); ctx.lineTo(7 + step * 0.5, 1); ctx.lineTo(5 + step * 0.5, 5); ctx.stroke();
-    ctx.fillStyle = '#d4c7a8'; ctx.strokeStyle = '#253a3d'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(3, -13, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#2c5357'; ctx.beginPath(); ctx.ellipse(7, -13, 4.5, 3.5, 0, -Math.PI / 2, Math.PI / 2); ctx.fill();
-    ctx.strokeStyle = '#efc37f'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(3, -13, 7, Math.PI, Math.PI * 2); ctx.stroke();
+const drawExplorer = function drawExplorer(ctx, x, y, angle, speed, time) {
+    const gait = Math.min(1, Math.max(0, speed / 35));
+    const phase = walkCycle;
+    const idleBreath = Math.sin(time / 780) * .28;
+    const bodyBob = Math.abs(Math.sin(phase)) * gait * 1.35 + idleBreath * (1 - gait);
+    const swing = Math.sin(phase) * 5.8 * gait;
+    const liftLeft = Math.max(0, Math.cos(phase)) * 2.5 * gait;
+    const liftRight = Math.max(0, Math.cos(phase + Math.PI)) * 2.5 * gait;
+    const forwardX = Math.cos(angle), forwardY = Math.sin(angle);
+    const sideX = -forwardY, sideY = forwardX;
+    ctx.save(); ctx.translate(x, y);
+    // The feet anchor to the sand. The body rises above them, like a low three-quarter camera view.
+    ctx.fillStyle = '#33271d70'; ctx.beginPath(); ctx.ellipse(0, 2, 10.5, 4.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#33271d35'; ctx.beginPath(); ctx.ellipse(-forwardX * 3, 3, 5.6, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+    const legs = [
+      { side: -1, stride: swing, lift: liftLeft },
+      { side: 1, stride: -swing, lift: liftRight },
+    ].map((leg) => {
+      const footX = sideX * leg.side * 3.1 + forwardX * leg.stride;
+      const footY = sideY * leg.side * 3.1 + forwardY * leg.stride - leg.lift;
+      return { ...leg, footX, footY, hipX: sideX * leg.side * 1.8, hipY: -12 + sideY * leg.side * 1.4 };
+    }).sort((a, b) => a.footY - b.footY);
+
+    // Far boot first, near boot last; raised kneecaps and the visible shin make the 3D stance clear.
+    legs.forEach((leg, index) => {
+      const nearSide = index === 1;
+      const kneeX = leg.hipX * .38 + leg.footX * .62;
+      const kneeY = -6.5 + leg.footY * .38;
+      const outline = nearSide ? '#233438' : '#344548';
+      const cloth = nearSide ? '#d8c092' : '#aaa185';
+      ctx.strokeStyle = outline; ctx.lineWidth = nearSide ? 7 : 6;
+      ctx.beginPath(); ctx.moveTo(leg.hipX, leg.hipY - bodyBob * .3); ctx.lineTo(kneeX, kneeY); ctx.lineTo(leg.footX, leg.footY); ctx.stroke();
+      ctx.strokeStyle = cloth; ctx.lineWidth = nearSide ? 4.2 : 3.4;
+      ctx.beginPath(); ctx.moveTo(leg.hipX, leg.hipY - bodyBob * .3); ctx.lineTo(kneeX, kneeY); ctx.lineTo(leg.footX, leg.footY); ctx.stroke();
+      ctx.fillStyle = '#27393b'; ctx.beginPath(); ctx.ellipse(kneeX, kneeY, 3.7, 3.8, .12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = nearSide ? '#e8c27d' : '#c1ad81'; ctx.beginPath(); ctx.ellipse(kneeX + .2, kneeY - .35, 2.35, 2.5, .12, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#f3d9a2'; ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(kneeX - .8, kneeY - 1); ctx.lineTo(kneeX + .8, kneeY - 1.4); ctx.stroke();
+
+      // Boots sit on the ground plane and turn their toe with the character's heading.
+      const toeX = leg.footX + forwardX * 2.5, toeY = leg.footY + forwardY * 2.5;
+      ctx.fillStyle = '#1e3034'; ctx.beginPath(); ctx.ellipse(toeX, toeY, 4.5, 2.8, angle, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = nearSide ? '#59665e' : '#45534f'; ctx.beginPath(); ctx.ellipse(toeX - forwardX * .5, toeY - forwardY * .5, 3.2, 1.8, angle, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#efbd70'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(toeX - sideX * 2.7, toeY - sideY * 2.7); ctx.lineTo(toeX + sideX * 2.7, toeY + sideY * 2.7); ctx.stroke();
+      ctx.fillStyle = '#ffe0a2'; ctx.beginPath(); ctx.arc(toeX + forwardX * 2.1, toeY + forwardY * 2.1, 1, 0, Math.PI * 2); ctx.fill();
+    });
+
+    ctx.translate(0, -bodyBob);
+    const suitShade = ctx.createLinearGradient(-8, -27, 8, -8);
+    suitShade.addColorStop(0, '#f4e3bf'); suitShade.addColorStop(.56, '#dcc194'); suitShade.addColorStop(1, '#a67a58');
+    const backpackX = -forwardX * 4 + sideX * 2.5;
+    const backpackY = -16 - forwardY * 2 + sideY * 2.5;
+    const packShade = ctx.createLinearGradient(backpackX - 5, backpackY - 7, backpackX + 4, backpackY + 7);
+    packShade.addColorStop(0, '#d7955b'); packShade.addColorStop(1, '#804a36');
+
+    // Far arm and pack sit behind the torso, with a tube and buckled field pack.
+    const armTravel = -swing * .55;
+    const farShoulderX = -sideX * 5.2, farShoulderY = -18 - sideY * 2;
+    ctx.strokeStyle = '#2c3d3e'; ctx.lineWidth = 5.4;
+    ctx.beginPath(); ctx.moveTo(farShoulderX, farShoulderY); ctx.lineTo(farShoulderX + forwardX * armTravel - sideX * 2, -12); ctx.lineTo(farShoulderX + forwardX * armTravel, -8); ctx.stroke();
+    ctx.strokeStyle = '#b5a27e'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(farShoulderX, farShoulderY); ctx.lineTo(farShoulderX + forwardX * armTravel - sideX * 2, -12); ctx.lineTo(farShoulderX + forwardX * armTravel, -8); ctx.stroke();
+    ctx.fillStyle = '#263a3c'; ctx.beginPath(); ctx.roundRect(backpackX - 4.5, backpackY - 7, 9, 14, 3); ctx.fill();
+    ctx.fillStyle = packShade; ctx.strokeStyle = '#263a3c'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.roundRect(backpackX - 3.8, backpackY - 6, 7.6, 12, 2.5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e6b56c'; ctx.beginPath(); ctx.roundRect(backpackX - 2.8, backpackY - 5.5, 5.6, 3, 1); ctx.fill();
+    ctx.strokeStyle = '#79c2b2'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(backpackX + sideX * 3.5, backpackY - 4); ctx.quadraticCurveTo(backpackX + sideX * 8, backpackY + 2, backpackX + sideX * 4, backpackY + 6); ctx.stroke();
+
+    // Upright, shaded torso: this is the change in viewpoint that exposes knees and feet below it.
+    ctx.fillStyle = '#26383a'; ctx.beginPath(); ctx.ellipse(0, -17, 7.7, 10.2, -.08, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = suitShade; ctx.beginPath(); ctx.ellipse(-.2, -17.5, 6.6, 9.3, -.08, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#c67c50'; ctx.beginPath(); ctx.ellipse(forwardX * 2, -16.5 + forwardY, 2.3, 6.2, angle * .12, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#f3d9a1'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(forwardX * 2, -21); ctx.lineTo(forwardX * 2, -12); ctx.stroke();
+    ctx.fillStyle = '#30474a'; ctx.beginPath(); ctx.ellipse(sideX * 4, -23, 3.5, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e3c28d'; ctx.beginPath(); ctx.ellipse(sideX * 4, -23.3, 2.5, 1.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f0ad57'; ctx.fillRect(-2.8, -8.7, 5.6, 1.5);
+
+    // Near arm hangs in front and swings opposite the leg, with a glove and elbow joint.
+    const nearShoulderX = sideX * 5.2, nearShoulderY = -18 + sideY * 2;
+    const elbowX = nearShoulderX + forwardX * armTravel * .48 + sideX * 2.2;
+    const handX = nearShoulderX + forwardX * armTravel + sideX * 3.2;
+    ctx.strokeStyle = '#26383a'; ctx.lineWidth = 5.8; ctx.beginPath(); ctx.moveTo(nearShoulderX, nearShoulderY); ctx.lineTo(elbowX, -12); ctx.lineTo(handX, -8); ctx.stroke();
+    ctx.strokeStyle = '#e5c998'; ctx.lineWidth = 3.3; ctx.beginPath(); ctx.moveTo(nearShoulderX, nearShoulderY); ctx.lineTo(elbowX, -12); ctx.lineTo(handX, -8); ctx.stroke();
+    ctx.fillStyle = '#e9c27f'; ctx.beginPath(); ctx.arc(elbowX, -12, 2.3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#d8c49c'; ctx.beginPath(); ctx.arc(handX, -8, 2.1, 0, Math.PI * 2); ctx.fill();
+
+    // Helmet is upright with the visor turned toward travel; the highlighted rim adds a 3D profile.
+    const headX = forwardX * 1.5, headY = -29 + forwardY * 1.5;
+    const helmetShade = ctx.createRadialGradient(headX - 2, headY - 3, 1, headX, headY, 7.5);
+    helmetShade.addColorStop(0, '#fff2d5'); helmetShade.addColorStop(.62, '#d8c9a9'); helmetShade.addColorStop(1, '#827764');
+    ctx.fillStyle = '#253a3d'; ctx.beginPath(); ctx.ellipse(headX, headY, 7, 7.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = helmetShade; ctx.beginPath(); ctx.ellipse(headX - .3, headY - .5, 6.1, 6.9, 0, 0, Math.PI * 2); ctx.fill();
+    const visorX = headX + forwardX * 4, visorY = headY + forwardY * 3;
+    ctx.fillStyle = '#1d393d'; ctx.beginPath(); ctx.ellipse(visorX, visorY, 3.5, 4.2, angle, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#4c9088'; ctx.beginPath(); ctx.ellipse(visorX - .45, visorY - .3, 2.35, 3.1, angle, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#f0c77f'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.ellipse(headX, headY - .5, 6.1, 6.9, 0, angle - .9, angle + .9); ctx.stroke();
+    ctx.strokeStyle = '#f4ffff'; ctx.globalAlpha = .75; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(visorX - sideX, visorY - sideY * 1.6); ctx.lineTo(visorX + sideX, visorY - sideY * .5); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.restore();
 };
 
@@ -304,11 +381,10 @@ const drawWorld = function drawWorld(now, dt) {
     }
     if (onFoot) {
       drawRover(ctx, rover.x - camera.x, rover.y - camera.y, rover.angle, false);
-      drawExplorer(ctx, player.x - camera.x, player.y - camera.y, player.angle, Math.hypot(player.vx, player.vy) > 8, now);
+      drawExplorer(ctx, player.x - camera.x, player.y - camera.y, player.angle, Math.hypot(player.vx, player.vy), now);
     } else {
       drawRover(ctx, player.x - camera.x, player.y - camera.y, player.angle, true);
     }
-
     const darkness = 0.47 * (1 - getSolarLevel());
     if (darkness > 0.025) {
       ctx.fillStyle = `rgba(12,21,30,${darkness})`;

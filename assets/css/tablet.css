@@ -81,7 +81,8 @@
 .map-legend .legend-tire { width: 10px; height: 3px; border-radius: 0; background: #ffc370; }
 .map-legend .legend-iot-mesh { width: 11px; height: 2px; border-radius: 0; background: #66f1d7; box-shadow: 0 0 6px #66f1d7; }
 .iot-mesh-status { display: flex; align-items: center; gap: 9px; margin: 8px 0 2px; padding: 9px 10px; border: 1px solid #66f1d755; background: linear-gradient(100deg,#123b3b,#142629 72%); box-shadow: inset 3px 0 #66f1d7; }
-.iot-mesh-icon { width: 25px; height: 25px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid #66f1d780; border-radius: 50%; color: #8dffe5; font: 20px/1 var(--mono); }
+.iot-mesh-icon { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid #66f1d780; border-radius: 50%; color: #8dffe5; background:radial-gradient(circle,#66f1d716,transparent 72%); box-shadow:inset 0 0 12px #66f1d718,0 0 14px #66f1d710; }
+.iot-mesh-icon .signal-antenna { width: 23px; height: 23px; }
 .iot-mesh-status > span:nth-child(2) { min-width: 0; display: grid; gap: 3px; }
 .iot-mesh-status b { color: #b6ffed; font: 800 10px var(--mono); letter-spacing: .06em; }
 .iot-mesh-status small { color: #d3ddd4; font: 8px var(--mono); line-height: 1.35; }

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">La dernière veille</title>
+  <desc id="desc">Illustration isométrique d’une équipe qui code autour d’une table pendant la nuit, avec une pizza, des carnets, une balise et un petit rover sous les étoiles.</desc>
+  <defs>
+    <linearGradient id="sky" x1="380" y1="0" x2="380" y2="540" gradientUnits="userSpaceOnUse"><stop stop-color="#101D25"/><stop offset=".62" stop-color="#1A2D31"/><stop offset="1" stop-color="#3A2B25"/></linearGradient>
+    <radialGradient id="moon"><stop stop-color="#FFF1CE"/><stop offset=".58" stop-color="#E7BE83"/><stop offset="1" stop-color="#E7BE83" stop-opacity="0"/></radialGradient>
+    <linearGradient id="duneA" x1="23" y1="307" x2="368" y2="499" gradientUnits="userSpaceOnUse"><stop stop-color="#B6714D"/><stop offset="1" stop-color="#594136"/></linearGradient>
+    <linearGradient id="duneB" x1="547" y1="261" x2="652" y2="488" gradientUnits="userSpaceOnUse"><stop stop-color="#D19A61"/><stop offset="1" stop-color="#80503A"/></linearGradient>
+    <linearGradient id="tableTop" x1="264" y1="250" x2="507" y2="416" gradientUnits="userSpaceOnUse"><stop stop-color="#5C716A"/><stop offset="1" stop-color="#293C3F"/></linearGradient>
+    <linearGradient id="screen" x1="361" y1="190" x2="424" y2="293" gradientUnits="userSpaceOnUse"><stop stop-color="#143638"/><stop offset="1" stop-color="#0A1B20"/></linearGradient>
+    <linearGradient id="coatA" x1="182" y1="258" x2="233" y2="357" gradientUnits="userSpaceOnUse"><stop stop-color="#C5845F"/><stop offset="1" stop-color="#73473B"/></linearGradient>
+    <linearGradient id="coatB" x1="517" y1="267" x2="556" y2="366" gradientUnits="userSpaceOnUse"><stop stop-color="#81A69A"/><stop offset="1" stop-color="#385A58"/></linearGradient>
+    <linearGradient id="coatC" x1="358" y1="105" x2="419" y2="208" gradientUnits="userSpaceOnUse"><stop stop-color="#D1AA76"/><stop offset="1" stop-color="#805940"/></linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="17"/></filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="11"/><feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="stars" width="119" height="97" patternUnits="userSpaceOnUse"><circle cx="13" cy="19" r="1" fill="#F3E8D0" opacity=".8"/><circle cx="81" cy="37" r=".8" fill="#80C4B5"/><circle cx="45" cy="77" r=".7" fill="#FFC16D"/><circle cx="109" cy="8" r=".6" fill="#F3E8D0" opacity=".7"/></pattern>
+  </defs>
+  <rect width="760" height="540" rx="25" fill="url(#sky)"/>
+  <rect width="760" height="308" rx="25" fill="url(#stars)" opacity=".9"/>
+  <circle cx="584" cy="112" r="103" fill="url(#moon)" opacity=".43"/>
+  <circle cx="584" cy="112" r="30" fill="#F5E9CE" opacity=".95"/>
+  <circle cx="573" cy="103" r="5" fill="#CBB991" opacity=".4"/><circle cx="594" cy="122" r="4" fill="#CBB991" opacity=".35"/>
+  <path d="M0 292C105 247 190 265 291 284C407 306 485 242 610 258C688 269 719 294 760 276V540H0V292Z" fill="#202A2A"/>
+  <path d="M0 344C102 301 227 332 323 362C421 393 521 316 631 316C693 316 728 341 760 327V540H0V344Z" fill="url(#duneA)"/>
+  <path d="M435 365C516 302 606 283 760 326V540H395C473 487 479 415 435 365Z" fill="url(#duneB)" opacity=".9"/>
+  <path d="M0 452C124 411 221 438 313 460C427 487 556 416 760 428V540H0V452Z" fill="#372B25" opacity=".72"/>
+  <path d="M45 450C131 425 188 438 241 463C302 492 350 488 411 464" stroke="#F2C885" stroke-opacity=".35" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 12"/>
+  <path d="M59 477C150 450 203 462 259 487" stroke="#80C4B5" stroke-opacity=".2" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Lantern and tent: a human scale around the work. -->
+  <path d="M75 366L111 321L148 366H75Z" fill="#26383A" stroke="#92B4A7" stroke-opacity=".3" stroke-width="2"/>
+  <path d="M107 365V339L112 331L117 339V365" fill="#F0AD57" opacity=".16"/>
+  <path d="M109 356C103 350 107 344 112 338C113 345 119 349 114 356H109Z" fill="#FFC16D"/>
+  <circle cx="112" cy="349" r="31" fill="#F0AD57" opacity=".13" filter="url(#soft)"/>
+  <path d="M675 402V349M661 402V360M689 402V357" stroke="#262F2E" stroke-width="7" stroke-linecap="round"/>
+  <path d="M657 365C669 354 681 354 695 365M668 356C678 346 687 347 698 355" stroke="#668463" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Low-poly folding table with a warm pool of laptop light. -->
+  <ellipse cx="384" cy="430" rx="238" ry="47" fill="#081317" opacity=".42" filter="url(#soft)"/>
+  <g filter="url(#shadow)">
+    <path d="M210 310L419 222L613 311L397 412L210 310Z" fill="url(#tableTop)" stroke="#A8C2AF" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M210 310L397 412V449L210 348V310Z" fill="#1E3033" stroke="#728A7D" stroke-opacity=".45"/>
+    <path d="M397 412L613 311V348L397 449V412Z" fill="#17282C" stroke="#728A7D" stroke-opacity=".45"/>
+    <path d="M247 321L414 252L574 321L397 397L247 321Z" fill="#354B4B" opacity=".72"/>
+  </g>
+  <path d="M271 414V469M562 351V428M236 359V428" stroke="#19282B" stroke-width="11" stroke-linecap="round"/>
+  <path d="M271 414V469M562 351V428M236 359V428" stroke="#75867A" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Open laptop; its little signal is the thing the team is building together. -->
+  <path d="M325 283L369 194L449 229L405 318L325 283Z" fill="#172528" stroke="#B6C7B5" stroke-width="2"/>
+  <path d="M336 279L372 208L437 236L402 307L336 279Z" fill="url(#screen)"/>
+  <path d="M344 267L369 215L392 225L367 278M372 279L397 227M403 292L427 241" stroke="#66F1D7" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M348 274L384 289M364 227L417 250M361 240L408 260" stroke="#F0AD57" stroke-opacity=".88" stroke-width="1.8"/>
+  <path d="M325 283L405 318L455 296L405 278L325 283Z" fill="#72877C" stroke="#D1DBC8" stroke-opacity=".6" stroke-width="1.5"/>
+  <path d="M363 292L405 308L429 298L387 282L363 292Z" fill="#25383B"/>
+  <circle cx="392" cy="255" r="74" fill="#66F1D7" opacity=".12" filter="url(#soft)"/>
+
+  <!-- Notes and the unmistakable 03:00-night snacks. -->
+  <path d="M473 301L518 280L546 294L501 316L473 301Z" fill="#E6C98C" stroke="#FFF0CF" stroke-opacity=".6"/>
+  <path d="M485 301L508 290M490 307L513 296" stroke="#7C6347" stroke-opacity=".65" stroke-width="1.5"/>
+  <path d="M286 317L310 307L327 316L303 327L286 317Z" fill="#D97E5A"/>
+  <path d="M286 317L303 327V336L286 326V317ZM303 327L327 316V325L303 336V327Z" fill="#A4513D"/>
+  <path d="M291 317L311 308L321 313L301 322L291 317Z" fill="#F0C77C"/>
+  <path d="M529 328L540 323L551 328L540 333L529 328Z" fill="#DFD6BD"/>
+  <path d="M529 328V349L540 355V333L529 328ZM540 333V355L551 349V328L540 333Z" fill="#3C6963"/>
+  <path d="M529 328L540 323L551 328L540 333L529 328Z" fill="#A7D7C1"/>
+  <path d="M535 328L540 325L545 328L540 331Z" fill="#10191C"/>
+
+  <!-- Three teammates, drawn as a shared pool of light rather than portraits. -->
+  <!-- left teammate -->
+  <ellipse cx="190" cy="359" rx="48" ry="15" fill="#101A1D" opacity=".45"/>
+  <path d="M155 335C157 312 170 297 193 297C216 297 227 315 226 340L211 365L169 362L155 335Z" fill="url(#coatA)" stroke="#E3B58D" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M164 311C166 292 178 280 195 281C210 282 220 296 219 313L207 309L196 300L181 312L164 311Z" fill="#25262A"/>
+  <ellipse cx="193" cy="310" rx="15" ry="19" fill="#D7AE8B"/>
+  <path d="M181 314C185 316 195 316 203 312" stroke="#794F42" stroke-width="2" stroke-linecap="round"/>
+  <path d="M208 339L236 329L260 335" stroke="#C98561" stroke-width="11" stroke-linecap="round"/>
+  <path d="M236 329L260 335" stroke="#F2D1A8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M169 359L164 384M205 361L214 382" stroke="#2A3030" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- right teammate -->
+  <ellipse cx="559" cy="335" rx="48" ry="15" fill="#101A1D" opacity=".45"/>
+  <path d="M523 315C524 293 538 278 559 279C582 280 592 299 588 323L578 348L535 352L523 315Z" fill="url(#coatB)" stroke="#ABD4C4" stroke-opacity=".3" stroke-width="2"/>
+  <path d="M527 299C528 280 541 269 559 270C576 270 588 282 588 300L576 293L563 282L548 298L527 299Z" fill="#283033"/>
+  <ellipse cx="558" cy="299" rx="15" ry="18" fill="#C89774"/>
+  <path d="M546 304C550 306 559 306 567 302" stroke="#79513F" stroke-width="2" stroke-linecap="round"/>
+  <path d="M532 325L504 336L480 326" stroke="#518278" stroke-width="11" stroke-linecap="round"/>
+  <path d="M504 336L480 326" stroke="#E0C09A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M541 349L536 375M574 347L582 371" stroke="#253135" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- teammate at the far side, sharing the screen -->
+  <ellipse cx="388" cy="210" rx="42" ry="12" fill="#101A1D" opacity=".35"/>
+  <path d="M351 184C351 162 364 148 385 147C408 146 420 164 417 188L404 213L365 213L351 184Z" fill="url(#coatC)" stroke="#F2D0A2" stroke-opacity=".32" stroke-width="2"/>
+  <path d="M355 169C358 147 370 138 388 138C404 139 415 151 416 170L404 164L390 153L375 169L355 169Z" fill="#423630"/>
+  <ellipse cx="386" cy="169" rx="15" ry="18" fill="#D9B18A"/>
+  <path d="M374 174C379 177 390 176 398 172" stroke="#765241" stroke-width="2" stroke-linecap="round"/>
+  <path d="M362 202L340 219L327 229M406 201L425 216L443 223" stroke="#A77A4F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M327 229L318 228M443 223L450 225" stroke="#F1D4AA" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- QrX16 waits nearby, with a live eye pointed back toward the table. -->
+  <g transform="translate(109 410)">
+    <ellipse cx="0" cy="38" rx="59" ry="13" fill="#11191A" opacity=".5"/>
+    <path d="M-48 12L-31-13L27-13L47 10L37 29H-40L-48 12Z" fill="#334B4E" stroke="#B1C6B3" stroke-width="2"/>
+    <path d="M-31-13L-22-29H15L27-13H-31Z" fill="#59736C" stroke="#BDD3BD" stroke-opacity=".65"/>
+    <path d="M-24-25L-18-39H10L17-25" fill="#25383C" stroke="#9DB7AA" stroke-width="2"/>
+    <rect x="-15" y="-34" width="22" height="12" rx="3" fill="#17272B"/>
+    <circle cx="-4" cy="-28" r="3" fill="#66F1D7"/>
+    <circle cx="29" cy="-24" r="4" fill="#F0604A"/>
+    <path d="M-34 25L-42 41M29 26L38 42" stroke="#1E2A2D" stroke-width="7"/>
+    <circle cx="-41" cy="40" r="9" fill="#192326" stroke="#A2B7AA" stroke-width="2"/>
+    <circle cx="38" cy="41" r="9" fill="#192326" stroke="#A2B7AA" stroke-width="2"/>
+    <path d="M-34 4L-53-5M33 5L53-4" stroke="#7F9B8B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M50-5C88-15 119-13 150-3" stroke="#80C4B5" stroke-opacity=".65" stroke-width="1.5" stroke-dasharray="3 8"/>
+  </g>
+  <path d="M224 391C277 362 316 357 351 362" stroke="#FFC16D" stroke-opacity=".56" stroke-width="1.7" stroke-dasharray="2 7"/>
+  <circle cx="224" cy="391" r="4" fill="#FFC16D"/><circle cx="351" cy="362" r="4" fill="#80C4B5"/>
+  <circle cx="464" cy="116" r="3" fill="#80C4B5"><animate attributeName="opacity" values=".25;1;.25" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cx="305" cy="92" r="2.5" fill="#FFC16D"><animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
+</svg>

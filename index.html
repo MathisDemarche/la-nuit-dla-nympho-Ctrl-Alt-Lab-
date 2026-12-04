@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="assets/css/side-quests.css">
   <link rel="stylesheet" href="assets/css/transitions.css">
   <link rel="stylesheet" href="SLOT/slot-module.css">
+  <link rel="stylesheet" href="nuit_de_l_info/making-of.css">
   <script src="assets/js/core/state.js" defer></script>
   <script src="assets/js/ui/transitions.js" defer></script>
   <script src="assets/js/telemetry/model.js" defer></script>
@@ -37,6 +38,7 @@
   <script src="assets/js/ui/tablet.js" defer></script>
   <script src="assets/js/ui/mission-controls.js" defer></script>
   <script src="assets/js/core/persistence.js" defer></script>
+  <script src="nuit_de_l_info/making-of.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body class="home-mode">
@@ -47,7 +49,7 @@
     </a>
     <div class="topbar-right">
       <button class="home-return" id="home-return" type="button" hidden>⌂ <span>ACCUEIL</span></button>
-      <span class="signal-chip"><i class="signal-light"></i> LIAISON CH2019</span>
+      <span class="signal-chip"><svg class="signal-antenna" viewBox="0 0 32 32" aria-hidden="true"><path class="signal-wave signal-wave-wide" d="M4 11a17 17 0 0 1 24 0"/><path class="signal-wave signal-wave-near" d="M9 15a10 10 0 0 1 14 0"/><circle cx="16" cy="15" r="2"/><path class="signal-mast" d="M16 17v10m-7 0h14m-9-8-4 8m6-8 4 8"/></svg> LIAISON CH2019</span>
       <span class="score-chip"><b id="score">0000</b><small>PTS</small></span>
       <span class="game-clock"><span id="clock">--:--</span><small id="daypart">CAT</small></span>
       <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Couper les sons" title="Activer ou couper les sons">SON <span id="sound-state">ON</span></button>
@@ -57,7 +59,7 @@
   <main class="game-root" id="mission">
     <section class="launch-screen" id="home-screen" aria-labelledby="launch-title">
       <div class="launch-shell">
-        <div class="launch-overline"><span class="launch-live"></span> NUIT DE L’INFO 2026 <i>·</i> DÉFI CTRL+ALT+LAB</div>
+        <div class="launch-overline"><span class="launch-live"></span> NUIT DE L’INFO 2026 <i>·</i> DÉFI CTRL+ALT+LAB <i>·</i> CAPCOD / MAKING-OF</div>
         <div class="launch-grid">
           <div class="launch-copy">
             <p class="launch-kicker">MISSION SCIENTIFIQUE · NAMIBIE · ÉTÉ AUSTRAL</p>
@@ -69,6 +71,7 @@
               <button class="launch-demo" id="simulate-home" type="button">⚠ SIMULER UN DÉPASSEMENT</button>
             </div>
             <p class="launch-save-note" id="launch-save-note" role="status" aria-live="polite" hidden></p>
+            <a class="journal-hop" href="#night-journal"><span class="journal-hop-pulse"></span><span><b>JOURNAL DE NUIT · EN DIRECT</b><small>3 jalons Git · 7 souvenirs · suivi du raid</small></span><i>↓</i></a>
             <div class="launch-facts"><span><b>QrX16</b><small>MULE ROBOTISÉE</small></span><i></i><span><b>CH2019</b><small>VIGIE DU CAMP</small></span><i></i><span><b>121 J</b><small>EN AUTONOMIE</small></span></div>
           </div>
           <div class="launch-art" aria-label="Illustration du rover et de l’explorateur dans les dunes du Namib" role="img">
@@ -107,6 +110,75 @@
             <div class="launch-caption"><b>QRX16 + EXPLORATEUR</b><span>Ensemble, ils vont plus loin.</span></div>
           </div>
         </div>
+        <section class="night-journal" id="night-journal" aria-labelledby="journal-title">
+          <div class="journal-header">
+            <div class="journal-intro">
+              <p class="journal-kicker"><span></span> CAPCOD · MAKING-OF AUTOMATISÉ <i>·</i> <time id="journal-clock">--:--</time></p>
+              <h2 id="journal-title">À 19:45, notre premier fichier était vide.<br><em>À l’aube, le désert répond.</em></h2>
+              <p class="journal-lede">On a construit une expédition au milieu d’une vraie nuit blanche. Voici les traces : les idées, les bugs, les retours francs et les moments où le jeu a enfin pris vie.</p>
+              <div class="journal-actions">
+                <button class="journal-share" id="journal-share" type="button">PARTAGER LE RÉCIT <span>↗</span></button>
+                <button class="journal-export" id="journal-export" type="button">TÉLÉCHARGER LE JOURNAL <span>↓</span></button>
+                <a class="journal-deep-link" href="nuit_de_l_info/transmission-souvenirs.html">OUVRIR LA CAPSULE 3D <span>↗</span></a>
+              </div>
+              <p class="journal-feedback" id="journal-feedback" role="status" aria-live="polite"></p>
+            </div>
+            <figure class="journal-render">
+              <div class="journal-render-frame"><img src="nuit_de_l_info/table-de-nuit.svg" alt="Scène isométrique nocturne : trois membres d’une équipe travaillent autour d’un ordinateur, avec leur rover et les dunes en arrière-plan."><span class="render-stamp">NAMIB · 04:40</span><span class="render-orbit"></span></div>
+              <figcaption><b>LA DERNIÈRE VEILLE</b><span>Un écran, une table, une équipe qui tient encore.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="journal-progress" aria-label="État du projet et de la démonstration">
+            <article class="journal-progress-card journal-progress-main"><div class="journal-progress-heading"><span>PROTOTYPE · PRÊT À ÊTRE PARCOURU</span><strong>12 ÉTAPES</strong></div><div class="journal-progress-track" role="progressbar" aria-label="Étapes du raid terminées sur ce navigateur" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><i id="journal-mission-bar"></i></div><p><b id="journal-mission-count">0 / 12</b><span id="journal-mission-copy">Aucune étape jouée sur ce navigateur · la démo est prête.</span></p></article>
+            <article class="journal-progress-card"><span>CONTRATS DES OASIS</span><b id="journal-contract-count">0 / 2</b><small>Yara · Idris</small></article>
+            <article class="journal-progress-card"><span>RÉSEAU CH2019</span><b id="journal-beacon-count">0 / 3</b><small>Balises synchronisées</small></article>
+            <article class="journal-progress-card"><span>ARCHIVE DE LA NUIT</span><b>7 FRAGMENTS</b><small>5 photos · 2 vidéos</small></article>
+          </div>
+
+          <section class="journal-expedition" aria-labelledby="journal-expedition-title">
+            <div class="journal-expedition-heading"><div><p class="journal-kicker">ARCHIVES EXPLORABLES <i>·</i> 6 LIEUX, UNE NUIT</p><h3 id="journal-expedition-title">La nuit est encore <em>allumée.</em></h3></div><p>Choisis un repère dans le camp. Chaque lieu ouvre une vraie trace de notre nuit : une photo, une décision ou un moment où tout a changé.</p></div>
+            <div class="journal-expedition-layout">
+              <div class="journal-world" id="journal-world">
+                <img src="nuit_de_l_info/archive-isometrique.svg" alt="Carte isométrique de la nuit : le QG et sa grande antenne, l’équipe, QrX16, une oasis et un temple reliés par une piste dans le désert étoilé." loading="lazy">
+                <span class="journal-world-scan" aria-hidden="true"></span>
+                <button class="journal-pin is-selected" type="button" data-memory="start" style="--pin-x:17%;--pin-y:46%"><i>01</i><span>QG · 19:45</span></button>
+                <button class="journal-pin" type="button" data-memory="team" style="--pin-x:36%;--pin-y:61%"><i>02</i><span>LA TABLE</span></button>
+                <button class="journal-pin" type="button" data-memory="bug" style="--pin-x:46%;--pin-y:51%"><i>03</i><span>LE BUG</span></button>
+                <button class="journal-pin" type="button" data-memory="world" style="--pin-x:54%;--pin-y:67%"><i>04</i><span>LE ROVER</span></button>
+                <button class="journal-pin" type="button" data-memory="oasis" style="--pin-x:75%;--pin-y:43%"><i>05</i><span>L’OASIS</span></button>
+                <button class="journal-pin" type="button" data-memory="feedback" style="--pin-x:78%;--pin-y:69%"><i>06</i><span>LE RETOUR</span></button>
+                <span class="journal-map-coord">NAMIB · NUIT DU 03 AU 04 DÉCEMBRE</span>
+                <span class="journal-map-north" aria-hidden="true">N<br>↑</span>
+              </div>
+              <article class="journal-memory" aria-live="polite" aria-atomic="true">
+                <div class="journal-memory-top"><span id="journal-memory-index">REPÈRE 01 / 06</span><time id="journal-memory-time">03 DÉC · 19:45</time></div>
+                <p class="journal-memory-kicker" id="journal-memory-kicker">AVANT LE DÉPART</p>
+                <h4 id="journal-memory-title">Tout commence par un fichier vide.</h4>
+                <p id="journal-memory-copy">Le premier commit ne contient presque rien. La nuit est devant nous, l’expédition n’existe encore que dans nos têtes.</p>
+                <figure class="journal-memory-media" id="journal-memory-media" hidden><img id="journal-memory-image" alt="" loading="lazy"><figcaption id="journal-memory-caption"></figcaption></figure>
+                <div class="journal-memory-footer"><span><i></i> TRACE CONSERVÉE DANS LE JOURNAL</span><span id="journal-memory-next">SÉLECTIONNE UN AUTRE REPÈRE ↗</span></div>
+              </article>
+            </div>
+            <details class="journal-chronology"><summary>Ouvrir le journal détaillé · commits, photos et retours joueurs</summary>
+              <div class="journal-story-heading"><div><p class="journal-kicker">LE FIL DE LA NUIT</p><h3>On garde aussi les <em>ratés.</em></h3></div><p>Les heures viennent des commits Git et des noms des photos. Les reprises sont notées sans leur inventer d’heure.</p></div>
+          <ol class="journal-timeline" id="journal-timeline">
+            <li class="journal-entry journal-low"><time datetime="2026-12-03T19:45:44+01:00">03 DÉC · 19:45</time><span>LE DÉPART</span><h4>Une page blanche, au sens littéral.</h4><p>Premier commit Git : un fichier de test vide. On ne savait pas encore à quoi ressemblerait l’expédition.</p><i>POINT BAS · 0 LIGNE DE JEU</i></li>
+            <li class="journal-entry journal-photo-entry"><time datetime="2026-12-03T20:16:44+01:00">03 DÉC · 20:16</time><span>LA TABLE SE REMPLIT</span><h4>Pizza partagée, nuit commencée.</h4><p>Avant le rover, avant la carte : une équipe autour de la même table.</p><img src="nuit_de_l_info/20261203_201644.jpg" alt="Les participants partagent une pizza pendant la Nuit de l’Info." loading="lazy"></li>
+            <li class="journal-entry journal-photo-entry"><time datetime="2026-12-04T02:26:18+01:00">04 DÉC · 02:26</time><span>LA BATTERIE HUMAINE</span><h4>Le café ne compile pas le code.</h4><p>Il est quand même devenu une dépendance critique.</p><img src="nuit_de_l_info/20261204_022618.jpg" alt="Canettes de boissons énergisantes posées sur le rebord d’une fenêtre, tard dans la nuit." loading="lazy"></li>
+            <li class="journal-entry journal-photo-entry"><time datetime="2026-12-04T02:33:54+01:00">04 DÉC · 02:33</time><span>LE CODE PREND FORME</span><h4>Le désert apparaît sur l’écran.</h4><p>Première trace photo du développement : le prototype se construit, ligne après ligne.</p><img src="nuit_de_l_info/20261204_023354.jpg" alt="Capture photographiée de l’écran de développement du jeu." loading="lazy"></li>
+            <li class="journal-entry journal-win"><time datetime="2026-12-04T03:36:06+01:00">04 DÉC · 03:36</time><span>PREMIÈRE VICTOIRE</span><h4>Le monde devient jouable.</h4><p>Le dépôt passe du fichier vide à l’expédition : vue de dessus, personnage, rover, terrain et premiers protocoles.</p><i>INIT · LE PREMIER MONDE PREND VIE</i></li>
+            <li class="journal-entry journal-win"><time datetime="2026-12-04T04:40:03+01:00">04 DÉC · 04:40</time><span>LE MONDE S’ÉLARGIT</span><h4>Les oasis ont maintenant des voix.</h4><p>Quêtes des marchands, voix de Nia, carte guidée et traces de la nuit rejoignent l’expédition.</p><i>QUEST · PNJ · RÉCIT · MÉMOIRE</i></li>
+            <li class="journal-entry journal-iteration"><time>ITÉRATION · RETOURS JOUEUR</time><span>LES RATÉS DEVIENNENT DES REPÈRES</span><h4>« Je ne vois pas mon jeu. » « Le jeu crash quand on ouvre la map. » « Je gagne toujours ! »</h4><p>On a repris le rendu de la vue du dessus, protégé le dessin de la carte, clarifié les objectifs et revu le S.L.O.T. Les critiques ont fait partie de la construction.</p><i>ÉCHEC → ÉCOUTE → CORRECTION</i></li>
+          </ol>
+            </details>
+          </section>
+
+          <div class="journal-live-row">
+            <div class="journal-live-card"><div class="journal-live-heading"><span class="journal-live-pulse"></span><div><b>TRANSMISSIONS DU RAID</b><small>Ajoutées automatiquement, gardées sur cet appareil.</small></div><span id="journal-event-count">0</span></div><ol id="journal-events" class="journal-events"><li class="journal-empty">Aucune transmission pour l’instant. Lance le raid : les contrats, succès et balises apparaîtront ici.</li></ol></div>
+            <p class="journal-privacy">Le résumé s’écrit à partir des événements du jeu et de l’historique du dépôt. Rien n’est envoyé automatiquement : le partage et le téléchargement partent uniquement quand tu les demandes.</p>
+          </div>
+        </section>
         <div class="launch-lower">
           <article class="launch-info"><span class="launch-index">01 / OBJET CONNECTÉ · EN DIRECT</span><h2>CH2019 · Vigie du camp</h2><p>Une balise autonome surveille la température, l’hygrométrie, les rafales et le périmètre autour de la base.</p><div class="launch-mini-sensors"><span><b id="home-temp">--.-°</b><small>TEMP</small></span><span><b id="home-hum">--%</b><small>HYGRO</small></span><span><b id="home-wind">--</b><small>VENT</small></span></div></article>
           <article class="launch-info launch-thresholds"><span class="launch-index">02 / SEUILS DE SÉCURITÉ</span><div><b>42°</b><small>VIGILANCE</small><b>46°</b><small>ALERTE</small><b>16 / 12%</b><small>AIR SEC / CRITIQUE</small><b>45 / 55</b><small>VENT · km/h</small></div><p>Les mesures évoluent en direct et le cockpit propose une consigne adaptée.</p></article>
@@ -189,7 +261,7 @@
             <div class="tablet-page-title"><div><small>POSITION · ITINÉRAIRE · POINTS D’INTÉRÊT</small><h2>Carte de secteur</h2></div><span class="online-tag">GPS · FIX</span></div>
             <p class="map-howto">Repère pulsant = mission principale. <b>O1/O2</b> = oasis et marchés; <b>C1–C3</b> = ravitaillement; <b>I1–I3</b> = balises CH2019 : synchronise-les pour révéler le réseau; <b>S</b> = Sana. <b>T1/T2</b> sont les temples du second chapitre. Descends du rover et appuie sur E.</p>
             <canvas id="mini-map" aria-label="Carte du secteur avec traces à pied et en rover, réseau CH2019, position de l’explorateur et prochain repère"></canvas>
-            <div class="iot-mesh-status" aria-live="polite"><span class="iot-mesh-icon" aria-hidden="true">⌁</span><span><b id="iot-mesh-summary">RÉSEAU CH2019 · 0/3 BALISES</b><small id="iot-mesh-detail">RÉSEAU EN VEILLE · SYNCHRONISE UNE BALISE I1, I2 OU I3</small></span><i class="iot-mesh-signal" aria-hidden="true"></i></div>
+            <div class="iot-mesh-status" aria-live="polite"><span class="iot-mesh-icon" aria-hidden="true"><svg class="signal-antenna" viewBox="0 0 32 32"><path class="signal-wave signal-wave-wide" d="M4 11a17 17 0 0 1 24 0"/><path class="signal-wave signal-wave-near" d="M9 15a10 10 0 0 1 14 0"/><circle cx="16" cy="15" r="2"/><path class="signal-mast" d="M16 17v10m-7 0h14m-9-8-4 8m6-8 4 8"/></svg></span><span><b id="iot-mesh-summary">RÉSEAU CH2019 · 0/3 BALISES</b><small id="iot-mesh-detail">RÉSEAU EN VEILLE · SYNCHRONISE UNE BALISE I1, I2 OU I3</small></span><i class="iot-mesh-signal" aria-hidden="true"></i></div>
             <div class="map-legend"><span><i class="legend-player"></i> Explorateur</span><span><i class="legend-rover"></i> QrX16</span><span><i class="legend-trail"></i> Pas</span><span><i class="legend-tire"></i> Roues</span><span><i class="legend-iot-mesh"></i> Réseau CH2019</span><span><i class="legend-target"></i> Prochain point</span><span><i class="legend-oasis"></i> Oasis / marché</span><span><i class="legend-camp"></i> Camp</span><span><i class="legend-heli"></i> Hélisurface</span><span><i class="legend-site"></i> Sites IOT / temples</span></div>
             <div class="map-coordinates"><span>POSITION ACTUELLE</span><b id="map-coordinates">23°32′ S · 15°45′ E</b></div>
             <div class="forecast-strip"><span><i>⌁</i><b>PRÉVISION · +15 MIN</b></span><strong id="forecast-temperature">--.-°C</strong><small id="forecast-summary">Calcul des conditions du secteur…</small></div>

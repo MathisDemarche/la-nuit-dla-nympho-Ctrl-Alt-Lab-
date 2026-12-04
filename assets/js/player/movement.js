@@ -12,10 +12,12 @@ const getInput = function getInput() {
 const updatePlayer = function updatePlayer(dt) {
     const { x, y, magnitude } = getInput();
     const boosting = keys.has('boost') && (onFoot || resources.battery > 1);
-    const topSpeed = (onFoot ? (boosting ? 86 : 50) * getCarryFactor() : (boosting ? 226 : 148));
+    const topSpeed = (onFoot ? (boosting ? 102 : 64) * getCarryFactor() : (boosting ? 226 : 148));
     const desiredVx = x * topSpeed;
     const desiredVy = y * topSpeed;
-    const response = magnitude ? 1 - Math.exp(-(onFoot ? 8 : 5.3) * dt) : 1 - Math.exp(-3.2 * dt);
+    const response = magnitude
+      ? 1 - Math.exp(-(onFoot ? 9 : 5.3) * dt)
+      : 1 - Math.exp(-(onFoot ? 6 : 3.2) * dt);
     player.vx = lerp(player.vx, desiredVx, response);
     player.vy = lerp(player.vy, desiredVy, response);
 
@@ -23,8 +25,11 @@ const updatePlayer = function updatePlayer(dt) {
     if (speed > 3) {
       player.x = clamp(player.x + player.vx * dt, 28, WORLD.width - 28);
       player.y = clamp(player.y + player.vy * dt, 28, WORLD.height - 28);
-      player.angle = Math.atan2(player.vy, player.vx);
-      walkCycle += dt * (boosting ? 17 : 11);
+      const targetAngle = Math.atan2(player.vy, player.vx);
+      const angleDelta = Math.atan2(Math.sin(targetAngle - player.angle), Math.cos(targetAngle - player.angle));
+      player.angle += angleDelta * (1 - Math.exp(-(onFoot ? 13 : 7) * dt));
+      const strideLength = boosting ? 54 : 52;
+      if (onFoot) walkCycle += (speed * dt / strideLength) * Math.PI * 2;
       trackAccumulator += dt;
       if (trackAccumulator > 0.18) {
         trail.push({ x: player.x, y: player.y, angle: player.angle, vehicle: !onFoot });
@@ -33,9 +38,10 @@ const updatePlayer = function updatePlayer(dt) {
       }
       if (onFoot) {
         footstepAccumulator += dt;
-        if (footstepAccumulator >= (boosting ? 0.31 : 0.43)) {
-          footstepAccumulator = 0;
-          playTone(Math.sin(walkCycle) > 0 ? 240 : 285, 0.045, 'triangle');
+        const stepInterval = strideLength / (Math.max(speed, 1) * 2);
+        if (footstepAccumulator >= stepInterval) {
+          footstepAccumulator -= stepInterval;
+          playTone(Math.cos(walkCycle) > 0 ? 240 : 285, 0.045, 'triangle');
         }
       }
     } else {

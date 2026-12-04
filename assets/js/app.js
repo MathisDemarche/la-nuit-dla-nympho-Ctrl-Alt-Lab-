@@ -1,5 +1,6 @@
 const startGame = function startGame() {
     const newRaid = !hasExpeditionProgress || missionStep >= missionTargets.length;
+    window.NuitJournal?.record('Le raid démarre', 'QrX16 sort du camp · le journal suit les contrats et transmissions de cette expédition.', 'signal');
     if (missionStep >= missionTargets.length) resetCompletedMission();
     if (newRaid) window.dispatchEvent(new CustomEvent('raid:new'));
     hasExpeditionProgress = true;

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">La carte isométrique de la nuit et du réseau radio</title>
+  <desc id="desc">Une base de recherche dans le désert nocturne, son antenne directionnelle et sa parabole relais, une équipe au travail, le rover QrX16, une oasis et un ancien temple reliés par une piste lumineuse.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101d27"/><stop offset=".65" stop-color="#263b3b"/><stop offset="1" stop-color="#b2744b"/></linearGradient>
+    <linearGradient id="sand" x2="0.9" y2="1"><stop stop-color="#d89a5c"/><stop offset=".45" stop-color="#ae704b"/><stop offset="1" stop-color="#704c3e"/></linearGradient>
+    <linearGradient id="tent" x2=".8" y2="1"><stop stop-color="#f1d09a"/><stop offset="1" stop-color="#b47c55"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#7bd5c5"/><stop offset="1" stop-color="#267c7a"/></linearGradient>
+    <linearGradient id="roof" x2=".8" y2="1"><stop stop-color="#e2b875"/><stop offset="1" stop-color="#8d5943"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="17"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="solar" width="16" height="12" patternUnits="userSpaceOnUse"><rect width="16" height="12" fill="#234750"/><path d="M8 0v12M0 6h16" stroke="#83c9c4" stroke-opacity=".65" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="900" height="600" fill="url(#sky)"/>
+  <circle cx="753" cy="92" r="37" fill="#ffce86" opacity=".1" filter="url(#soft)"/>
+  <circle cx="753" cy="92" r="20" fill="#ffe3ad" opacity=".9"/>
+  <path d="M0 235 123 161l122 35 108-70 111 75 110-60 151 75 175-40v151H0Z" fill="#1d3435" opacity=".86"/>
+  <path d="M0 280 131 212l98 41 130-69 116 69 102-45 134 54 189-41v132H0Z" fill="#38504a"/>
+  <g fill="#f7dda9" opacity=".85"><circle cx="90" cy="78" r="1.7"/><circle cx="166" cy="132" r="1.2"/><circle cx="272" cy="66" r="1.5"/><circle cx="391" cy="119" r="1.2"/><circle cx="489" cy="68" r="1.8"/><circle cx="623" cy="129" r="1.4"/><circle cx="837" cy="157" r="1.5"/><circle cx="557" cy="87" r="1"/><circle cx="330" cy="176" r="1"/></g>
+  <path d="M0 300 456 90l444 211v309L453 600 0 393Z" fill="url(#sand)"/>
+  <path d="m0 300 456-210 222 105-455 214Z" fill="#dea56a" opacity=".44"/>
+  <path d="m-70 375 198-84 154 73-205 96Z" fill="#efbd7c" opacity=".3"/>
+  <path d="m672 404 169-79 121 60-173 82Z" fill="#e6b375" opacity=".28"/>
+  <path d="M132 335 355 232l183 86 122-55 113 55-242 112-174-81-135 63Z" fill="none" stroke="#ffcf87" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round" opacity=".72" filter="url(#glow)"/>
+  <g fill="#f3c583" opacity=".48"><ellipse cx="90" cy="493" rx="33" ry="8" transform="rotate(-22 90 493)"/><ellipse cx="810" cy="528" rx="48" ry="12" transform="rotate(-22 810 528)"/><ellipse cx="382" cy="530" rx="30" ry="8" transform="rotate(-22 382 530)"/></g>
+  <!-- Field camp: a three-quarter command cabin with a visible entrance and service side. -->
+  <ellipse cx="178" cy="356" rx="130" ry="35" fill="#1c2523" opacity=".48"/>
+  <path d="m65 318 112-53 121 56-114 58Z" fill="#755640"/><path d="m65 318 119 61v18L65 337Z" fill="#493d32"/><path d="m184 379 114-58v17l-114 59Z" fill="#362f2a"/>
+  <path d="m89 319 77 39v67l-77-40Z" fill="#d5b992" stroke="#5d4b3b" stroke-width="2"/><path d="m166 358 76-39v65l-76 41Z" fill="#9c704f" stroke="#4b3b31" stroke-width="2"/>
+  <path d="m79 296 87-48 87 48-87 46Z" fill="#c49360" stroke="#f0d1a0" stroke-width="2"/><path d="m79 296 87 46v8l-87-44Z" fill="#8e6043"/><path d="m166 342 87-46v8l-87 46Z" fill="#694735"/>
+  <path d="m166 257 83 39" stroke="#efd29b" stroke-width="2"/><path d="m99 311 22 11v22l-22-11Z" fill="#183339" stroke="#b4d9c5" stroke-width="2"/><path d="m110 317v22m-11-17 22 11" stroke="#72b7ae" stroke-width="1.5"/>
+  <path d="m137 337 18 9v43l-18-9Z" fill="#253031" stroke="#e7c489" stroke-width="2"/><path d="m145 343v39" stroke="#cf9b61" stroke-width="1.5"/><circle cx="150" cy="365" r="2" fill="#ffd180"/>
+  <path d="m183 345 45-23v29l-45 24Z" fill="#254448" stroke="#d7c08f" stroke-width="2"/><path d="m190 346 31-16v11l-31 16Z" fill="#91d5c6"/><path d="m190 358 31-16" stroke="#f1d59e" stroke-width="1"/>
+  <path d="m142 405 24 12 23-12m-47 8 24 12 23-12" fill="none" stroke="#dfbd83" stroke-width="2"/>
+  <path d="m106 372 27 14v8l-27-14Z" fill="#b88659"/><path d="m106 380 27 14" stroke="#eed09a" stroke-width="2"/>
+  <path d="m247 311 67-31 54 26-68 33Z" fill="url(#solar)" stroke="#c2dad0" stroke-width="2"/><path d="m301 339 2 24m45-57 2 24" stroke="#40392f" stroke-width="4"/>
+  <path d="m72 335 27-14 32 17-28 15Z" fill="#b27e51"/><path d="m72 335 31 18v19l-31-18Z" fill="#77553f"/><path d="m103 353 28-15v18l-28 16Z" fill="#533f34"/><path d="m110 347 12-6m-7 12 11-6" stroke="#e9b873" stroke-width="2"/>
+  <!-- CH2019 directional antenna: braced mast, three Yagi directors, side dish and live radio arcs. -->
+  <path d="M258 283v-96m0 13-17 82m17-82 17 82m-34-41 34 0m-30 20 26 0m-21 17 16 0" fill="none" stroke="#354440" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M258 283v-96m-17 82 17-82 17 82m-28-59h22m-18 17h14m-11 20h8" fill="none" stroke="#e1c48f" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="m259 240 19-16 15-1" fill="none" stroke="#dfc797" stroke-width="3"/><path d="M278 209Q303 220 296 242q-14-2-29-24Z" fill="#395457" stroke="#c9ab7a" stroke-width="2"/><path d="M281 213q13 8 11 19" fill="none" stroke="#8ed5c2" stroke-width="1.5"/><circle cx="298" cy="223" r="2.5" fill="#ffd58a" filter="url(#glow)"/>
+  <path d="M258 187v-8m-19 12 4 5m34-5-4 5" fill="none" stroke="#f1d39c" stroke-width="2"/><circle cx="258" cy="184" r="5" fill="#ff715b" filter="url(#glow)"/><path d="M248 176q10-11 20 0m-27-6q17-19 34 0" fill="none" stroke="#80c4b5" stroke-width="1.6" opacity=".8"/>
+  <!-- Workbench: distinct 3D table, laptop, mugs and two teammates leaning in. -->
+  <ellipse cx="407" cy="359" rx="112" ry="27" fill="#362920" opacity=".52"/>
+  <path d="m326 323 79-38 91 40-81 40Z" fill="#d5a26a" stroke="#f3cb8b" stroke-width="2"/><path d="m326 323 89 42v25l-89-44Z" fill="#815541"/><path d="m415 365 81-40v24l-81 41Z" fill="#573d34"/>
+  <path d="m373 309 30-42 34 15-1 35Z" fill="#263a3c" stroke="#8ed5c2" stroke-width="2"/><path d="m378 305 24-31 28 12-1 27Z" fill="#142526"/><path d="m385 296 11-9 12 4-11 8Z" fill="#ffc16d" opacity=".8"/><path d="m402 329 35-17 26 12-36 18Z" fill="#354344"/><path d="m411 339 14 7m9-14 14 7" stroke="#dbc598" stroke-width="2"/>
+  <g><path d="m344 302 4-25 24-14 20 12 2 31-20 11Z" fill="#29403f"/><circle cx="369" cy="256" r="13" fill="#d6b98f"/><path d="m355 259 5-16 20-4 8 16Z" fill="#78513d"/><path d="m344 302 8-24 18 7 3 28Z" fill="#ca8059"/><path d="m396 299 13 14" stroke="#d6b98f" stroke-width="4"/></g>
+  <g><path d="m449 282 4-27 24-12 21 15 1 32-19 12Z" fill="#314542"/><circle cx="476" cy="233" r="13" fill="#c7aa82"/><path d="m462 237 4-16 21-4 9 15Z" fill="#493c33"/><path d="m449 282 9-27 19 7 3 28Z" fill="#e3ae63"/><path d="m447 276-13 20" stroke="#c7aa82" stroke-width="4"/></g>
+  <path d="m393 239 14-7 13 7-14 8Z" fill="#f4c278"/><path d="m406 247v13" stroke="#ecd19d" stroke-width="2"/><circle cx="407" cy="226" r="9" fill="#ffd795" opacity=".4" filter="url(#glow)"/>
+  <!-- Oasis market: water, palms, timber kiosk, layered cloth awning, jars and a wheel. -->
+  <ellipse cx="676" cy="294" rx="126" ry="45" fill="#292d25" opacity=".45"/>
+  <path d="m568 279 102-48 119 55-111 53Z" fill="#5b8b68" stroke="#99c393" stroke-width="2"/><path d="m599 284 72-33 75 34-77 36Z" fill="url(#water)" stroke="#9be1d0" stroke-width="2"/><path d="M620 281q35-16 69 3m-59 8q29-13 57 3" fill="none" stroke="#d4f1cf" stroke-opacity=".65" stroke-width="2"/>
+  <path d="m637 274 3-66 7-20 8 20 1 67Z" fill="#67432e"/><path d="M647 205q-34-41-55-12 27-5 45 18-36-17-44 3 27-2 49 14 8-12 5-23Zm4 1q14-42 39-30-20 13-27 36 23-26 39-11-23 13-34 34-14-10-17-29Z" fill="#4e7955" stroke="#82a66a" stroke-width="2"/>
+  <path d="m686 255 57-28 54 24-58 30Z" fill="#805441"/><path d="m686 255 53 26v56l-53-27Z" fill="#543e34"/><path d="m739 281 58-30v54l-58 32Z" fill="#392f2a"/>
+  <path d="m696 264 31 16v19l-31-16Z" fill="#203437" stroke="#e2bd7f" stroke-width="2"/><path d="m701 268v17m8-13v17m9-13v16" stroke="#80c4b5" stroke-width="1"/>
+  <path d="m752 275 29-15v28l-29 15Z" fill="#1b2929" stroke="#c9935d" stroke-width="2"/><path d="m759 275v20m8-24v20m7-24v20" stroke="#e1c18a" stroke-width="2"/>
+  <path d="m729 317 10 5 10-5m-20 7 10 5 10-5" fill="none" stroke="#d7ae75" stroke-width="1.5"/>
+  <path d="m673 249 71-36 70 33-72 38Z" fill="#d69058" stroke="#f1c182" stroke-width="2"/><path d="m673 249 69 35v10l-69-35Z" fill="#925b43"/><path d="m742 284 72-38v10l-72 38Z" fill="#704939"/><path d="m685 245 14 7 13-6 15 8 14-8 15 8 16-8 16 8 11-6" fill="none" stroke="#f0c482" stroke-width="4"/>
+  <path d="m698 286 10-5v21l-10 5Zm20 10 11-6v15l-11 6Z" fill="#e7bd77"/><circle cx="776" cy="299" r="10" fill="none" stroke="#d8a061" stroke-width="4"/><path d="M758 315q17-22 35-3" fill="none" stroke="#80c4b5" stroke-width="3"/>
+  <circle cx="800" cy="211" r="13" fill="#ffd58a" opacity=".38" filter="url(#glow)"/><path d="M800 207v20" stroke="#ffe2a4" stroke-width="2"/><path d="M792 209h16" stroke="#ffe2a4" stroke-width="2"/>
+  <!-- QrX16 rover with three-quarter body, wheels, sensor mast and headlamps. -->
+  <ellipse cx="506" cy="463" rx="84" ry="25" fill="#29231d" opacity=".55"/>
+  <path d="m438 414 57-29 78 35-59 31Z" fill="#83b7a3" stroke="#daf0cc" stroke-width="2"/><path d="m438 414 76 37v28l-76-39Z" fill="#49776b"/><path d="m514 451 59-31v27l-59 32Z" fill="#31564f"/>
+  <path d="m464 405 30-16 53 24-33 16Z" fill="#345d5f" stroke="#d8c495" stroke-width="2"/><path d="m478 401 17-8 36 16-18 9Z" fill="url(#solar)"/>
+  <g fill="#1b2525" stroke="#e6bd77" stroke-width="3"><ellipse cx="452" cy="449" rx="13" ry="20" transform="rotate(-22 452 449)"/><ellipse cx="494" cy="470" rx="13" ry="20" transform="rotate(-22 494 470)"/><ellipse cx="543" cy="446" rx="13" ry="20" transform="rotate(-22 543 446)"/><ellipse cx="563" cy="433" rx="13" ry="20" transform="rotate(-22 563 433)"/></g>
+  <!-- Short flexible rover whip, spring base and two data arcs. -->
+  <path d="m500 409 8-42 20-19m-17 25 21-4m-19-3 17-3m-14-3 11-2" fill="none" stroke="#d7c799" stroke-width="3" stroke-linecap="round"/><circle cx="530" cy="346" r="8" fill="#ffcf7e" filter="url(#glow)"/><path d="M530 346q26-28 50 0m-50 0q-21-26-41-2" fill="none" stroke="#80c4b5" stroke-opacity=".7" stroke-width="2"/><path d="M532 334q14-14 28 1m-33-8q21-21 42 0" fill="none" stroke="#f0c482" stroke-opacity=".8" stroke-width="1.7"/>
+  <text x="505" y="439" fill="#fff0cb" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">QRX16</text>
+  <!-- Temple: stacked stone terraces, entrance, relief and tiny warning lights. -->
+  <ellipse cx="746" cy="471" rx="102" ry="30" fill="#1d2422" opacity=".55"/>
+  <path d="m652 428 88-43 102 48-91 46Z" fill="#a17a54" stroke="#d2ad78" stroke-width="2"/><path d="m652 428 99 51v24l-99-52Z" fill="#70543f"/><path d="m751 479 91-46v24l-91 46Z" fill="#463b32"/>
+  <path d="m672 421 68-34 72 35-70 36Z" fill="url(#roof)" stroke="#ebc98e" stroke-width="2"/><path d="m672 421 70 37v18l-70-37Z" fill="#8a6045"/><path d="m742 458 70-36v18l-70 37Z" fill="#60483a"/>
+  <path d="m686 416 53-27 56 28-54 28Z" fill="#b5875d" stroke="#efd39c" stroke-width="2"/><path d="m707 414 32-16 33 17-32 17Z" fill="#ddbc84"/><path d="m723 423 17-8 18 9v35l-18 9-17-10Z" fill="#263534" stroke="#f4c879" stroke-width="2"/><path d="m728 431 12-6 11 6v26l-11 6-12-6Z" fill="#f5b765" opacity=".72" filter="url(#glow)"/>
+  <g fill="#624538" stroke="#d7ad75" stroke-width="2"><path d="m681 412 6-23 10 22Zm99-2 7-23 10 27Z"/></g><path d="m697 430 7 4m93-6 7 4" stroke="#e5c183" stroke-width="3"/>
+  <path d="m714 468 37 19 37-19v13l-37 20-37-20Z" fill="#8e694a" stroke="#d3b27e" stroke-width="2"/><path d="m704 480 47 24 47-24v12l-47 25-47-25Z" fill="#674e3c" stroke="#c5a471" stroke-width="2"/><path d="m694 495 57 29 57-29v12l-57 30-57-30Z" fill="#493d34" stroke="#9f805b" stroke-width="2"/><circle cx="751" cy="496" r="4" fill="#ffbe67" filter="url(#glow)"/>
+  <!-- Small silhouettes give the landscape scale and a lived-in feeling. -->
+  <g stroke-linecap="round"><circle cx="308" cy="413" r="6" fill="#d9bc91"/><path d="m308 420-3 19m2-11-8 8m8-8 8 6m-10 6-5 11m7-11 7 10" stroke="#273632" stroke-width="5"/><circle cx="282" cy="429" r="5" fill="#d1b28b"/><path d="m282 435-3 18m0-10-7 6m9 6-5 9m7-9 6 8" stroke="#bb7854" stroke-width="5"/></g>
+  <g fill="#e8b777"><circle cx="109" cy="414" r="2"/><circle cx="330" cy="471" r="2.5"/><circle cx="600" cy="389" r="2"/><circle cx="828" cy="376" r="2"/><circle cx="366" cy="500" r="2"/></g>
+  <rect x=".5" y=".5" width="899" height="599" rx="16" fill="none" stroke="#f4d4a0" stroke-opacity=".3"/>
+</svg>
