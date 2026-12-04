@@ -25,7 +25,7 @@ const resetCompletedMission = function resetCompletedMission() {
     temperatureHistory.length = 0;
     Object.keys(renderedResources).forEach((name) => delete renderedResources[name]);
     Object.assign(resources, { health: 100, water: 100, battery: 100 });
-    Object.assign(inventory, { medical: 2, water: 2, battery: 1 });
+    Object.assign(inventory, { medical: 2, water: 2, battery: 1, seal: 0 });
     demoUntil = 0;
     questState = {};
     oasisPumpDone = [false, false];
@@ -34,6 +34,9 @@ const resetCompletedMission = function resetCompletedMission() {
     fieldTechProgress = 0;
     supplyDropsCollected = [false, false, false];
     iotStationsScanned = [false, false, false];
+    marketQuestProgress = [0, 0];
+    activeMarketQuest = -1;
+    marketPumpProgress = [0, 0];
     $('toast').hidden = true;
     initializeMission();
     updateResources();

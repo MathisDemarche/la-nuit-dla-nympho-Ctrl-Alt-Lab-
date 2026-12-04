@@ -53,14 +53,99 @@ const drawExplorer = function drawExplorer(ctx, x, y, angle, moving, time) {
 };
 
 const drawTrail = function drawTrail(ctx) {
-    if (trail.length < 3) return;
-    ctx.save(); ctx.strokeStyle = '#60462f5c'; ctx.lineWidth = 2; ctx.setLineDash([4, 7]); ctx.lineCap = 'round';
-    ctx.beginPath();
+    if (trail.length < 2) return;
+    ctx.save();
+    ctx.lineCap = 'round';
     trail.forEach((point, index) => {
+      const age = index / Math.max(1, trail.length - 1);
+      const alpha = 0.12 + age * 0.31;
       const x = point.x - camera.x, y = point.y - camera.y;
-      index ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      const angle = Number.isFinite(point.angle) ? point.angle : 0;
+      const sideX = -Math.sin(angle), sideY = Math.cos(angle);
+
+      if (point.vehicle) {
+        const previous = trail[index - 1];
+        if (!previous?.vehicle) return;
+        const px = previous.x - camera.x, py = previous.y - camera.y;
+        const previousAngle = Number.isFinite(previous.angle) ? previous.angle : angle;
+        const previousSideX = -Math.sin(previousAngle), previousSideY = Math.cos(previousAngle);
+        ctx.strokeStyle = `rgba(70,49,33,${alpha})`;
+        ctx.lineWidth = 3.2;
+        [-12, 12].forEach((offset) => {
+          ctx.beginPath();
+          ctx.moveTo(px + previousSideX * offset, py + previousSideY * offset);
+          ctx.lineTo(x + sideX * offset, y + sideY * offset);
+          ctx.stroke();
+        });
+        if (index % 5 === 0) {
+          ctx.strokeStyle = `rgba(83,57,36,${alpha * 0.8})`;
+          ctx.lineWidth = 2;
+          [-12, 12].forEach((offset) => {
+            ctx.beginPath();
+            ctx.moveTo(x + sideX * (offset - 4), y + sideY * (offset - 4));
+            ctx.lineTo(x + sideX * (offset + 4), y + sideY * (offset + 4));
+            ctx.stroke();
+          });
+        }
+        return;
+      }
+
+      // Paired boot impressions keep the foot route distinct from QrX16's tracks.
+      if (index % 2 !== 0) return;
+      [-1, 1].forEach((foot) => {
+        const stagger = -foot * 3;
+        const fx = x + sideX * foot * 4.5 + Math.cos(angle) * stagger;
+        const fy = y + sideY * foot * 4.5 + Math.sin(angle) * stagger;
+        ctx.save();
+        ctx.translate(fx, fy);
+        ctx.rotate(angle);
+        ctx.fillStyle = `rgba(76,51,34,${alpha})`;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 5.2, 2.65, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(3.2, 0, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
     });
-    ctx.stroke(); ctx.restore();
+    ctx.restore();
+};
+
+const drawIotNetwork = function drawIotNetwork(ctx, now) {
+    const nodes = IOT_STATIONS.filter((_, index) => iotStationsScanned[index]);
+    if (!nodes.length) return;
+    const points = nodes.map((station) => ({ x: station.x - camera.x, y: station.y - camera.y }));
+    ctx.save();
+    if (points.length === 3) {
+      ctx.beginPath();
+      points.forEach((point, index) => index ? ctx.lineTo(point.x, point.y) : ctx.moveTo(point.x, point.y));
+      ctx.closePath();
+      ctx.fillStyle = `rgba(74,204,190,${0.035 + (Math.sin(now / 900) + 1) * 0.012})`;
+      ctx.fill();
+    }
+    if (points.length > 1) {
+      ctx.strokeStyle = 'rgba(95,235,214,0.64)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([7, 9]);
+      ctx.shadowColor = '#63f5d2';
+      ctx.shadowBlur = 9;
+      ctx.beginPath();
+      points.forEach((point, index) => index ? ctx.lineTo(point.x, point.y) : ctx.moveTo(point.x, point.y));
+      if (points.length === 3) ctx.closePath();
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.setLineDash([]);
+    }
+    points.forEach((point) => {
+      const pulse = 0.5 + 0.5 * Math.sin(now / 420 + point.x * 0.01);
+      ctx.strokeStyle = `rgba(111,245,219,${0.17 + pulse * 0.15})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 36 + pulse * 14, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.restore();
 };
 
 const drawTopDownDuneContours = function drawTopDownDuneContours(ctx, width, height) {
@@ -194,6 +279,7 @@ const drawWorld = function drawWorld(now, dt) {
     ctx.beginPath();
     missionTargets.forEach((point, index) => index ? ctx.lineTo(point.x - camera.x, point.y - camera.y) : ctx.moveTo(point.x - camera.x, point.y - camera.y));
     ctx.stroke(); ctx.restore();
+    drawIotNetwork(ctx, now);
     drawTrail(ctx);
     drawCamp(ctx, BASE.x - camera.x, BASE.y - camera.y, 1.05);
     drawBeacon(ctx, BEACON.x - camera.x, BEACON.y - camera.y, now, gameSeconds < demoUntil);
@@ -209,8 +295,11 @@ const drawWorld = function drawWorld(now, dt) {
 
     const target = currentTarget();
     if (target) {
-      drawWorldMarker(ctx, target, `${String(missionStep + 1).padStart(2, '0')} · ${target.name.toUpperCase()}`, true, now);
-      ctx.save(); ctx.strokeStyle = '#fff0c04d'; ctx.lineWidth = 1; ctx.setLineDash([3, 7]);
+      const markerLabel = activeMarketQuest >= 0
+        ? `CONTRAT · ${MARKET_QUESTS[activeMarketQuest].merchant.toUpperCase()} · ${target.name.toUpperCase()}`
+        : `${String(missionStep + 1).padStart(2, '0')} · ${target.name.toUpperCase()}`;
+      drawWorldMarker(ctx, target, markerLabel, true, now);
+      ctx.save(); ctx.strokeStyle = activeMarketQuest >= 0 ? '#80f0d477' : '#fff0c04d'; ctx.lineWidth = activeMarketQuest >= 0 ? 2 : 1; ctx.setLineDash([3, 7]);
       ctx.beginPath(); ctx.moveTo(player.x - camera.x, player.y - camera.y); ctx.lineTo(target.x - camera.x, target.y - camera.y); ctx.stroke(); ctx.restore();
     }
     if (onFoot) {

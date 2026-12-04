@@ -38,6 +38,18 @@ const openQuestModal = function openQuestModal() {
     renderQuestGame();
     const firstControl = $('quest-game-content').querySelector('button:not(:disabled)') || $('quest-action');
     firstControl.focus();
+    $('assistant-voice-state').hidden = false;
+    $('quest-action').disabled = true;
+    speakDialogue(`${meta.title}. ${meta.description} ${missionGuidance[missionStep]}`, {
+      speaker: 'NIA',
+      button: $('quest-action'),
+      lockElement: $('quest-game-content'),
+      statusElement: $('assistant-voice-state'),
+      onEnd: () => {
+        updateQuestActionState();
+        $('quest-game-content').querySelector('button:not(:disabled)')?.focus();
+      },
+    });
     playTone(540, 0.06);
     saveProgress();
     if (questAnimationFrame) cancelAnimationFrame(questAnimationFrame);
@@ -323,10 +335,23 @@ const showQuestSuccess = function showQuestSuccess() {
     $('quest-action').disabled = false;
     $('quest-action').focus();
     if (finished) $('quest-action').dataset.finished = 'true';
+    $('quest-action').disabled = true;
+    speakDialogue(`${title}. ${detail}`, {
+      speaker: 'NIA',
+      button: $('quest-action'),
+      lockElement: $('quest-game-content'),
+      statusElement: $('assistant-voice-state'),
+      onEnd: ({ cancelled }) => {
+        if (cancelled && soundOn) return;
+        $('quest-action').disabled = false;
+        if (!cancelled) $('quest-action').focus();
+      },
+    });
     saveProgress();
 };
 
 const closeQuestModal = function closeQuestModal() {
+    stopDialogueSpeech();
     if (questAnimationFrame) cancelAnimationFrame(questAnimationFrame);
     questAnimationFrame = 0;
     hideAnimated($('quest-modal'));

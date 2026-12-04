@@ -154,12 +154,58 @@ const drawOasis = function drawOasis(ctx, x, y, index, now) {
     // Awned trader stall makes the casino feature a place in the world, not a tablet tab.
     ctx.fillStyle = '#3a3028'; ctx.fillRect(26,-52,48,38); ctx.fillStyle = '#e6a558'; ctx.fillRect(20,-58,60,10);
     ctx.fillStyle = `rgba(255,209,127,${.35 + pulse*.35})`; ctx.beginPath(); ctx.arc(50,-64,12,0,Math.PI*2); ctx.fill();
-    // A trader watches the stall; the slight bob keeps the oasis from reading as an empty prop.
-    ctx.save(); ctx.translate(-34, 8 + Math.sin(now / 430 + index) * 1.8);
-    ctx.fillStyle = '#273235'; ctx.beginPath(); ctx.ellipse(0, 9, 8, 12, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#c87f52'; ctx.beginPath(); ctx.ellipse(0, 12, 11, 8, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#dfc99e'; ctx.beginPath(); ctx.arc(0, -6, 6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#42534c'; ctx.fillRect(-6, -9, 12, 3); ctx.restore();
+    // Give each merchant a recognizable silhouette and a small job prop.
+    const isYara = index === 0;
+    const talking = activeOasis === index && !$('market-modal').hidden && document.body.classList.contains('dialogue-speaking');
+    const talkMotion = talking ? Math.sin(now / 75) : 0;
+    ctx.save(); ctx.translate(-34, 8 + Math.sin(now / 430 + index) * 1.8 + (talking ? Math.sin(now / 110) * 1.2 : 0));
+    ctx.fillStyle = '#33271d88'; ctx.beginPath(); ctx.ellipse(0, 16, 14, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#273235'; ctx.beginPath(); ctx.ellipse(-4, 9, 5, 11, 0, 0, Math.PI * 2); ctx.ellipse(4, 9, 5, 11, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = isYara ? '#c87f52' : '#36766f'; ctx.strokeStyle = '#273235'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(-10, -2, 20, 17, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#dfc99e'; ctx.beginPath(); ctx.arc(0, -8, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#70483a'; ctx.beginPath(); ctx.ellipse(1, -6, talking ? 1.4 : 1, talking ? 1.1 + Math.abs(talkMotion) * .6 : .55, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = isYara ? '#dba74f' : '#34524e';
+    ctx.beginPath();
+    if (isYara) { ctx.moveTo(-7, -9); ctx.lineTo(-5, -16); ctx.lineTo(6, -16); ctx.lineTo(8, -9); ctx.closePath(); }
+    else { ctx.moveTo(-8, -9); ctx.lineTo(-6, -17); ctx.lineTo(0, -20); ctx.lineTo(7, -16); ctx.lineTo(8, -9); ctx.closePath(); }
+    ctx.fill();
+    if (isYara) {
+      ctx.strokeStyle = '#e8b56e'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(13, 5); ctx.lineTo(16, 1); ctx.moveTo(13, 5); ctx.lineTo(13, 10); ctx.stroke();
+      ctx.fillStyle = '#f0ad57'; ctx.beginPath(); ctx.arc(16, 1, 2, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = '#80c4b5'; ctx.strokeStyle = '#e6d3ad'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(8, 1, 8, 12, 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#4d987e'; ctx.fillRect(10, -1, 4, 3);
+    }
+    if (talking) {
+      ctx.save(); ctx.translate(8, 0); ctx.rotate(talkMotion * .2);
+      ctx.strokeStyle = '#dfc99e'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(9, -5 - Math.abs(talkMotion) * 3); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#142021'; ctx.strokeStyle = '#fff1d2'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(-21, -37, 24, 15, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffc16d';
+      for (let dot = 0; dot < 3; dot++) {
+        const lift = Math.sin(now / 100 + dot * 1.5) * 1.5;
+        ctx.beginPath(); ctx.arc(-15 + dot * 6, -29 - lift, 1.4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.fillStyle = '#fff1d2'; ctx.font = '700 8px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(isYara ? 'YARA · MÉCANO' : 'IDRIS · PUITS', 0, 29);
+    ctx.restore();
+    const contractProgress = marketQuestProgress[index];
+    if (contractProgress < 3) {
+      const markerY = -34 - pulse * 2;
+      ctx.fillStyle = activeMarketQuest === index ? '#80c4b5' : '#f0ad57';
+      ctx.beginPath(); ctx.arc(-34, markerY, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#142021'; ctx.font = '800 11px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(activeMarketQuest === index ? '!' : '?', -34, markerY + 4);
+    } else {
+      ctx.fillStyle = '#80c4b5'; ctx.font = '800 12px monospace'; ctx.textAlign = 'center';
+      ctx.fillText('✓', -34, -35);
+    }
     ctx.fillStyle = '#fff1d2'; ctx.font = '700 11px monospace'; ctx.textAlign = 'center'; ctx.fillText('MARCHÉ', 50,-69);
     ctx.restore();
 };

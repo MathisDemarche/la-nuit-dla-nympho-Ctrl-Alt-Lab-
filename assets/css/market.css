@@ -36,6 +36,31 @@
 .map-legend .legend-oasis { background:#72d6ae; box-shadow:0 0 7px #72d6ae; }
 .sidequest-list li.quest-coming { border-left-color:#c9a477; }
 .market-npc-card button:focus-visible { outline:3px solid #ffc16d; outline-offset:2px; }
+.market-npc-card.speaking { border-color:#8dffe5; box-shadow:0 0 0 2px #66f1d722, 0 0 22px #66f1d733; }
+.market-npc-card.speaking .market-npc-avatar { animation:npc-talk 360ms ease-in-out infinite alternate; }
+.market-npc-card.speaking .market-npc-avatar::after { content:'•••'; position:absolute; top:-11px; right:-20px; width:27px; padding:3px 0; border:1px solid #80c4b5; border-radius:8px; background:#10191b; color:#b9ead5; font:700 8px var(--mono); text-align:center; animation:npc-bubble 850ms ease-in-out infinite alternate; }
+.market-npc-avatar { position:relative; }
+@keyframes npc-talk { to { transform:translateY(-2px) scale(1.04); box-shadow:0 0 12px #80c4b588; } }
+@keyframes npc-bubble { to { opacity:.45; transform:translateY(-2px); } }
+.market-npc-card button[aria-busy="true"] { color:#fff1d2; background:#29433f; cursor:wait; }
+.market-npc-card .voice-state { color:#9ff0d6; font:700 8px/1.4 var(--mono); }
+.market-quest-flow { transition:opacity .2s ease,filter .2s ease; }
+.market-quest-flow.dialogue-locked { opacity:.62; filter:saturate(.65); }
+.market-contract { margin:12px 0; padding:15px; border:1px solid #80c4b566; border-left:3px solid #f0ad57; background:linear-gradient(125deg,#263639,#172326 74%); }
+.market-contract-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; }
+.market-contract-heading small { color:#a6e5d0; font:700 9px var(--mono); letter-spacing:.08em; }
+.market-contract-heading b { color:#ffc16d; font:700 9px var(--mono); }
+.market-contract h3 { margin:7px 0 4px; color:#fff1d2; font:800 21px var(--display); text-transform:uppercase; }
+.market-contract>p { max-width:760px; margin:0; color:#e4dfd1; font-size:13px; line-height:1.55; }
+.contract-step-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:11px 0; }
+.contract-step-list span { min-height:34px; display:flex; align-items:center; padding:7px; border:1px solid #d5c9ad33; background:#111b1d; color:#aeb5a9; font:700 9px/1.4 var(--mono); }
+.contract-step-list span.current { border-color:#ffc16d; color:#fff1d2; background:#f0ad571a; box-shadow:inset 2px 0 #ffc16d; }
+.contract-step-list span.done { border-color:#80c4b577; color:#a9efcf; background:#80c4b511; }
+.market-contract>button { min-height:42px; padding:0 14px; border:1px solid #ffc16d; background:linear-gradient(100deg,#ffc56e,#db754a); color:#201b17; font:800 11px var(--display); letter-spacing:.06em; cursor:pointer; }
+.market-contract>button:disabled { border-color:#80c4b544; background:#1b292b; color:#aeb5a9; cursor:default; }
+.market-contract>button:focus-visible { outline:3px solid #fff1d2; outline-offset:2px; }
+body.dialogue-speaking .market-npc-card button { cursor:wait; }
+@media(max-width:620px){.contract-step-list{grid-template-columns:1fr;gap:4px}.contract-step-list span{min-height:30px}.market-contract h3{font-size:18px}}
 /* Mission copy and interactive labels are kept readable on the playfield/tablet. */
 .mission-brief p,.quest-description,.quest-assistant p span,.quest-feedback,.quest-card-foot>span { color:#f0ecdf; font-size:13px; line-height:1.6; }
 .quest-card-head,.quest-assistant p b,.quest-kicker,.scan-readout,.scan-legend,.kit-item small { font-size:10px; }

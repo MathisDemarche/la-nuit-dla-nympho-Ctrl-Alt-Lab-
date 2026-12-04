@@ -28,8 +28,12 @@ const getCarryFactor = function getCarryFactor() {
     return clamp(1 - Math.max(0, ratio - 0.65) * 0.48, 0.68, 1);
 };
 
-const currentTarget = function currentTarget() {
+const currentMissionTarget = function currentMissionTarget() {
     return missionStep < missionTargets.length ? missionTargets[missionStep] : null;
+};
+
+const currentTarget = function currentTarget() {
+    return getMarketQuestTarget() || currentMissionTarget();
 };
 
 const distanceTo = function distanceTo(target) {

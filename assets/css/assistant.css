@@ -13,5 +13,9 @@
 .assistant-copy p { margin: 4px 0; color: #dfd6c1; font-size: 8px; line-height: 1.5; }
 .assistant-copy button { padding: 2px 0; border: 0; background: transparent; color: var(--teal); font: 6px var(--mono); cursor: pointer; }
 .assistant-copy button:hover { color: #c7f1e4; }
+.assistant-copy button[aria-busy="true"] { color: #fff0d1; cursor: wait; }
+.voice-state { display: block; margin: 3px 0; color: #9ff0d6; font: 700 8px/1.35 var(--mono); letter-spacing: .04em; }
+.dialogue-speaking .field-assistant { border-color: #8dffe5; box-shadow: 0 0 0 2px #66f1d733, 0 8px 26px #0007; }
+.dialogue-speaking .assistant-portrait { box-shadow: 0 0 14px #66f1d777; }
 .assistant-portrait.small { width: 34px; height: 38px; flex-basis: 34px; transform: scale(.88); transform-origin: top left; margin-right: -4px; }
 

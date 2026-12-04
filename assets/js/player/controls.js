@@ -4,7 +4,7 @@
     if (!$('quest-modal').hidden) {
       if (key === 'escape' && !event.repeat) closeQuestModal();
       if (key === 'tab') {
-        const controls = [...$('quest-modal').querySelectorAll('button:not(:disabled)')];
+        const controls = [...$('quest-modal').querySelectorAll('button:not(:disabled)')].filter((button) => !button.closest('[inert]'));
         const first = controls[0], last = controls.at(-1);
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -14,7 +14,7 @@
     if (!$('market-modal').hidden) {
       if (key === 'escape' && !event.repeat) closeOasisMarket();
       if (key === 'tab') {
-        const controls = [...$('market-modal').querySelectorAll('button:not(:disabled)')];
+        const controls = [...$('market-modal').querySelectorAll('button:not(:disabled)')].filter((button) => !button.closest('[inert]'));
         const first = controls[0], last = controls.at(-1);
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -24,7 +24,7 @@
     if (!$('cache-quest-modal').hidden) {
       if (key === 'escape' && !event.repeat) closeCacheQuest();
       if (key === 'tab') {
-        const controls = [...$('cache-quest-modal').querySelectorAll('button:not(:disabled)')];
+        const controls = [...$('cache-quest-modal').querySelectorAll('button:not(:disabled)')].filter((button) => !button.closest('[inert]'));
         const first = controls[0], last = controls.at(-1);
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -34,7 +34,7 @@
     if (!$('wind-quest-modal').hidden) {
       if (key === 'escape' && !event.repeat) closeFieldTechQuest();
       if (key === 'tab') {
-        const controls = [...$('wind-quest-modal').querySelectorAll('button:not(:disabled)')];
+        const controls = [...$('wind-quest-modal').querySelectorAll('button:not(:disabled)')].filter((button) => !button.closest('[inert]'));
         const first = controls[0], last = controls.at(-1);
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -42,6 +42,7 @@
       return;
     }
     if (event.target.closest?.('.slot-overlay') || document.querySelector('.slot-overlay')) return;
+    if (document.body.classList.contains('dialogue-speaking')) { event.preventDefault(); return; }
     if (key === 'escape' && !event.repeat && !$('tablet-screen').hidden) {
       event.preventDefault();
       $('tablet-toggle').click();
@@ -101,7 +102,10 @@
     if (event.target.closest('[data-quest-close]')) closeQuestModal();
   });
   $('assistant-hint').addEventListener('click', () => {
-    showToast(`NIA · ${missionGuidance[Math.min(missionStep, missionGuidance.length - 1)]}`, 3600);
+    const message = $('assistant-message').textContent;
+    $('assistant-voice-state').hidden = false;
+    showToast(`NIA · ${message}`, 3600);
+    speakDialogue(message, { speaker: 'NIA', button: $('assistant-hint'), statusElement: $('assistant-voice-state') });
     playTone(570, 0.06);
   });
   $('start-game').addEventListener('click', () => startGame());

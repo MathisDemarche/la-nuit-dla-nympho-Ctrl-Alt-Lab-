@@ -19,14 +19,60 @@ const drawMiniMap = function drawMiniMap(canvas = mapCanvas, context = mapContex
       index ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
     });
     ctx.stroke(); ctx.setLineDash([]);
-    if (trail.length > 1) {
-      ctx.strokeStyle = 'rgba(126,218,196,0.95)'; ctx.lineWidth = 2.2;
+    if (activeMarketQuest >= 0 && currentTarget()) {
+      const target = currentTarget();
+      ctx.save();
+      ctx.strokeStyle = 'rgba(107,244,218,0.82)';
+      ctx.lineWidth = Math.max(1.5, width * 0.0035);
+      ctx.setLineDash([4, 4]);
       ctx.beginPath();
-      trail.forEach((point, index) => {
-        const x = point.x / WORLD.width * width, y = point.y / WORLD.height * height;
-        index ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-      });
+      ctx.moveTo(player.x / WORLD.width * width, player.y / WORLD.height * height);
+      ctx.lineTo(target.x / WORLD.width * width, target.y / WORLD.height * height);
       ctx.stroke();
+      ctx.restore();
+    }
+    const scannedStations = IOT_STATIONS.filter((_, index) => iotStationsScanned[index]);
+    if (scannedStations.length) {
+      const meshPoints = scannedStations.map((station) => ({
+        x: station.x / WORLD.width * width,
+        y: station.y / WORLD.height * height,
+      }));
+      ctx.save();
+      if (meshPoints.length === 3) {
+        ctx.beginPath();
+        meshPoints.forEach((point, index) => index ? ctx.lineTo(point.x, point.y) : ctx.moveTo(point.x, point.y));
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(95,235,214,0.12)';
+        ctx.fill();
+      }
+      if (meshPoints.length > 1) {
+        ctx.beginPath();
+        meshPoints.forEach((point, index) => index ? ctx.lineTo(point.x, point.y) : ctx.moveTo(point.x, point.y));
+        if (meshPoints.length === 3) ctx.closePath();
+        ctx.strokeStyle = '#66f1d7';
+        ctx.lineWidth = Math.max(1.7, width * 0.004);
+        ctx.setLineDash([6, 5]);
+        ctx.shadowColor = '#66f1d7';
+        ctx.shadowBlur = 7;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.shadowBlur = 0;
+      }
+      ctx.restore();
+    }
+    if (trail.length > 1) {
+      ctx.save();
+      for (let index = 1; index < trail.length; index++) {
+        const point = trail[index], previous = trail[index - 1];
+        if (Boolean(point.vehicle) !== Boolean(previous.vehicle)) continue;
+        ctx.strokeStyle = point.vehicle ? 'rgba(255,195,112,0.9)' : 'rgba(126,218,196,0.95)';
+        ctx.lineWidth = point.vehicle ? 2.8 : 2.1;
+        ctx.beginPath();
+        ctx.moveTo(previous.x / WORLD.width * width, previous.y / WORLD.height * height);
+        ctx.lineTo(point.x / WORLD.width * width, point.y / WORLD.height * height);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
     const mapPoints = [
       [BASE, '#f5e2ba', 'C'], [BEACON, '#ff6b52', '1'], [RELAY, '#f0ad57', '2'],
@@ -57,6 +103,16 @@ const drawMiniMap = function drawMiniMap(canvas = mapCanvas, context = mapContex
       ctx.fillStyle = '#fff4cf'; ctx.beginPath(); ctx.moveTo(tx, ty - 13); ctx.lineTo(tx - 4, ty - 20); ctx.lineTo(tx + 4, ty - 20); ctx.closePath(); ctx.fill();
     }
     $('map-coordinates').textContent = $('coordinates').textContent;
+    const meshCount = scannedStations.length;
+    const meshSummary = $('iot-mesh-summary');
+    const meshDetail = $('iot-mesh-detail');
+    if (meshSummary) meshSummary.textContent = `RÉSEAU CH2019 · ${meshCount}/3 BALISES`;
+    if (meshDetail) {
+      if (meshCount === 3) meshDetail.textContent = 'TRIANGULATION COMPLÈTE · ZONE COUVERTE PAR CH2019';
+      else if (meshCount === 2) meshDetail.textContent = 'LIAISON STABLE · 1 BALISE RESTE À SYNCHRONISER';
+      else if (meshCount === 1) meshDetail.textContent = 'PREMIER NŒUD ACTIF · RELIE LES DEUX AUTRES';
+      else meshDetail.textContent = 'RÉSEAU EN VEILLE · SYNCHRONISE UNE BALISE I1, I2 OU I3';
+    }
     } catch (error) {
       // A canvas/browser rendering fault must never stop the driving loop.
       if (!miniMapErrorReported) {

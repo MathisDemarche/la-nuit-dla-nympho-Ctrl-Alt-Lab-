@@ -1,4 +1,22 @@
 const beginQuestChallenge = function beginQuestChallenge() {
+    if (activeMarketQuest >= 0) {
+      const contract = MARKET_QUESTS[activeMarketQuest];
+      const stage = marketQuestProgress[activeMarketQuest];
+      if (stage === 1) {
+        const pickup = contract.pickupType === 'drop' ? SUPPLY_DROPS[contract.pickupIndex] : IOT_STATIONS[contract.pickupIndex];
+        if (distanceTo(pickup) <= 110) {
+          if (!onFoot) { showToast(`Descends de QrX16 avec F pour ${contract.pickupAction.toLowerCase()}.`, 2600); return; }
+          if (contract.pickupType === 'drop') collectSupplyDrop(contract.pickupIndex);
+          else scanIotStation(contract.pickupIndex);
+          return;
+        }
+      }
+      if (stage === 2 && distanceTo(OASIS[contract.oasisIndex]) < 125) {
+        if (!onFoot) { showToast(`Descends de QrX16 avec F pour retrouver ${contract.merchant}.`, 2400); return; }
+        openOasisMarket(contract.oasisIndex);
+        return;
+      }
+    }
     const target = currentTarget();
     if (target && distanceTo(target) <= 110) {
       if (missionStep >= 2 && !onFoot) {
@@ -62,8 +80,13 @@ const openCacheQuest = function openCacheQuest() {
     cacheSequenceProgress = 0;
     showAnimated($('cache-quest-modal'));
     $('cache-quest-close').focus();
+    speakDialogue('La balise de la caisse est verrouillée. Lis l’étiquette, puis trie les réserves dans le bon ordre : eau, énergie, soins.', {
+      speaker: 'NIA',
+      lockElement: $('cache-quest-modal').querySelector('.cache-sequence'),
+      statusElement: $('assistant-voice-state'),
+    });
 };
-const closeCacheQuest = function closeCacheQuest() { hideAnimated($('cache-quest-modal')); $('interact-touch').focus(); };
+const closeCacheQuest = function closeCacheQuest() { stopDialogueSpeech(); hideAnimated($('cache-quest-modal')); $('interact-touch').focus(); };
   document.querySelectorAll('[data-cache-step]').forEach((button) => button.addEventListener('click', () => {
     const sequence = ['water', 'battery', 'medical'];
     if (button.dataset.cacheStep !== sequence[cacheSequenceProgress]) {
@@ -91,8 +114,13 @@ const openFieldTechQuest = function openFieldTechQuest() {
     $('wind-quest-feedback').textContent = fieldTechProgress ? `Procédure en cours · étape ${fieldTechProgress}/3. Sana te rappelle : écouter, orienter, verrouiller.` : 'Sana : écoute la rafale, oriente la flèche vers le repère, puis verrouille la commande.';
     showAnimated($('wind-quest-modal'));
     $('wind-quest-close').focus();
+    speakDialogue('Sana à l’appareil. La girouette est bloquée. Écoute la rafale, oriente la flèche vers le repère, puis verrouille la commande. Je reste avec toi.', {
+      speaker: 'SANA',
+      lockElement: $('wind-quest-modal').querySelector('.cache-sequence'),
+      statusElement: $('assistant-voice-state'),
+    });
 };
-const closeFieldTechQuest = function closeFieldTechQuest() { hideAnimated($('wind-quest-modal')); $('interact-touch').focus(); };
+const closeFieldTechQuest = function closeFieldTechQuest() { stopDialogueSpeech(); hideAnimated($('wind-quest-modal')); $('interact-touch').focus(); };
   document.querySelectorAll('[data-wind-step]').forEach((button) => button.addEventListener('click', () => {
     if (fieldTechDone) return;
     const sequence = ['listen', 'align', 'lock'];
@@ -120,15 +148,159 @@ const closeFieldTechQuest = function closeFieldTechQuest() { hideAnimated($('win
   $('wind-quest-close').addEventListener('click', closeFieldTechQuest);
   $('wind-quest-modal').addEventListener('click', (event) => { if (event.target.closest('[data-wind-close]')) closeFieldTechQuest(); });
 
+const getMarketQuestTarget = function getMarketQuestTarget() {
+    if (activeMarketQuest < 0 || !MARKET_QUESTS[activeMarketQuest]) return null;
+    const quest = MARKET_QUESTS[activeMarketQuest];
+    const stage = marketQuestProgress[activeMarketQuest];
+    if (stage === 1) return quest.pickupType === 'drop' ? SUPPLY_DROPS[quest.pickupIndex] : IOT_STATIONS[quest.pickupIndex];
+    if (stage === 2) return OASIS[quest.oasisIndex];
+    return null;
+};
+
+const getMarketQuestGuidance = function getMarketQuestGuidance() {
+    if (activeMarketQuest < 0) return missionGuidance[Math.min(missionStep, missionGuidance.length - 1)];
+    const quest = MARKET_QUESTS[activeMarketQuest];
+    return marketQuestProgress[activeMarketQuest] === 1
+      ? `${quest.merchant} t’a confié une mission : ${quest.pickupAction.toLowerCase()}. La tablette te guide. Reviens ensuite à l’oasis.`
+      : `${quest.pickupName} est validée. Retourne à ${OASIS[quest.oasisIndex].name}, puis termine l’épreuve avec ${quest.merchant}.`;
+};
+
+const getMarketNpcLines = function getMarketNpcLines(index) {
+    const quest = MARKET_QUESTS[index];
+    const progress = marketQuestProgress[index];
+    if (progress === 3) return [
+      `La pompe tourne à nouveau. Grâce à toi, ${OASIS[index].name} garde son eau pour la nuit.`,
+      index === 0 ? 'Prends une gourde avant de repartir. Et garde un œil sur les dunes.' : 'La source est claire. Je vais prévenir les familles de l’oasis.',
+    ];
+    if (progress === 2 && activeMarketQuest === index) return [
+      `${quest.pickupName} ! Tu l’as rapportée. Il ne reste qu’à remettre l’installation en marche.`,
+      index === 0 ? 'Purge d’abord le sable, aligne la vanne, puis amorce la pompe.' : 'Rince le préfiltre, remplace la cartouche, puis scelle le réservoir.',
+    ];
+    if (progress === 1 && activeMarketQuest === index) return [
+      `Tu es sur le contrat « ${quest.name} ». La destination est ${quest.pickupName}.`,
+      quest.acceptance,
+    ];
+    return OASIS_MERCHANTS[index].lines;
+};
+
+const updateMarketQuestHud = function updateMarketQuestHud() {
+    MARKET_QUESTS.forEach((quest, index) => {
+      const progress = marketQuestProgress[index];
+      const branch = document.querySelector(`[data-market-quest="${index}"]`);
+      branch?.classList.toggle('complete', progress === 3);
+      branch?.classList.toggle('active', activeMarketQuest === index);
+      const label = $(`market-quest-progress-${index}`);
+      if (label) label.textContent = progress === 0 && activeMarketQuest >= 0 && activeMarketQuest !== index
+        ? `APRÈS ${MARKET_QUESTS[activeMarketQuest].merchant.toUpperCase()}`
+        : ['À PRENDRE', `EN ROUTE · ${quest.pickupName}`, 'RETOUR · ÉPREUVE À FINIR', 'TERMINÉE'][progress];
+    });
+    $('assistant-message').textContent = getMarketQuestGuidance();
+};
+
+const renderMarketContract = function renderMarketContract() {
+    if (activeOasis < 0) return;
+    const quest = MARKET_QUESTS[activeOasis];
+    const progress = marketQuestProgress[activeOasis];
+    const anotherActive = activeMarketQuest >= 0 && activeMarketQuest !== activeOasis;
+    $('market-contract-kicker').textContent = `CONTRAT DE ${quest.merchant.toUpperCase()} · ${OASIS[activeOasis].name.toUpperCase()}`;
+    $('market-contract-reward').textContent = `RÉCOMPENSE · ${quest.reward.toUpperCase()}`;
+    $('market-contract-title').textContent = quest.name;
+    $('market-contract-copy').textContent = anotherActive
+      ? `Termine d’abord le contrat de ${MARKET_QUESTS[activeMarketQuest].merchant}. Tu pourras ensuite aider ${quest.merchant}.`
+      : progress === 0 ? quest.introduction
+        : progress === 1 ? `${quest.merchant} t’attend : ${quest.pickupAction.toLowerCase()}, puis reviens ici. La cible est marquée sur ta carte.`
+          : progress === 2 ? `${quest.pickupName} récupérée. ${quest.returnAction} et termine les trois gestes de réparation ci-dessous.`
+            : `${quest.merchant} te remercie. Cette oasis a retrouvé son eau; le contrat est terminé.`;
+    document.querySelectorAll('.contract-step-list span').forEach((stepElement, stepIndex) => {
+      stepElement.textContent = quest.steps[stepIndex];
+      stepElement.classList.toggle('done', progress > stepIndex);
+      stepElement.classList.toggle('current', progress === stepIndex + 1);
+    });
+    const action = $('market-contract-action');
+    action.disabled = progress !== 0 || anotherActive;
+    action.textContent = progress === 3 ? 'CONTRAT TERMINÉ' : progress === 1 ? 'CONTRAT ACCEPTÉ · EN ROUTE' : progress === 2 ? 'PIÈCE RAPPORTÉE · RÉPARE CI-DESSOUS' : anotherActive ? 'TERMINE TON CONTRAT EN COURS' : 'ACCEPTER LE CONTRAT';
+    action.dataset.questIndex = String(activeOasis);
+
+    const canRepair = progress === 2 && activeMarketQuest === activeOasis && !oasisPumpDone[activeOasis];
+    document.querySelectorAll('[data-pump-step]').forEach((button) => { button.disabled = !canRepair; });
+    $('pump-feedback').textContent = progress === 0
+      ? 'Commence par accepter le contrat du marchand.'
+      : progress === 1 ? `La destination est ${quest.pickupName}. Récupère-la puis reviens.`
+        : progress === 2 ? `ÉTAPE ${marketPumpProgress[activeOasis]}/3 · ${activeOasis === 0 ? 'PURGER → ALIGNER → AMORCER' : 'RINCER → FILTRER → SCELLER'}`
+          : 'Installation en service · merci pour ton aide.';
+};
+
+const acceptMarketQuest = function acceptMarketQuest(index) {
+    if (activeMarketQuest >= 0 || marketQuestProgress[index] !== 0) return;
+    const quest = MARKET_QUESTS[index];
+    const pickupAlreadyKnown = quest.pickupType === 'drop'
+      ? supplyDropsCollected[quest.pickupIndex]
+      : iotStationsScanned[quest.pickupIndex];
+    activeMarketQuest = index;
+    marketQuestProgress[index] = pickupAlreadyKnown ? 2 : 1;
+    const line = pickupAlreadyKnown
+      ? `Bonne nouvelle, tu as déjà récupéré ${quest.pickupName}. Reviens à la pompe : on peut la réparer ensemble.`
+      : quest.acceptance;
+    $('market-npc-dialogue').textContent = line;
+    $('market-npc-voice-state').hidden = false;
+    updateMarketQuestHud();
+    renderMarketContract();
+    updateMissionHud();
+    addEvent(`CONTRAT ACCEPTÉ · ${quest.merchant} · ${quest.name} · destination : ${marketQuestProgress[index] === 1 ? quest.pickupName : OASIS[index].name}.`);
+    showToast(marketQuestProgress[index] === 1 ? `${quest.merchant} t’a confié une quête · destination ajoutée à la carte.` : `${quest.pickupName} déjà récupérée · retourne à ${OASIS[index].name}.`, 3600);
+    saveProgress();
+    $('market-npc-card').classList.add('speaking');
+    speakDialogue(line, {
+      speaker: quest.merchant.toUpperCase(),
+      button: $('market-npc-talk'),
+      statusElement: $('market-npc-voice-state'),
+      lockElement: $('market-quest-flow'),
+      onEnd: () => {
+        $('market-npc-card').classList.remove('speaking');
+        marketNpcLine = getMarketNpcLines(index).length - 1;
+        renderMarketContract(); updateInteraction(); $('market-contract-title').focus();
+      },
+    });
+};
+
+const speakMarketLine = function speakMarketLine() {
+    if (activeOasis < 0) return;
+    const merchant = OASIS_MERCHANTS[activeOasis];
+    const lines = getMarketNpcLines(activeOasis);
+    marketNpcLine = clamp(marketNpcLine, 0, lines.length - 1);
+    const line = lines[marketNpcLine];
+    $('market-npc-dialogue').textContent = line;
+    $('market-npc-voice-state').hidden = false;
+    $('market-npc-card').classList.add('speaking');
+    speakDialogue(line, {
+      speaker: merchant.name.split(' · ')[0].toUpperCase(),
+      button: $('market-npc-talk'),
+      lockElement: $('market-quest-flow'),
+      statusElement: $('market-npc-voice-state'),
+      onEnd: ({ spoken, cancelled }) => {
+        $('market-npc-card').classList.remove('speaking');
+        if (cancelled) {
+          $('market-npc-voice-state').textContent = soundOn ? 'DIALOGUE INTERROMPU · TU PEUX RÉÉCOUTER' : 'SON COUPÉ · DIALOGUE AFFICHÉ';
+          $('market-npc-talk').textContent = `RÉÉCOUTER ${merchant.name.split(' · ')[0].toUpperCase()}`;
+          return;
+        }
+        if (!spoken) $('market-npc-voice-state').textContent = soundOn ? 'VOIX INDISPONIBLE · LIS LE DIALOGUE' : 'SON COUPÉ · LIS LE DIALOGUE';
+        $('market-npc-talk').textContent = soundOn && spoken
+          ? marketNpcLine < lines.length - 1 ? 'ÉCOUTER LA SUITE' : 'RÉÉCOUTER'
+          : soundOn ? 'TEXTE SUIVANT' : `PARLER À ${merchant.name.split(' · ')[0].toUpperCase()}`;
+      },
+    });
+};
+
 const openOasisMarket = function openOasisMarket(index) {
     activeOasis = index;
-    pumpProgress = 0;
+    pumpProgress = marketPumpProgress[index] || 0;
     marketNpcLine = 0;
     const market = $('market-modal');
     $('market-title').textContent = `Marché · ${OASIS[index].name}`;
-    $('market-description').textContent = `Halte sûre près de ${OASIS[index].name}. Échange des jetons fictifs contre des protocoles de survie, ou aide les habitants à réparer la pompe.`;
+    $('market-description').textContent = `Halte sûre près de ${OASIS[index].name}. Écoute ${OASIS_MERCHANTS[index].name.split(' · ')[0]}, accepte son contrat et aide l’oasis à survivre.`;
     $('market-npc-name').textContent = OASIS_MERCHANTS[index].name;
-    $('market-npc-dialogue').textContent = OASIS_MERCHANTS[index].lines[marketNpcLine];
+    $('market-npc-dialogue').textContent = getMarketNpcLines(index)[marketNpcLine];
     $('market-npc-talk').textContent = `PARLER À ${OASIS_MERCHANTS[index].name.split(' · ')[0].toUpperCase()}`;
     const pumpSteps = index === 0
       ? [['purge', '1 · PURGER'], ['align', '2 · ALIGNER'], ['prime', '3 · AMORCER']]
@@ -141,42 +313,63 @@ const openOasisMarket = function openOasisMarket(index) {
       button.dataset.pumpStep = pumpSteps[step][0];
       button.textContent = pumpSteps[step][1];
     });
-    const done = oasisPumpDone[index];
-    $('pump-feedback').textContent = done ? 'Installation réparée ici.' : `Ordre requis : ${pumpSteps.map((step) => step[1].slice(3).toLowerCase()).join(' → ')}. Une erreur remet la séquence à zéro.`;
-    document.querySelectorAll('[data-pump-step]').forEach((button) => { button.disabled = done; });
+    renderMarketContract();
     showAnimated(market);
     document.body.classList.add('market-open');
     $('market-close').focus();
+    $('market-npc-talk').textContent = `ÉCOUTER ${OASIS_MERCHANTS[index].name.split(' · ')[0].toUpperCase()}`;
+    $('market-npc-voice-state').hidden = false;
+    $('market-npc-voice-state').textContent = 'DIALOGUE EN COURS · ATTENDS LA FIN';
+    speakMarketLine();
 };
 
 const closeOasisMarket = function closeOasisMarket() {
+    stopDialogueSpeech();
     hideAnimated($('market-modal'));
     document.body.classList.remove('market-open');
+    $('market-npc-card').classList.remove('speaking');
     activeOasis = -1;
     $('interact-touch').focus();
 };
 
   document.querySelectorAll('[data-pump-step]').forEach((button) => button.addEventListener('click', () => {
-    if (activeOasis < 0 || oasisPumpDone[activeOasis]) return;
+    if (activeOasis < 0 || oasisPumpDone[activeOasis] || activeMarketQuest !== activeOasis || marketQuestProgress[activeOasis] !== 2) return;
     const pumpSequence = activeOasis === 0 ? ['purge', 'align', 'prime'] : ['rinse', 'filter', 'seal'];
     if (button.dataset.pumpStep !== pumpSequence[pumpProgress]) {
       pumpProgress = 0;
+      marketPumpProgress[activeOasis] = 0;
       $('pump-feedback').textContent = 'Séquence refusée. Lis l’ordre conseillé par Nia et recommence.';
       playTone(235, .08, 'triangle');
+      saveProgress();
       return;
     }
     pumpProgress += 1;
+    marketPumpProgress[activeOasis] = pumpProgress;
     if (pumpProgress < pumpSequence.length) {
       $('pump-feedback').textContent = `Étape ${pumpProgress}/3 confirmée. Continue dans l’ordre indiqué.`;
       playTone(480 + pumpProgress * 100, .06);
+      saveProgress();
       return;
     }
     oasisPumpDone[activeOasis] = true;
+    if (activeOasis === 0) inventory.seal = Math.max(0, inventory.seal - 1);
+    marketQuestProgress[activeOasis] = 3;
+    activeMarketQuest = -1;
     resources.water = Math.min(100, resources.water + 20);
     missionScore += 40;
     document.querySelectorAll('[data-pump-step]').forEach((item) => { item.disabled = true; });
     $('pump-feedback').textContent = 'Installation en service ! +20% eau · +40 points. Cette oasis est remise en état.';
-    updateResources(); updateMissionHud(); addEvent(`QUÊTE OASIS · ${OASIS[activeOasis].name} · installation remise en service · +20% eau · +40 pts.`); saveProgress();
+    const finishedQuest = MARKET_QUESTS[activeOasis];
+    $('market-npc-dialogue').textContent = `${finishedQuest.merchant} : ${finishedQuest.name} est terminée. Tu viens de sauver la réserve d’eau de toute l’oasis.`;
+    updateResources(); updateMarketQuestHud(); renderMarketContract(); updateMissionHud(); addEvent(`QUÊTE TERMINÉE · ${finishedQuest.merchant} · ${finishedQuest.name} · +20% eau · +40 pts.`); saveProgress();
+    $('market-npc-card').classList.add('speaking');
+    speakDialogue($('market-npc-dialogue').textContent, {
+      speaker: finishedQuest.merchant.toUpperCase(),
+      button: $('market-npc-talk'),
+      statusElement: $('market-npc-voice-state'),
+      lockElement: $('market-quest-flow'),
+      onEnd: () => { $('market-npc-card').classList.remove('speaking'); $('market-contract-title').focus(); },
+    });
     playTone(820, .12);
   }));
   $('market-close').addEventListener('click', closeOasisMarket);
@@ -184,10 +377,22 @@ const closeOasisMarket = function closeOasisMarket() {
   $('market-npc-talk').addEventListener('click', () => {
     if (activeOasis < 0) return;
     const merchant = OASIS_MERCHANTS[activeOasis];
-    marketNpcLine = (marketNpcLine + 1) % merchant.lines.length;
-    $('market-npc-dialogue').textContent = merchant.lines[marketNpcLine];
-    playTone(520, .05);
+    const lines = getMarketNpcLines(activeOasis);
+    const voiceUnavailable = $('market-npc-voice-state').textContent.includes('VOIX INDISPONIBLE') || $('market-npc-voice-state').textContent.includes('LECTURE VOCALE INDISPONIBLE');
+    if (!soundOn || voiceUnavailable) {
+      marketNpcLine = (marketNpcLine + 1) % lines.length;
+      $('market-npc-dialogue').textContent = lines[marketNpcLine];
+      $('market-npc-voice-state').textContent = voiceUnavailable ? 'VOIX INDISPONIBLE · DIALOGUE AFFICHÉ' : 'SON COUPÉ · DIALOGUE AFFICHÉ';
+      $('market-npc-talk').textContent = voiceUnavailable ? 'TEXTE SUIVANT' : `LIRE LA SUITE · ${merchant.name.split(' · ')[0].toUpperCase()}`;
+      return;
+    }
+    if (activeDialoguePlayback) return;
+    if (marketNpcLine < lines.length - 1 && $('market-npc-voice-state').textContent.includes('A TERMINÉ')) marketNpcLine += 1;
+    else if (marketNpcLine >= lines.length - 1 && $('market-npc-voice-state').textContent.includes('A TERMINÉ')) marketNpcLine = 0;
+    speakMarketLine();
   });
+
+  $('market-contract-action').addEventListener('click', () => acceptMarketQuest(Number($('market-contract-action').dataset.questIndex)));
 
   const questCards = [
     { kicker: 'PROTOCOLE 01 · DÉPART', title: 'Vérification du paquetage', description: 'Un seul élément manquant peut compromettre un raid. Confirme les trois équipements avant le départ.' },

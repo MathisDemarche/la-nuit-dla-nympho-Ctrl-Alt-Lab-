@@ -27,8 +27,8 @@ const updatePlayer = function updatePlayer(dt) {
       walkCycle += dt * (boosting ? 17 : 11);
       trackAccumulator += dt;
       if (trackAccumulator > 0.18) {
-        trail.push({ x: player.x, y: player.y, angle: player.angle });
-        if (trail.length > 180) trail.shift();
+        trail.push({ x: player.x, y: player.y, angle: player.angle, vehicle: !onFoot });
+        if (trail.length > 720) trail.shift();
         trackAccumulator = 0;
       }
       if (onFoot) {

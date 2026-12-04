@@ -2,6 +2,7 @@ const updateInteraction = function updateInteraction() {
     const target = currentTarget();
     const prompt = $('interaction-prompt');
     const targetDistance = target ? distanceTo(target) : Infinity;
+    $('quest-marker').querySelector('b').textContent = activeMarketQuest >= 0 ? 'CONTRAT ACTIF' : 'OBJECTIF ACTIF';
     if (target && targetDistance < 110) {
       const actions = [
         'VÉRIFIER LE PAQUETAGE', 'REMETTRE LE SOLAIRE EN SERVICE', 'BALAYER LE PÉRIMÈTRE',
@@ -9,15 +10,20 @@ const updateInteraction = function updateInteraction() {
         'DÉCODER LE SOS', 'OUVRIR L’ARCHIVE DES ÉCLATS', 'TRIANGULER LE SIGNAL',
         'CALCULER L’ACCALMIE AVEC SANA', 'RALLUMER LE RELAIS DE SECOURS', 'EXTRAIRE AMARA',
       ];
-      const requiresFoot = missionStep >= 2;
+      const contract = activeMarketQuest >= 0 ? MARKET_QUESTS[activeMarketQuest] : null;
+      const requiresFoot = Boolean(contract) || missionStep >= 2;
       prompt.hidden = false;
+      $('quest-marker').querySelector('b').textContent = contract ? 'CONTRAT ACTIF' : 'OBJECTIF ACTIF';
       $('tablet-objective').textContent = `${target.name.toUpperCase()} · ${Math.round(targetDistance)} M`;
       $('target-distance').textContent = requiresFoot && !onFoot ? 'DESCENDRE · F' : `À PORTÉE · ${requiresFoot ? 'E À PIED' : 'E'}`;
       $('location-name').textContent = target.name.toUpperCase();
       $('interact-touch').disabled = false;
       $('interact-touch').innerHTML = requiresFoot && !onFoot ? 'DESCENDRE <kbd>F</kbd>' : 'INTERAGIR <kbd>E</kbd>';
       $('interaction-key').textContent = requiresFoot && !onFoot ? 'F' : 'E';
-      $('interaction-label').textContent = requiresFoot && !onFoot ? 'DESCENDRE POUR INSPECTER' : actions[missionStep];
+      $('interaction-label').textContent = requiresFoot && !onFoot
+        ? 'DESCENDRE POUR INTERAGIR'
+        : contract ? (marketQuestProgress[activeMarketQuest] === 1 ? contract.pickupAction : contract.returnAction)
+          : actions[missionStep];
       return;
     }
     const nearbyOasis = OASIS.find((oasis) => distanceTo(oasis) < 125);
@@ -28,7 +34,7 @@ const updateInteraction = function updateInteraction() {
       $('interact-touch').disabled = false;
       $('interact-touch').innerHTML = onFoot ? 'ENTRER AU MARCHÉ <kbd>E</kbd>' : 'DESCENDRE <kbd>F</kbd>';
       $('interaction-key').textContent = onFoot ? 'E' : 'F';
-      $('interaction-label').textContent = onFoot ? 'MARCHÉ · QUÊTE POMPE + S.L.O.T.' : 'DESCENDS POUR EXPLORER L’OASIS';
+      $('interaction-label').textContent = onFoot ? 'MARCHÉ · CONTRAT DU MARCHAND + S.L.O.T.' : 'DESCENDS POUR EXPLORER L’OASIS';
       return;
     }
     if (distanceTo(CACHE) < 92) {
@@ -95,9 +101,11 @@ const updateInteraction = function updateInteraction() {
     }
     $('interact-touch').disabled = false;
     const distance = distanceTo(target);
-    const requiresFoot = missionStep >= 2;
+    const contract = activeMarketQuest >= 0 ? MARKET_QUESTS[activeMarketQuest] : null;
+    const requiresFoot = Boolean(contract) || missionStep >= 2;
     const nearTarget = distance < 110;
     prompt.hidden = !nearTarget;
+    $('quest-marker').querySelector('b').textContent = contract ? 'CONTRAT ACTIF' : 'OBJECTIF ACTIF';
     $('tablet-objective').textContent = `${target.name.toUpperCase()} · ${Math.round(distance)} M`;
     $('target-distance').textContent = nearTarget ? (requiresFoot && !onFoot ? 'DESCENDRE · F' : `À PORTÉE · ${requiresFoot ? 'E À PIED' : 'E'}`) : `${Math.round(distance)} M`;
     $('location-name').textContent = nearTarget ? target.name.toUpperCase() : 'SECTEUR NAMIB · EXPLORATION';
@@ -110,7 +118,10 @@ const updateInteraction = function updateInteraction() {
         'CALCULER L’ACCALMIE AVEC SANA', 'RALLUMER LE RELAIS DE SECOURS', 'EXTRAIRE AMARA',
       ];
       $('interaction-key').textContent = requiresFoot && !onFoot ? 'F' : 'E';
-      $('interaction-label').textContent = requiresFoot && !onFoot ? 'DESCENDRE POUR INSPECTER' : actions[missionStep];
+      $('interaction-label').textContent = requiresFoot && !onFoot
+        ? 'DESCENDRE POUR INTERAGIR'
+        : contract ? (marketQuestProgress[activeMarketQuest] === 1 ? contract.pickupAction : contract.returnAction)
+          : actions[missionStep];
     } else {
       $('interaction-key').textContent = 'E';
     }
@@ -125,7 +136,7 @@ const updateFrame = function updateFrame(now) {
       gameSeconds += dt;
       saveAccumulator += dt;
       if (saveAccumulator >= 3) { saveAccumulator = 0; saveProgress(); }
-      if ($('quest-modal').hidden && $('market-modal').hidden && $('cache-quest-modal').hidden && $('wind-quest-modal').hidden && !document.querySelector('.slot-overlay')) updatePlayer(dt);
+      if ($('quest-modal').hidden && $('market-modal').hidden && $('cache-quest-modal').hidden && $('wind-quest-modal').hidden && !document.querySelector('.slot-overlay') && !document.body.classList.contains('dialogue-speaking')) updatePlayer(dt);
       else { keys.clear(); player.vx = 0; player.vy = 0; }
       sampleAccumulator += dt;
       if (sampleAccumulator >= 2) {

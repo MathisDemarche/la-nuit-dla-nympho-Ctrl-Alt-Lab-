@@ -27,6 +27,8 @@ const renderInventory = function renderInventory() {
       const button = document.querySelector(`[data-use-item="${item}"]`);
       button.disabled = inventory[item] <= 0 || resources[resource] >= 100;
     });
+    const sealCount = $('item-seal-count');
+    if (sealCount) sealCount.textContent = String(inventory.seal || 0);
     const weight = getInventoryWeight();
     const ratio = weight / INVENTORY_CAPACITY_KG;
     $('inventory-weight-text').textContent = `${weight.toFixed(1)} / ${INVENTORY_CAPACITY_KG} kg`;

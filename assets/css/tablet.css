@@ -71,13 +71,21 @@
 .chart-heading small { color: var(--red); font: 6px var(--mono); }
 #telemetry-chart { width: 100%; height: 88px; display: block; margin-top: 5px; }
 #mini-map { width: 100%; height: 270px; display: block; border: 1px solid #ead9b522; background: #9c7248; }
-.map-legend { display: flex; justify-content: space-between; gap: 4px; padding: 8px 1px; color: var(--muted); font: 6px var(--mono); }
+.map-legend { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 7px 12px; padding: 8px 1px; color: var(--muted); font: 6px var(--mono); }
 .map-legend span { display: flex; align-items: center; gap: 4px; }
 .map-legend i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
 .map-legend .legend-target { border: 1px solid #fff3d4; background: transparent; }
 .map-legend .legend-player { background: #fff3d4; }
 .map-legend .legend-rover { background: var(--teal); }
 .map-legend .legend-trail { width: 10px; height: 2px; border-radius: 0; background: #7edac4; }
+.map-legend .legend-tire { width: 10px; height: 3px; border-radius: 0; background: #ffc370; }
+.map-legend .legend-iot-mesh { width: 11px; height: 2px; border-radius: 0; background: #66f1d7; box-shadow: 0 0 6px #66f1d7; }
+.iot-mesh-status { display: flex; align-items: center; gap: 9px; margin: 8px 0 2px; padding: 9px 10px; border: 1px solid #66f1d755; background: linear-gradient(100deg,#123b3b,#142629 72%); box-shadow: inset 3px 0 #66f1d7; }
+.iot-mesh-icon { width: 25px; height: 25px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid #66f1d780; border-radius: 50%; color: #8dffe5; font: 20px/1 var(--mono); }
+.iot-mesh-status > span:nth-child(2) { min-width: 0; display: grid; gap: 3px; }
+.iot-mesh-status b { color: #b6ffed; font: 800 10px var(--mono); letter-spacing: .06em; }
+.iot-mesh-status small { color: #d3ddd4; font: 8px var(--mono); line-height: 1.35; }
+.iot-mesh-signal { width: 7px; height: 7px; flex: 0 0 auto; margin-left: auto; border-radius: 50%; background: #66f1d7; box-shadow: 0 0 0 4px #66f1d71b, 0 0 12px #66f1d7; }
 .map-legend .legend-camp { background: #f5e2ba; }
 .map-legend .legend-heli { background: var(--red); }
 .map-legend .legend-site { background: #c9a477; box-shadow: 0 0 7px #c9a477; }

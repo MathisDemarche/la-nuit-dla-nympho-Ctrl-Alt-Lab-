@@ -10,3 +10,15 @@
 .cache-sequence button { min-height:48px;border:1px solid #e8b56e66;background:#263537;color:#fff1d2;font:700 12px var(--mono);cursor:pointer; }
 .cache-sequence button:disabled { opacity:.5; }
 .vital-help { font-size:11px; }
+.quest-tree-root { display:grid; gap:4px; margin:9px 0 0; padding:11px 12px; border:1px solid #e8b56e88; border-left:3px solid #f0ad57; background:linear-gradient(110deg,#352c22,#172326 85%); }
+.quest-tree-root b { color:#ffc16d; font:800 10px var(--mono); letter-spacing:.08em; }
+.quest-tree-root span { color:#f0e5cc; font-size:11px; line-height:1.45; }
+.quest-branches { display:grid; gap:7px; margin:8px 0; }
+.quest-branch { display:grid; gap:4px; padding:9px 10px; border:1px solid #80c4b533; border-left:3px solid #80c4b577; background:linear-gradient(100deg,#1d2b2e,#141e20); }
+.quest-branch>b { color:#f3e5c9; font:800 12px var(--display); letter-spacing:.035em; text-transform:uppercase; }
+.quest-branch>span { color:#d5d4ca; font-size:10px; line-height:1.45; }
+.quest-branch strong { color:#ffc16d; font:700 9px var(--mono); }
+.quest-branch.active { border-color:#66f1d7; border-left-color:#66f1d7; background:linear-gradient(100deg,#16413d,#172629); box-shadow:inset 0 0 22px #66f1d710; }
+.quest-branch.active>b { color:#b6ffed; }
+.quest-branch.complete { border-left-color:#80c4b5; opacity:.72; }
+@media(max-width:620px){.quest-branch{padding:8px}.quest-branch>b{font-size:11px}.quest-branch>span{font-size:9px}}

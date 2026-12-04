@@ -35,10 +35,13 @@ const saveProgress = function saveProgress() {
         fieldTechProgress,
         supplyDropsCollected,
         iotStationsScanned,
+        marketQuestProgress,
+        activeMarketQuest,
+        marketPumpProgress,
         onFoot,
         gameSeconds,
         soundOn,
-        trail: trail.slice(-80),
+        trail: trail.slice(-540),
         events: events.slice(0, 7),
         quest: activeQuest,
       }));
@@ -63,7 +66,7 @@ const restoreProgress = function restoreProgress() {
       }
       for (const key of Object.keys(inventory)) {
         const value = Number(saved.inventory?.[key]);
-        inventory[key] = Number.isFinite(value) ? clamp(Math.trunc(value), 0, 20) : ({ medical: 2, water: 2, battery: 1 }[key]);
+        inventory[key] = Number.isFinite(value) ? clamp(Math.trunc(value), 0, 20) : ({ medical: 2, water: 2, battery: 1, seal: 0 }[key]);
       }
       onFoot = Boolean(saved.onFoot);
       gameSeconds = Math.max(0, Number(saved.gameSeconds) || gameSeconds);
@@ -74,9 +77,26 @@ const restoreProgress = function restoreProgress() {
       fieldTechProgress = clamp(Math.trunc(Number(saved.fieldTechProgress) || 0), 0, 3);
       supplyDropsCollected = Array.isArray(saved.supplyDropsCollected) ? SUPPLY_DROPS.map((_, index) => Boolean(saved.supplyDropsCollected[index])) : [false, false, false];
       iotStationsScanned = Array.isArray(saved.iotStationsScanned) ? IOT_STATIONS.map((_, index) => Boolean(saved.iotStationsScanned[index])) : [false, false, false];
+      marketQuestProgress = Array.isArray(saved.marketQuestProgress)
+        ? MARKET_QUESTS.map((_, index) => clamp(Math.trunc(Number(saved.marketQuestProgress[index]) || 0), 0, 3))
+        : MARKET_QUESTS.map((_, index) => oasisPumpDone[index] ? 3 : 0);
+      const savedActiveMarketQuest = Math.trunc(Number(saved.activeMarketQuest));
+      activeMarketQuest = Number.isInteger(savedActiveMarketQuest) && savedActiveMarketQuest >= 0 && savedActiveMarketQuest < MARKET_QUESTS.length && [1, 2].includes(marketQuestProgress[savedActiveMarketQuest])
+        ? savedActiveMarketQuest
+        : marketQuestProgress.findIndex((stage) => stage === 1 || stage === 2);
+      // Older saves recorded C1 as a recovered supply box without its new quest item.
+      if (supplyDropsCollected[0] && marketQuestProgress[0] < 3 && inventory.seal === 0) inventory.seal = 1;
+      marketPumpProgress = Array.isArray(saved.marketPumpProgress)
+        ? MARKET_QUESTS.map((_, index) => clamp(Math.trunc(Number(saved.marketPumpProgress[index]) || 0), 0, 3))
+        : [0, 0];
       if (Array.isArray(saved.trail)) {
         saved.trail.filter((point) => Number.isFinite(point?.x) && Number.isFinite(point?.y))
-          .slice(-120).forEach((point) => trail.push({ x: clamp(point.x * positionScale, 0, WORLD.width), y: clamp(point.y * positionScale, 0, WORLD.height) }));
+          .slice(-540).forEach((point) => trail.push({
+            x: clamp(point.x * positionScale, 0, WORLD.width),
+            y: clamp(point.y * positionScale, 0, WORLD.height),
+            angle: Number.isFinite(point.angle) ? point.angle : 0,
+            vehicle: point.vehicle === true,
+          }));
       }
       if (Array.isArray(saved.events)) savedEvents = saved.events.filter((event) => typeof event?.message === 'string').slice(0, 7);
       if (saved.quest && saved.quest.step === missionStep && Number.isInteger(saved.quest.step) && saved.quest.started) {

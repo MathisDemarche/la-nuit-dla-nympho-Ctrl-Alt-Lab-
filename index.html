@@ -63,6 +63,7 @@
             <p class="launch-kicker">MISSION SCIENTIFIQUE · NAMIBIE · ÉTÉ AUSTRAL</p>
             <h1 id="launch-title">Seul dans<br>le <em>Namib</em></h1>
             <p class="launch-lede">121 jours en autonomie. Demain, un raid de quatre jours avec un sac de 70 kg, dans l’un des déserts les plus chauds de la planète.</p>
+            <p class="launch-memory-line"><b>LE DÉSERT SE SOUVIENT.</b> Tes traces marquent le sable; les balises font apparaître le réseau CH2019 sur ta carte.</p>
             <div class="launch-actions">
               <button class="launch-button" id="start-game" type="button"><span>▶</span> ENTRER DANS L’EXPÉDITION</button>
               <button class="launch-demo" id="simulate-home" type="button">⚠ SIMULER UN DÉPASSEMENT</button>
@@ -140,7 +141,7 @@
       <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
       <aside class="field-assistant" id="field-assistant" aria-label="Aide radio de Nia au QG">
         <div class="assistant-portrait" aria-hidden="true"><i></i><b></b></div>
-        <div class="assistant-copy"><div class="assistant-name"><b>NIA</b><span>QG · APPUI MISSION</span><i>EN LIGNE</i></div><p id="assistant-message">Radio vérifiée. Contrôle les réserves, puis prends QrX16. Je te guide à chaque étape.</p><button id="assistant-hint" type="button">⌁ RÉPÉTER LE CONSEIL</button></div>
+        <div class="assistant-copy"><div class="assistant-name"><b>NIA</b><span>QG · APPUI MISSION</span><i>EN LIGNE</i></div><p id="assistant-message">Radio vérifiée. Contrôle les réserves, puis prends QrX16. Je te guide à chaque étape.</p><small id="assistant-voice-state" class="voice-state" aria-live="polite" hidden></small><button id="assistant-hint" type="button">⌁ ÉCOUTER NIA</button></div>
       </aside>
       <div class="driving-controls" aria-label="Commandes de déplacement à pied et de conduite du rover">
         <div class="driving-label"><strong id="movement-mode">EXPLORATEUR À PIED</strong><small id="movement-hint">WASD · avancer / inspecter</small></div>
@@ -186,9 +187,10 @@
           </div>
           <div class="tablet-page" id="page-map" role="tabpanel" aria-labelledby="tab-map" data-page="map">
             <div class="tablet-page-title"><div><small>POSITION · ITINÉRAIRE · POINTS D’INTÉRÊT</small><h2>Carte de secteur</h2></div><span class="online-tag">GPS · FIX</span></div>
-            <p class="map-howto">Repère pulsant = mission principale. <b>O1/O2</b> = oasis et marchés; <b>C1–C3</b> = ravitaillement; <b>I1–I3</b> = balises CH2019; <b>S</b> = Sana. <b>T1/T2</b> sont les temples du second chapitre. Descends du rover et appuie sur E.</p>
-            <canvas id="mini-map" aria-label="Carte explorée avec position de l’explorateur, position de QrX16, itinéraire et prochain repère"></canvas>
-            <div class="map-legend"><span><i class="legend-player"></i> Explorateur</span><span><i class="legend-rover"></i> QrX16</span><span><i class="legend-trail"></i> Tracé exploré</span><span><i class="legend-target"></i> Prochain point</span><span><i class="legend-oasis"></i> Oasis / marché</span><span><i class="legend-camp"></i> Camp</span><span><i class="legend-heli"></i> Hélisurface</span><span><i class="legend-site"></i> Sites IOT / temples</span></div>
+            <p class="map-howto">Repère pulsant = mission principale. <b>O1/O2</b> = oasis et marchés; <b>C1–C3</b> = ravitaillement; <b>I1–I3</b> = balises CH2019 : synchronise-les pour révéler le réseau; <b>S</b> = Sana. <b>T1/T2</b> sont les temples du second chapitre. Descends du rover et appuie sur E.</p>
+            <canvas id="mini-map" aria-label="Carte du secteur avec traces à pied et en rover, réseau CH2019, position de l’explorateur et prochain repère"></canvas>
+            <div class="iot-mesh-status" aria-live="polite"><span class="iot-mesh-icon" aria-hidden="true">⌁</span><span><b id="iot-mesh-summary">RÉSEAU CH2019 · 0/3 BALISES</b><small id="iot-mesh-detail">RÉSEAU EN VEILLE · SYNCHRONISE UNE BALISE I1, I2 OU I3</small></span><i class="iot-mesh-signal" aria-hidden="true"></i></div>
+            <div class="map-legend"><span><i class="legend-player"></i> Explorateur</span><span><i class="legend-rover"></i> QrX16</span><span><i class="legend-trail"></i> Pas</span><span><i class="legend-tire"></i> Roues</span><span><i class="legend-iot-mesh"></i> Réseau CH2019</span><span><i class="legend-target"></i> Prochain point</span><span><i class="legend-oasis"></i> Oasis / marché</span><span><i class="legend-camp"></i> Camp</span><span><i class="legend-heli"></i> Hélisurface</span><span><i class="legend-site"></i> Sites IOT / temples</span></div>
             <div class="map-coordinates"><span>POSITION ACTUELLE</span><b id="map-coordinates">23°32′ S · 15°45′ E</b></div>
             <div class="forecast-strip"><span><i>⌁</i><b>PRÉVISION · +15 MIN</b></span><strong id="forecast-temperature">--.-°C</strong><small id="forecast-summary">Calcul des conditions du secteur…</small></div>
           </div>
@@ -212,12 +214,12 @@
               <h3>Arbre des missions</h3><p>Le tronc jaune suit le raid principal. Chaque carte verte est une branche facultative, avec son lieu et sa récompense.</p>
               <div class="quest-tree-root"><b>RACINE · CAMP HORIZON</b><span>Signal CH2019 → deux chapitres · douze protocoles</span></div>
               <div class="quest-branches">
-                <article class="quest-branch" data-oasis="0"><b>O1 · Relancer la pompe ensablée</b><span>Marché des Aiguilles · +20% eau · +40 pts</span></article>
-                <article class="quest-branch" data-oasis="1"><b>O2 · Rendre le puits potable</b><span>Marché du Vent · +20% eau · +40 pts</span></article>
+                <article class="quest-branch" data-market-quest="0"><b>Yara · Le joint de la pompe</b><span>O1 → C1 → retour O1 · réparer en trois gestes · +20% eau · +40 pts · <strong id="market-quest-progress-0">À PRENDRE</strong></span></article>
+                <article class="quest-branch" data-market-quest="1"><b>Idris · La source sous le sable</b><span>O2 → I3 → retour O2 · relever puis purifier · +20% eau · +40 pts · <strong id="market-quest-progress-1">À PRENDRE</strong></span></article>
                 <article class="quest-branch" data-cache-quest><b>Cache · Trier la balise de détresse</b><span>Près du dépôt · eau → énergie → soins · +1 cellule</span></article>
                 <article class="quest-branch" data-wind-quest><b>S · Aider Sana à calibrer la girouette</b><span>Atelier météo · +1 trousse · +45 pts</span></article>
                 <article class="quest-branch" data-supply-quest><b>Convoi · Retrouver trois caisses</b><span>C1–C3 · objets à porter · <strong id="supply-quest-progress">0/3 caisses</strong> · +75 pts</span></article>
-                <article class="quest-branch" data-iot-quest><b>CH2019 · Reconstruire le réseau</b><span>I1–I3 · relever les capteurs · <strong id="iot-quest-progress">0/3 balises</strong> · +1 cellule · +90 pts</span></article>
+                <article class="quest-branch" data-iot-quest><b>CH2019 · Reconstruire le réseau</b><span>I1–I3 · synchroniser les capteurs et tracer leurs liaisons sur la carte · <strong id="iot-quest-progress">0/3 balises</strong> · +1 cellule · +90 pts</span></article>
                 <article class="quest-branch"><b>CHAPITRE II · SOS fantôme</b><span>T1 · balises CH2019 · Sana · relais · sauvetage d’Amara</span></article>
               </div>
             </section>
@@ -231,6 +233,7 @@
               <article class="inventory-item"><b>Trousse médicale</b><span>+25% FORME · utile sous pression</span><strong id="item-medical-count">2</strong><button type="button" data-use-item="medical">UTILISER</button></article>
               <article class="inventory-item"><b>Gourde de secours</b><span>+20% EAU · ralentit l’épuisement</span><strong id="item-water-count">2</strong><button type="button" data-use-item="water">BOIRE</button></article>
               <article class="inventory-item"><b>Cellule QrX16</b><span>+25% BATTERIE · recharge rover</span><strong id="item-battery-count">1</strong><button type="button" data-use-item="battery">RECHARGER</button></article>
+              <article class="inventory-item quest-item"><b>Joint de pompe</b><span>PIÈCE DE MISSION · À REMETTRE À YARA</span><strong id="item-seal-count">0</strong><button type="button" disabled>OBJET DE QUÊTE</button></article>
             </div>
             <div id="inventory-feedback" class="inventory-feedback" role="status" aria-live="polite">Tes objets sont sauvegardés avec le raid.</div>
           </div>
@@ -466,10 +469,13 @@
     <div class="market-backdrop" data-market-close></div>
     <article class="market-panel">
       <header class="market-header"><div><small>ÉCHANGE SOLIDAIRE · RAVITAILLEMENT LOCAL</small><h2 id="market-title">Marché de l’oasis</h2><p id="market-description">Les équipes du désert troquent des jetons fictifs contre des protocoles utiles au raid.</p></div><button id="market-close" type="button" aria-label="Fermer le marché">×</button></header>
-      <section class="market-npc-card" aria-live="polite"><div class="market-npc-avatar" aria-hidden="true">●</div><div><small>HABITANTE · CONSEIL LOCAL</small><b id="market-npc-name">Yara · mécanicienne</b><p id="market-npc-dialogue">Le sable revient dans la pompe chaque après-midi. Purge avant de toucher à la vanne.</p></div><button id="market-npc-talk" type="button">PARLER À YARA</button></section>
-      <section class="oasis-task" aria-labelledby="oasis-task-title"><div><small>QUÊTE SECONDAIRE · AIDE AUX HABITANTS</small><h3 id="oasis-task-title">Réparer l’installation</h3><p id="oasis-task-copy">Aide les équipes de l’oasis à remettre leur système en état. Récompense : +20% d’eau et +40 points, une fois par oasis.</p></div><div class="oasis-task-actions"><button type="button" data-pump-step="">1 · ÉTAPE</button><button type="button" data-pump-step="">2 · ÉTAPE</button><button type="button" data-pump-step="">3 · ÉTAPE</button><span id="pump-feedback" role="status" aria-live="polite">Suis les consignes radio dans l’ordre.</span></div></section>
-      <div class="market-slot-heading"><b>TABLE DE STRATÉGIE S.L.O.T.</b><span>Jetons fictifs · résultat converti en ressources du raid</span></div>
-      <div class="market-slot-mount" id="market-slot-mount"></div>
+      <section class="market-npc-card" id="market-npc-card" aria-live="polite"><div class="market-npc-avatar" aria-hidden="true">●</div><div><small>HABITANTE · CONSEIL LOCAL</small><b id="market-npc-name">Yara · mécanicienne</b><p id="market-npc-dialogue">La pompe est à sec. Aide-moi à retrouver le joint et je te guiderai pour la réparer.</p><small id="market-npc-voice-state" class="voice-state" aria-live="polite">DIALOGUE EN COURS</small></div><button id="market-npc-talk" type="button" aria-label="Écouter la marchande puis demander la suite">ÉCOUTER YARA</button></section>
+      <div class="market-quest-flow" id="market-quest-flow">
+        <section class="market-contract" aria-labelledby="market-contract-title"><div class="market-contract-heading"><small id="market-contract-kicker">CONTRAT DE L’OASIS</small><b id="market-contract-reward">RÉCOMPENSE · +20% EAU · +40 PTS</b></div><h3 id="market-contract-title" tabindex="-1">Le joint de la pompe</h3><p id="market-contract-copy">Yara a besoin d’un joint neuf. Accepte le contrat pour recevoir ta première destination.</p><div class="contract-step-list"><span id="contract-step-1">01 · ACCEPTER LE CONTRAT</span><span id="contract-step-2">02 · RETROUVER LA PIÈCE</span><span id="contract-step-3">03 · REVENIR ET RÉPARER</span></div><button id="market-contract-action" type="button">ACCEPTER LE CONTRAT</button></section>
+        <section class="oasis-task" aria-labelledby="oasis-task-title"><div><small>ÉPREUVE DE RÉPARATION · EN 3 GESTES</small><h3 id="oasis-task-title">Remettre la pompe en route</h3><p id="oasis-task-copy">Purgez le sable, alignez la vanne puis amorcez la pompe. Récompense : +20% d’eau et +40 points.</p></div><div class="oasis-task-actions"><button type="button" data-pump-step="">1 · ÉTAPE</button><button type="button" data-pump-step="">2 · ÉTAPE</button><button type="button" data-pump-step="">3 · ÉTAPE</button><span id="pump-feedback" role="status" aria-live="polite">Accepte le contrat, retrouve l’objet demandé, puis reviens ici.</span></div></section>
+        <div class="market-slot-heading"><b>TABLE DE STRATÉGIE S.L.O.T.</b><span>Jetons fictifs · résultat converti en ressources du raid</span></div>
+        <div class="market-slot-mount" id="market-slot-mount"></div>
+      </div>
     </article>
   </section>
   <section class="cache-quest-modal transition-window" id="cache-quest-modal" role="dialog" aria-modal="true" aria-labelledby="cache-quest-title" hidden>

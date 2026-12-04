@@ -44,8 +44,8 @@
     { x: 5055, y: 1275, name: 'Oasis du Vent' },
   ];
   const OASIS_MERCHANTS = [
-    { name: 'Yara · mécanicienne', lines: ['Le sable revient dans la pompe chaque après-midi. Purge avant de toucher à la vanne.', 'La vieille piste vers T1 est balisée, mais le sanctuaire n’est pas encore ouvert.'] },
-    { name: 'Idris · gardien du puits', lines: ['Le filtre est bon, mais le vent a fendu le joint. Rince, filtre, puis scelle.', 'Sana surveille la girouette au sud. Elle cherche une trousse intacte pour son équipe.'] },
+    { name: 'Yara · mécanicienne', lines: ['Hé, explorateur ! Ma pompe est à sec. Sans joint neuf, toute l’oasis perd sa réserve avant la nuit.', 'J’ai repéré une caisse du convoi, C1, au sud-est. Rapporte-moi le joint et on remettra la pompe en marche ensemble.', 'Quand tu reviens, purge le sable, aligne la vanne, puis amorce la pompe. Tu repartiras avec une réserve rechargée.'] },
+    { name: 'Idris · gardien du puits', lines: ['Je garde ce puits depuis douze saisons. Aujourd’hui l’eau est trouble et mes filtres ne suffisent plus.', 'La balise I3 a enregistré le passage de la nappe sous le sable. Va relever son signal, puis rapporte-moi les données.', 'Au retour, on rincera, filtrera et scellera le réservoir. L’oasis dépend de toi.'] },
   ];
   const FIELD_TECH = { x: 3360, y: 3075, name: 'Atelier météo · Sana' };
   const TEMPLES = [
@@ -53,9 +53,9 @@
     { x: 5415, y: 3030, name: 'Temple du Vent', id: 'T2' },
   ];
   const INVENTORY_CAPACITY_KG = 12;
-  const ITEM_WEIGHTS = { medical: 0.6, water: 1.2, battery: 2 };
+  const ITEM_WEIGHTS = { medical: 0.6, water: 1.2, battery: 2, seal: 0.4 };
   const SUPPLY_DROPS = [
-    { x: 2880, y: 3550, id: 'C1', name: 'Caisse de convoi · C1', item: 'water', label: 'gourde de secours' },
+    { x: 2880, y: 3550, id: 'C1', name: 'Caisse de convoi · C1', item: 'seal', label: 'joint de pompe' },
     { x: 3020, y: 1120, id: 'C2', name: 'Caisse de convoi · C2', item: 'battery', label: 'cellule QrX16' },
     { x: 5600, y: 2150, id: 'C3', name: 'Caisse de convoi · C3', item: 'medical', label: 'trousse médicale' },
   ];
@@ -63,6 +63,10 @@
     { x: 1540, y: 720, id: 'I1', name: 'Balise nord' },
     { x: 3020, y: 2200, id: 'I2', name: 'Balise centrale' },
     { x: 5010, y: 3350, id: 'I3', name: 'Balise sud' },
+  ];
+  const MARKET_QUESTS = [
+    { id: 'yara-pump-seal', name: 'Le joint de la pompe', merchant: 'Yara', oasisIndex: 0, pickupType: 'drop', pickupIndex: 0, pickupName: 'C1 · caisse du convoi', pickupAction: 'Récupérer le joint à C1', returnAction: 'Rapporter le joint à Yara', reward: '+20% eau · +40 pts', introduction: 'La pompe de Yara est à sec. Trouve le joint de rechange dans C1, puis reviens réparer l’installation avec elle.', acceptance: 'Merci. C1 est au sud-est. Garde le joint au sec; sans lui, l’oasis n’aura pas d’eau ce soir.', steps: ['01 · ACCEPTER À YARA', '02 · OUVRIR LA CAISSE C1', '03 · RÉPARER LA POMPE O1'] },
+    { id: 'idris-water-filter', name: 'La source sous le sable', merchant: 'Idris', oasisIndex: 1, pickupType: 'iot', pickupIndex: 2, pickupName: 'I3 · balise sud', pickupAction: 'Synchroniser la balise I3', returnAction: 'Rapporter le relevé à Idris', reward: '+20% eau · +40 pts', introduction: 'L’eau du puits d’Idris est trouble. Relève le signal souterrain à I3, puis rapporte les données pour régler le filtre.', acceptance: 'La balise I3 est au sud. Cherche les variations de la nappe, et reviens avant que la chaleur ne monte.', steps: ['01 · ACCEPTER À IDRIS', '02 · SYNCHRONISER I3', '03 · PURIFIER LE PUITS O2'] },
   ];
   const CYCLE_SECONDS = 900;
   const DEMO_SECONDS = 24;
@@ -85,7 +89,7 @@
   const rover = { x: BASE.x + 88, y: BASE.y + 8, angle: -Math.PI / 2 };
   const camera = { x: 0, y: 0 };
   const resources = { health: 100, water: 100, battery: 100 };
-  const inventory = { medical: 2, water: 2, battery: 1 };
+  const inventory = { medical: 2, water: 2, battery: 1, seal: 0 };
   let missionStep = 0;
   let missionScore = 0;
   let onFoot = true;
@@ -115,6 +119,9 @@
   let fieldTechProgress = 0;
   let supplyDropsCollected = [false, false, false];
   let iotStationsScanned = [false, false, false];
+  let marketQuestProgress = [0, 0]; // 0 offered, 1 retrieve clue, 2 return and solve, 3 complete
+  let activeMarketQuest = -1;
+  let marketPumpProgress = [0, 0];
   let activeOasis = -1;
   let marketNpcLine = 0;
   let pumpProgress = 0;
