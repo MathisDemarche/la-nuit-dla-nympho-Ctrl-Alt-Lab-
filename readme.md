@@ -1,5 +1,29 @@
 v# CONTEXTE PROJET — NUIT DE L'INFO & DÉFI CTRL+ALT+LAB (MYDIL LILLE)
 
+## Lancer le projet
+
+Le site et le Dédale du Namib utilisent maintenant un serveur Node.js unifié à la racine du dépôt. Prérequis : Node.js 20 ou plus.
+
+```powershell
+npm install
+npm start
+```
+
+Ouvre ensuite `http://localhost:3000`.
+
+- Jeu principal : `/`
+- Épreuve laser des temples (solo) : `/lazergame/`
+- Dédale direct en duo local : `/lazergame/?mode=duo&launch=1`
+- Dédale direct en solo : `/lazergame/?mode=solo&launch=1`
+- Dédale en spectateur : `/lazergame/?mode=spectator&launch=1`
+- Classement partagé : `/leaderboard`
+- S.L.O.T. : `/casino`
+- Santé du serveur : `/health`
+
+Le serveur compresse les réponses, met les fichiers statiques en cache avec revalidation et conserve les vidéos consultables par plages. Le leaderboard est stocké dans `lazergame/data/leaderboard.json`; `DATA_DIR` permet de choisir un stockage persistant. La progression du raid principal reste enregistrée dans le navigateur.
+
+Variables utiles : `PORT` (3000 par défaut), `HOST` (0.0.0.0 par défaut), `DATA_DIR` et `TRUST_PROXY=1` si le serveur est derrière un reverse proxy de confiance.
+
 ## 1. Cadre & Objectif
 Nous sommes en pleine Nuit de l'Info et nous développons l'application web de notre équipe, incluant un objet connecté imaginaire sous forme de **jumeau numérique interactif** pour le défi **Ctrl+Alt+Lab** (apporté par le hub **myDiL — Laboratoire Innovation Digitale d'EPSI Lille**, fablab spécialisé impression 3D, découpe laser, électronique, IoT).
 - **Sujet national de référence** : *"L'assistance numérique d'un explorateur en conditions extrêmes"* (mission *Seul dans le Namib* avec Stéphane Lévin, 121 jours en solitaire dans le désert du Namib pendant l'été austral : chaleur extrême, très faible hygrométrie, gestion de l'eau/énergie/santé/habitat/sécurité, raids à pied ou avec la mule robotisée **QrX16**, surveillance/alertes périmétriques type **CH2019**, sorties extravéhiculaires, vérification du paquetage et télé-assistance vie).

@@ -1,1 +1,4 @@
 .tmp
+node_modules/
+lazergame/data/leaderboard.json
+lazergame/data/leaderboard.json.*.tmp

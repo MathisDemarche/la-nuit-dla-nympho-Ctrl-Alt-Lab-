@@ -2,7 +2,7 @@
 
 ## Où trouver le making-of
 
-Le suivi apparaît sur l’écran d’accueil, sous l’illustration du désert. Le bouton **Journal de nuit · en direct** y mène sans lancer la partie. La carte isométrique propose six repères interactifs : sélectionnez-les à la souris ou au clavier pour parcourir les récits et les photos. Le fil chronologique complet reste replié dessous. **Ouvrir la capsule 3D** ouvre l’archive immersive avec les cinq photos et les deux vidéos.
+Le suivi apparaît sur l’écran d’accueil, sous l’illustration du désert. Le bouton **Journal de nuit · en direct** y mène sans lancer la partie. La carte isométrique propose six repères interactifs : sélectionnez-les à la souris ou au clavier pour parcourir les récits et les photos. Le fil chronologique complet reste replié dessous. **Ouvrir la capsule 3D** ouvre l’archive immersive avec les huit photos et les deux vidéos.
 
 ## Ce que le jury peut voir
 

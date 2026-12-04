@@ -28,6 +28,37 @@
   box-sizing: border-box;
 }
 
+.slot-site-nav {
+  display: flex;
+  width: min(720px, 100%);
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 auto 12px;
+}
+
+.slot-site-nav a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 0 11px;
+  border: 1px solid #73532e;
+  background: #17120dcc;
+  color: #f5ead9;
+  font: 700 10px var(--slot-mono);
+  letter-spacing: .06em;
+  text-decoration: none;
+}
+
+.slot-site-nav a:hover,
+.slot-site-nav a:focus-visible {
+  border-color: var(--slot-sand);
+  color: var(--slot-sand);
+}
+
+@media (max-width: 520px) {
+  .slot-site-nav a { min-height: 32px; padding: 0 8px; font-size: 9px; }
+}
+
 .slot-module *,
 .slot-module *::before,
 .slot-module *::after {

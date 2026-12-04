@@ -1,0 +1,4 @@
+node_modules/
+data/leaderboard.json
+data/*.tmp
+.DS_Store

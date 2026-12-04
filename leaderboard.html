@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191c">
+  <meta name="description" content="Classement partagé du Dédale du Namib 3D.">
+  <title>Classement — Mission Namib</title>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/leaderboard.css">
+  <script src="/assets/js/leaderboard.js" defer></script>
+</head>
+<body class="leaderboard-page">
+  <header class="topbar leaderboard-topbar">
+    <a class="brand" href="/" aria-label="Retour à Mission Namib">
+      <span class="brand-emblem" aria-hidden="true">N<span>×</span></span>
+      <span class="brand-copy"><strong>NUIT DE L’INFO <i>2026</i></strong><small>Mission Namib · Classement du Dédale</small></span>
+    </a>
+    <nav class="topbar-right" aria-label="Navigation principale">
+      <a class="site-shortcut is-current" href="/leaderboard" aria-current="page">CLASSEMENT</a>
+      <a class="site-shortcut" href="/casino">S.L.O.T.</a>
+      <a class="site-shortcut" href="/">EXPÉDITION</a>
+    </nav>
+  </header>
+
+  <main class="leaderboard-shell">
+    <div class="leaderboard-intro">
+      <p class="leaderboard-kicker"><span></span> TABLEAU DES RAIDS · DONNÉES PARTAGÉES</p>
+      <h1>LES TRACES<br><em>RESTENT.</em></h1>
+      <p>Chaque extraction inscrit un run au classement. Choisis une mesure pour comparer les pilotes du Dédale.</p>
+    </div>
+
+    <section class="leaderboard-panel" aria-labelledby="leaderboard-title">
+      <div class="leaderboard-panel-head">
+        <div><small>CH2019 · ARCHIVE DES EXPÉDITIONS</small><h2 id="leaderboard-title">Classement général</h2></div>
+        <span class="leaderboard-live"><i></i> SERVEUR</span>
+      </div>
+      <div class="leaderboard-tabs" role="tablist" aria-label="Classer les runs par critère">
+        <button type="button" class="is-active" data-rank="score" role="tab" aria-selected="true">POINTS</button>
+        <button type="button" data-rank="doors" role="tab" aria-selected="false">PLAQUES</button>
+        <button type="button" data-rank="clicks" role="tab" aria-selected="false">PRÉCISION</button>
+        <button type="button" data-rank="time" role="tab" aria-selected="false">TEMPS</button>
+      </div>
+      <div class="leaderboard-table-wrap">
+        <table class="leaderboard-table">
+          <thead><tr><th scope="col">RANG</th><th scope="col">INDICATIF</th><th scope="col">SCORE</th><th scope="col">PLAQUES</th><th scope="col">TIRS</th><th scope="col">TEMPS</th><th scope="col">STATUT</th></tr></thead>
+          <tbody id="leaderboard-rows"><tr><td colspan="7">Connexion à l’archive CH2019…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="leaderboard-status" id="leaderboard-status" role="status" aria-live="polite">Lecture du classement serveur…</p>
+    </section>
+
+    <aside class="leaderboard-actions" aria-label="Continuer l’expédition">
+      <div><small>PROCHAINE SORTIE</small><h2>Le temple est ouvert.</h2><p>Traverse quatre étages, évite les sentinelles et rejoins QrX16 avant la fin du chrono.</p></div>
+      <a class="leaderboard-play" href="/lazergame/?mode=solo&amp;launch=1">LANCER LE DÉDALE 3D <span>↗</span></a>
+      <a class="leaderboard-secondary" href="/casino">Ouvrir S.L.O.T. · jetons fictifs</a>
+      <a class="leaderboard-secondary" href="/">Retour à l’expédition</a>
+    </aside>
+    <footer class="leaderboard-foot"><span>NUIT DE L’INFO 2026 · MISSION NAMIB</span><span>MISE À JOUR AUTO · 30 S</span></footer>
+  </main>
+</body>
+</html>

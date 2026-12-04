@@ -19,6 +19,12 @@ const beginQuestChallenge = function beginQuestChallenge() {
     }
     const target = currentTarget();
     if (target && distanceTo(target) <= 110) {
+      const templeTarget = TEMPLES.find((site) => site.id === target.id);
+      if (templeTarget) {
+        if (!onFoot) { showToast('Descends de QrX16 avec F pour entrer dans le temple.', 2400); return; }
+        openTempleLaser(templeTarget, true);
+        return;
+      }
       if (missionStep >= 2 && !onFoot) {
         showToast('Descends de QrX16 avec F pour inspecter ce repère.', 2200);
         return;
@@ -45,7 +51,7 @@ const beginQuestChallenge = function beginQuestChallenge() {
     const temple = TEMPLES.find((site) => distanceTo(site) < 105);
     if (temple) {
       if (!onFoot) { showToast('Descends de QrX16 pour examiner le site.', 2200); return; }
-      showToast(`${temple.id} · ${temple.name} balisé. Le défi laser sera ajouté dans une prochaine étape.`, 3600);
+      openTempleLaser(temple, false);
       return;
     }
     const dropIndex = SUPPLY_DROPS.findIndex((drop) => distanceTo(drop) < 95);

@@ -65,7 +65,7 @@ const updateInteraction = function updateInteraction() {
       $('interact-touch').disabled = false;
       $('interact-touch').innerHTML = onFoot ? 'EXAMINER LE SITE <kbd>E</kbd>' : 'DESCENDRE <kbd>F</kbd>';
       $('interaction-key').textContent = onFoot ? 'E' : 'F';
-      $('interaction-label').textContent = onFoot ? 'ARCHIVE CH2019 · E POUR EXAMINER' : 'DESCENDS POUR EXAMINER';
+      $('interaction-label').textContent = onFoot ? 'ÉPREUVE DÉDALE 3D · E POUR ENTRER' : 'DESCENDS POUR EXAMINER';
       return;
     }
     const nearbyDrop = SUPPLY_DROPS.find((drop, index) => !supplyDropsCollected[index] && distanceTo(drop) < 95);
@@ -136,7 +136,7 @@ const updateFrame = function updateFrame(now) {
       gameSeconds += dt;
       saveAccumulator += dt;
       if (saveAccumulator >= 3) { saveAccumulator = 0; saveProgress(); }
-      if ($('quest-modal').hidden && $('market-modal').hidden && $('cache-quest-modal').hidden && $('wind-quest-modal').hidden && !document.querySelector('.slot-overlay') && !document.body.classList.contains('dialogue-speaking')) updatePlayer(dt);
+      if ($('quest-modal').hidden && $('market-modal').hidden && $('cache-quest-modal').hidden && $('wind-quest-modal').hidden && $('temple-laser-modal').hidden && !document.querySelector('.slot-overlay') && !document.body.classList.contains('dialogue-speaking')) updatePlayer(dt);
       else { keys.clear(); player.vx = 0; player.vy = 0; }
       sampleAccumulator += dt;
       if (sampleAccumulator >= 2) {

@@ -9,6 +9,69 @@ const getInput = function getInput() {
     return { x, y, magnitude: Math.min(1, magnitude) };
 };
 
+const WORLD_COLLIDERS = (() => {
+    const sites = [BASE, BEACON, RELAY, SAMPLE, CACHE, RETURN_GATE, FIELD_TECH, ...TEMPLES, ...OASIS, ...SUPPLY_DROPS, ...IOT_STATIONS];
+    const obstacles = [
+      { point: BASE, radius: 72 }, { point: BEACON, radius: 22 }, { point: RELAY, radius: 38 },
+      { point: SAMPLE, radius: 29 }, { point: CACHE, radius: 18 },
+      { point: RETURN_GATE, radius: 34 }, { point: FIELD_TECH, radius: 24 },
+      ...OASIS.map((point) => ({ point, radius: 35 })),
+      ...TEMPLES.map((point) => ({ point, radius: 40 })),
+      ...SUPPLY_DROPS.map((point, dropIndex) => ({ point, radius: 14, dropIndex })),
+      ...IOT_STATIONS.map((point) => ({ point, radius: 17 })),
+    ];
+
+    // Keep these positions in sync with the deterministic rocks and dead shrubs drawn by renderer.js.
+    for (let i = 0; i < 52; i++) {
+      const x = (i * 733 + i * i * 19 + 97) % WORLD.width;
+      const y = (i * 557 + i * i * 13 + 211) % WORLD.height;
+      if (sites.some((point) => Math.hypot(x - point.x, y - point.y) < 145)) continue;
+      obstacles.push({ point: { x, y }, radius: (7 + (i % 5) * 2.4) * .78 });
+    }
+    for (let i = 0; i < 84; i++) {
+      const x = (i * 919 + i * i * 37 + 401) % WORLD.width;
+      const y = (i * 631 + i * i * 17 + 103) % WORLD.height;
+      if (sites.some((point) => Math.hypot(x - point.x, y - point.y) < 165)) continue;
+      obstacles.push({ point: { x, y }, radius: 14 });
+    }
+    return obstacles;
+})();
+
+const positionIsBlocked = function positionIsBlocked(x, y, radius, currentX, currentY, checkRover) {
+    if (x < 28 || x > WORLD.width - 28 || y < 28 || y > WORLD.height - 28) return true;
+    for (const obstacle of WORLD_COLLIDERS) {
+      if (obstacle.dropIndex !== undefined && supplyDropsCollected[obstacle.dropIndex]) continue;
+      const clearance = radius + obstacle.radius;
+      const nextDistance = Math.hypot(x - obstacle.point.x, y - obstacle.point.y);
+      if (nextDistance >= clearance) continue;
+      const currentDistance = Math.hypot(currentX - obstacle.point.x, currentY - obstacle.point.y);
+      // Permit a saved/spawned position inside an obstacle to move outward and escape it.
+      if (currentDistance < clearance && nextDistance > currentDistance + .01) continue;
+      return true;
+    }
+    if (checkRover) {
+      const clearance = radius + 22;
+      const nextDistance = Math.hypot(x - rover.x, y - rover.y);
+      if (nextDistance < clearance) {
+        const currentDistance = Math.hypot(currentX - rover.x, currentY - rover.y);
+        if (!(currentDistance < clearance && nextDistance > currentDistance + .01)) return true;
+      }
+    }
+    return false;
+};
+
+const moveOnAxis = function moveOnAxis(entity, axis, distance, radius, checkRover) {
+    if (Math.abs(distance) < .001) return true;
+    const currentX = entity.x, currentY = entity.y;
+    const requested = entity[axis] + distance;
+    const next = clamp(requested, 28, (axis === 'x' ? WORLD.width : WORLD.height) - 28);
+    const x = axis === 'x' ? next : currentX;
+    const y = axis === 'y' ? next : currentY;
+    if (positionIsBlocked(x, y, radius, currentX, currentY, checkRover)) return false;
+    entity[axis] = next;
+    return Math.abs(requested - next) < .001;
+};
+
 const updatePlayer = function updatePlayer(dt) {
     const { x, y, magnitude } = getInput();
     const boosting = keys.has('boost') && (onFoot || resources.battery > 1);
@@ -21,10 +84,14 @@ const updatePlayer = function updatePlayer(dt) {
     player.vx = lerp(player.vx, desiredVx, response);
     player.vy = lerp(player.vy, desiredVy, response);
 
-    const speed = Math.hypot(player.vx, player.vy);
+    let speed = Math.hypot(player.vx, player.vy);
     if (speed > 3) {
-      player.x = clamp(player.x + player.vx * dt, 28, WORLD.width - 28);
-      player.y = clamp(player.y + player.vy * dt, 28, WORLD.height - 28);
+      const collisionRadius = onFoot ? 10 : 24;
+      if (!moveOnAxis(player, 'x', player.vx * dt, collisionRadius, onFoot)) player.vx = 0;
+      if (!moveOnAxis(player, 'y', player.vy * dt, collisionRadius, onFoot)) player.vy = 0;
+      speed = Math.hypot(player.vx, player.vy);
+    }
+    if (speed > 3) {
       const targetAngle = Math.atan2(player.vy, player.vx);
       const angleDelta = Math.atan2(Math.sin(targetAngle - player.angle), Math.cos(targetAngle - player.angle));
       player.angle += angleDelta * (1 - Math.exp(-(onFoot ? 13 : 7) * dt));
@@ -70,8 +137,8 @@ const updatePlayer = function updatePlayer(dt) {
         const chaseDistance = Math.min(followDistance - trailingGap, 132 * dt);
         const dx = followX / followDistance * chaseDistance;
         const dy = followY / followDistance * chaseDistance;
-        rover.x = clamp(rover.x + dx, 28, WORLD.width - 28);
-        rover.y = clamp(rover.y + dy, 28, WORLD.height - 28);
+        moveOnAxis(rover, 'x', dx, 24, false);
+        moveOnAxis(rover, 'y', dy, 24, false);
         rover.angle = Math.atan2(followY, followX);
       }
     }

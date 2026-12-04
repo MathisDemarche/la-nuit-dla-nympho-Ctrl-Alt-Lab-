@@ -41,6 +41,10 @@
       }
       return;
     }
+    if (!$('temple-laser-modal').hidden) {
+      if (key === 'escape' && !event.repeat) closeTempleLaser();
+      return;
+    }
     if (event.target.closest?.('.slot-overlay') || document.querySelector('.slot-overlay')) return;
     if (document.body.classList.contains('dialogue-speaking')) { event.preventDefault(); return; }
     if (key === 'escape' && !event.repeat && !$('tablet-screen').hidden) {

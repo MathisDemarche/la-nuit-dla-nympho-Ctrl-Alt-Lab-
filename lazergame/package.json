@@ -1,0 +1,13 @@
+{
+  "name": "mission-namib-dedale",
+  "version": "12.0.0",
+  "private": true,
+  "description": "Module solo Dédale du Namib intégré au serveur principal Mission Namib",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

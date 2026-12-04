@@ -11,13 +11,14 @@
   <link rel="stylesheet" href="assets/css/tablet.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/market.css">
-  <link rel="stylesheet" href="assets/css/launch.css">
+  <link rel="stylesheet" href="assets/css/launch.css?v=20261204-lazergame-menu-3">
   <link rel="stylesheet" href="assets/css/tablet-enhancements.css">
   <link rel="stylesheet" href="assets/css/assistant.css">
   <link rel="stylesheet" href="assets/css/protocols.css">
   <link rel="stylesheet" href="assets/css/responsive-overrides.css">
   <link rel="stylesheet" href="assets/css/side-quests.css">
   <link rel="stylesheet" href="assets/css/transitions.css">
+  <link rel="stylesheet" href="assets/css/temple-laser.css">
   <link rel="stylesheet" href="SLOT/slot-module.css">
   <link rel="stylesheet" href="nuit_de_l_info/making-of.css">
   <script src="assets/js/core/state.js" defer></script>
@@ -28,17 +29,18 @@
   <script src="assets/js/missions/progress.js" defer></script>
   <script src="assets/js/missions/side-quests.js" defer></script>
   <script src="assets/js/missions/protocols.js" defer></script>
+  <script src="assets/js/missions/temple-laser.js" defer></script>
   <script src="assets/js/missions/inventory.js" defer></script>
   <script src="assets/js/player/movement.js" defer></script>
   <script src="assets/js/world/landmarks.js" defer></script>
   <script src="assets/js/world/renderer.js" defer></script>
   <script src="assets/js/world/map.js" defer></script>
   <script src="assets/js/world/game-loop.js" defer></script>
-  <script src="assets/js/player/controls.js" defer></script>
+  <script src="assets/js/player/controls.js?v=20261204-lazergame-link" defer></script>
   <script src="assets/js/ui/tablet.js" defer></script>
   <script src="assets/js/ui/mission-controls.js" defer></script>
   <script src="assets/js/core/persistence.js" defer></script>
-  <script src="nuit_de_l_info/making-of.js" defer></script>
+  <script src="nuit_de_l_info/making-of.js?v=20261204-photos-8" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body class="home-mode">
@@ -49,6 +51,8 @@
     </a>
     <div class="topbar-right">
       <button class="home-return" id="home-return" type="button" hidden>⌂ <span>ACCUEIL</span></button>
+      <a class="site-shortcut" href="/leaderboard">CLASSEMENT</a>
+      <a class="site-shortcut site-shortcut-casino" href="/casino">S.L.O.T.</a>
       <span class="signal-chip"><svg class="signal-antenna" viewBox="0 0 32 32" aria-hidden="true"><path class="signal-wave signal-wave-wide" d="M4 11a17 17 0 0 1 24 0"/><path class="signal-wave signal-wave-near" d="M9 15a10 10 0 0 1 14 0"/><circle cx="16" cy="15" r="2"/><path class="signal-mast" d="M16 17v10m-7 0h14m-9-8-4 8m6-8 4 8"/></svg> LIAISON CH2019</span>
       <span class="score-chip"><b id="score">0000</b><small>PTS</small></span>
       <span class="game-clock"><span id="clock">--:--</span><small id="daypart">CAT</small></span>
@@ -68,6 +72,10 @@
             <p class="launch-memory-line"><b>LE DÉSERT SE SOUVIENT.</b> Tes traces marquent le sable; les balises font apparaître le réseau CH2019 sur ta carte.</p>
             <div class="launch-actions">
               <button class="launch-button" id="start-game" type="button"><span>▶</span> ENTRER DANS L’EXPÉDITION</button>
+              <a class="launch-lazergame" href="/lazergame/index.html" aria-label="Ouvrir le menu LazerGame">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3l2.2-5h5.2l2.1 3H20v5h-3l-2 2H9l-2-2H4z"/><circle cx="11.8" cy="12.5" r="2.2"/><path d="M17.5 5.5v3M16 7h3"/></svg>
+                <span>LazerGame</span><i aria-hidden="true">↗</i>
+              </a>
               <button class="launch-demo" id="simulate-home" type="button">⚠ SIMULER UN DÉPASSEMENT</button>
             </div>
             <p class="launch-save-note" id="launch-save-note" role="status" aria-live="polite" hidden></p>
@@ -133,7 +141,7 @@
             <article class="journal-progress-card journal-progress-main"><div class="journal-progress-heading"><span>PROTOTYPE · PRÊT À ÊTRE PARCOURU</span><strong>12 ÉTAPES</strong></div><div class="journal-progress-track" role="progressbar" aria-label="Étapes du raid terminées sur ce navigateur" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><i id="journal-mission-bar"></i></div><p><b id="journal-mission-count">0 / 12</b><span id="journal-mission-copy">Aucune étape jouée sur ce navigateur · la démo est prête.</span></p></article>
             <article class="journal-progress-card"><span>CONTRATS DES OASIS</span><b id="journal-contract-count">0 / 2</b><small>Yara · Idris</small></article>
             <article class="journal-progress-card"><span>RÉSEAU CH2019</span><b id="journal-beacon-count">0 / 3</b><small>Balises synchronisées</small></article>
-            <article class="journal-progress-card"><span>ARCHIVE DE LA NUIT</span><b>7 FRAGMENTS</b><small>5 photos · 2 vidéos</small></article>
+            <article class="journal-progress-card"><span>ARCHIVE DE LA NUIT</span><b>10 FRAGMENTS</b><small>8 photos · 2 vidéos</small></article>
           </div>
 
           <section class="journal-expedition" aria-labelledby="journal-expedition-title">
@@ -143,11 +151,11 @@
                 <img src="nuit_de_l_info/archive-isometrique.svg" alt="Carte isométrique de la nuit : le QG et sa grande antenne, l’équipe, QrX16, une oasis et un temple reliés par une piste dans le désert étoilé." loading="lazy">
                 <span class="journal-world-scan" aria-hidden="true"></span>
                 <button class="journal-pin is-selected" type="button" data-memory="start" style="--pin-x:17%;--pin-y:46%"><i>01</i><span>QG · 19:45</span></button>
-                <button class="journal-pin" type="button" data-memory="team" style="--pin-x:36%;--pin-y:61%"><i>02</i><span>LA TABLE</span></button>
+                <button class="journal-pin" type="button" data-memory="team" style="--pin-x:36%;--pin-y:61%"><i>02</i><span>L’ÉQUIPE</span></button>
                 <button class="journal-pin" type="button" data-memory="bug" style="--pin-x:46%;--pin-y:51%"><i>03</i><span>LE BUG</span></button>
                 <button class="journal-pin" type="button" data-memory="world" style="--pin-x:54%;--pin-y:67%"><i>04</i><span>LE ROVER</span></button>
-                <button class="journal-pin" type="button" data-memory="oasis" style="--pin-x:75%;--pin-y:43%"><i>05</i><span>L’OASIS</span></button>
-                <button class="journal-pin" type="button" data-memory="feedback" style="--pin-x:78%;--pin-y:69%"><i>06</i><span>LE RETOUR</span></button>
+                <button class="journal-pin" type="button" data-memory="oasis" style="--pin-x:75%;--pin-y:43%"><i>05</i><span>LE COMPTEUR</span></button>
+                <button class="journal-pin" type="button" data-memory="feedback" style="--pin-x:78%;--pin-y:69%"><i>06</i><span>LE CHRONO</span></button>
                 <span class="journal-map-coord">NAMIB · NUIT DU 03 AU 04 DÉCEMBRE</span>
                 <span class="journal-map-north" aria-hidden="true">N<br>↑</span>
               </div>
@@ -170,6 +178,9 @@
             <li class="journal-entry journal-win"><time datetime="2026-12-04T03:36:06+01:00">04 DÉC · 03:36</time><span>PREMIÈRE VICTOIRE</span><h4>Le monde devient jouable.</h4><p>Le dépôt passe du fichier vide à l’expédition : vue de dessus, personnage, rover, terrain et premiers protocoles.</p><i>INIT · LE PREMIER MONDE PREND VIE</i></li>
             <li class="journal-entry journal-win"><time datetime="2026-12-04T04:40:03+01:00">04 DÉC · 04:40</time><span>LE MONDE S’ÉLARGIT</span><h4>Les oasis ont maintenant des voix.</h4><p>Quêtes des marchands, voix de Nia, carte guidée et traces de la nuit rejoignent l’expédition.</p><i>QUEST · PNJ · RÉCIT · MÉMOIRE</i></li>
             <li class="journal-entry journal-iteration"><time>ITÉRATION · RETOURS JOUEUR</time><span>LES RATÉS DEVIENNENT DES REPÈRES</span><h4>« Je ne vois pas mon jeu. » « Le jeu crash quand on ouvre la map. » « Je gagne toujours ! »</h4><p>On a repris le rendu de la vue du dessus, protégé le dessin de la carte, clarifié les objectifs et revu le S.L.O.T. Les critiques ont fait partie de la construction.</p><i>ÉCHEC → ÉCOUTE → CORRECTION</i></li>
+                      <li class="journal-entry journal-photo-entry"><time>PHOTO DE LA NUIT · SANS HORODATAGE</time><span>L’ÉQUIPE AU COMPLET</span><h4>Le compte à rebours devient notre décor.</h4><p>Une photo de groupe devant la projection garde la trace de l’équipe réunie pendant la Nuit de l’Info.</p><img src="nuit_de_l_info/making-of-equipe-compte-a-rebours.jpg" alt="Six membres de l’équipe posent devant le compte à rebours projeté dans la salle." loading="lazy"></li>
+            <li class="journal-entry journal-photo-entry"><time>PHOTO DE LA NUIT · SANS HORODATAGE</time><span>LE TEMPS CONTINUE</span><h4>Une pause, les yeux sur le chrono.</h4><p>Le compteur projeté rappelle que la nuit avance pendant que le projet prend forme.</p><img src="nuit_de_l_info/making-of-equipe-projection.jpg" alt="L’équipe pose devant l’écran de projection et le compte à rebours de la Nuit de l’Info." loading="lazy"></li>
+            <li class="journal-entry journal-photo-entry"><time>PHOTO DE LA NUIT · SANS HORODATAGE</time><span>UN INSTANT ENTRE DEUX ITÉRATIONS</span><h4>Le making-of, c’est aussi les visages.</h4><p>Un membre de l’équipe désigne le compte à rebours projeté derrière lui, au milieu de la session de travail.</p><img src="nuit_de_l_info/making-of-portrait-compte-a-rebours.jpg" alt="Un membre de l’équipe pointe le compte à rebours projeté sur le mur." loading="lazy"></li>
           </ol>
             </details>
           </section>
@@ -548,6 +559,16 @@
         <div class="market-slot-heading"><b>TABLE DE STRATÉGIE S.L.O.T.</b><span>Jetons fictifs · résultat converti en ressources du raid</span></div>
         <div class="market-slot-mount" id="market-slot-mount"></div>
       </div>
+    </article>
+  </section>
+  <section class="temple-laser-modal" id="temple-laser-modal" role="dialog" aria-modal="true" aria-labelledby="temple-laser-title" hidden>
+    <div class="temple-laser-backdrop" data-temple-close></div>
+    <article class="temple-laser-panel">
+      <header class="temple-laser-header">
+        <div><small id="temple-laser-kicker">ARCHIVE CH2019 · ÉPREUVE SOLO</small><h2 id="temple-laser-title">Épreuve du temple</h2><p id="temple-laser-description">Traverse le Dédale, atteins le toit et rejoins QrX16.</p></div>
+        <button id="temple-laser-close" type="button" aria-label="Fermer l’épreuve du temple">×</button>
+      </header>
+      <iframe id="temple-laser-frame" title="Épreuve laser du temple" src="about:blank" allow="fullscreen; autoplay"></iframe>
     </article>
   </section>
   <section class="cache-quest-modal transition-window" id="cache-quest-modal" role="dialog" aria-modal="true" aria-labelledby="cache-quest-title" hidden>

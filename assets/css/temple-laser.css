@@ -1,0 +1,27 @@
+.site-shortcut { display: inline-flex; min-height: 34px; align-items: center; padding: 0 9px; border: 1px solid #ead9b529; color: #d7d0bc; font: 700 8px var(--mono); letter-spacing: .06em; text-decoration: none; white-space: nowrap; }
+.site-shortcut:hover,.site-shortcut:focus-visible { border-color: #f0ad5780; background: #f0ad570c; color: var(--amber); }
+.site-shortcut-casino { border-color: #f0ad5742; color: var(--amber); }
+.temple-laser-modal { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: clamp(7px,2vw,22px); background: rgba(5,10,12,.84); backdrop-filter: blur(7px); }
+.temple-laser-backdrop { position: absolute; inset: 0; }
+.temple-laser-panel { position: relative; z-index: 1; display: flex; width: min(1440px,100%); height: min(920px,100%); min-height: min(580px,100%); flex-direction: column; overflow: hidden; border: 1px solid #e8c99455; border-radius: 12px; background: #101719; box-shadow: 0 28px 100px #000b; }
+.temple-laser-header { display: flex; min-height: 70px; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 19px; border-bottom: 1px solid #ead9b51f; background: #142023; }
+.temple-laser-header small { color: var(--teal); font: 700 8px var(--mono); letter-spacing: .12em; }
+.temple-laser-header h2 { margin: 3px 0 0; color: #f4e3bf; font: 800 24px/1 var(--display); text-transform: uppercase; }
+.temple-laser-header p { margin: 4px 0 0; color: #b6b5a7; font-size: 10px; }
+.temple-laser-header button { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid #ead9b542; background: #0e1719; color: #f3e5c9; font-size: 24px; cursor: pointer; }
+.temple-laser-header button:hover { border-color: var(--amber); color: var(--amber); }
+#temple-laser-frame { display: block; width: 100%; min-height: 0; flex: 1 1 auto; border: 0; background: #090b0e; }
+@media (max-width: 760px) {
+  .topbar-right { gap: 7px; }
+  .site-shortcut { min-height: 29px; padding: 0 6px; font-size: 7px; }
+  .temple-laser-panel { height: 100%; min-height: 0; border-radius: 7px; }
+  .temple-laser-header { min-height: 60px; padding: 8px 11px; }
+  .temple-laser-header h2 { font-size: 20px; }
+  .temple-laser-header p { font-size: 9px; }
+}
+@media (max-width: 440px) {
+  .topbar-right { gap: 4px; }
+  .site-shortcut { min-height: 27px; padding: 0 5px; font-size: 6px; }
+  .temple-laser-modal { padding: 0; }
+  .temple-laser-panel { border: 0; border-radius: 0; }
+}
